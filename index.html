@@ -34,9 +34,10 @@ a{color:inherit}
 .top .wrap{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
 .brand img{width:104px;height:104px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--ink)}
-.brand .nm{display:flex;flex-direction:column;gap:6px}
-.brand b{font:800 58px/.9 var(--f-sten);letter-spacing:.01em;color:var(--brand)}
-.brand .nm span{font:800 24px/1 var(--f-disp);color:var(--red);letter-spacing:.02em}
+.brand .nm{height:84px;width:auto;flex:none;overflow:visible}
+.brand .nm text{font-family:var(--f-disp);font-weight:900;font-size:50px}
+.brand .nm .l1{fill:var(--brand)}
+.brand .nm .l2{fill:var(--red)}
 .lang{display:flex;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--red)}
 .lang button{border:0;background:var(--paper);padding:0 18px;min-height:46px;font:800 18px/1 var(--f-disp);letter-spacing:.02em;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--brand);color:#fff}
@@ -170,8 +171,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .chat form button{border:0;border-left:3px solid var(--ink);background:var(--brand);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
 
 @media (max-width:760px){
-  .brand{gap:14px} .brand img{width:84px;height:84px} .brand .nm{gap:4px} .brand b{font-size:46px} .brand .nm span{font-size:19px}
-  .top .wrap{gap:10px 12px} .brand{flex:1 1 100%} .top .wrap>.btn{flex:1 1 100%} .lang{flex:1 1 100%} .lang button{flex:1}
+  .brand{gap:12px} .brand img{width:80px;height:80px} .brand .nm{height:66px;min-width:0;max-width:calc(100vw - 150px)}
   .hero{padding-top:28px}
   .find{flex-direction:column} .find input{flex:none;height:56px;border-right:3px solid var(--ink);border-bottom:0} .find .btn{width:100%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -181,13 +181,61 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 }
 @media (max-width:420px){ .tag-top{font-size:13px;padding:5px 8px} .tag-body h3{font-size:14px} .tag-body .sub{font-size:12.5px} }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* barra superior */
+.util{background:var(--ink);color:#fff;font-size:14px}
+.util .wrap{display:flex;gap:6px 22px;align-items:center;justify-content:flex-end;padding-block:7px;flex-wrap:wrap}
+.util .ua{margin-right:auto}
+.util a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.util a:hover{text-decoration:underline}
+.orl{margin:22px 0 8px;font:800 18px/1 var(--f-disp);letter-spacing:.04em;color:var(--steel);text-transform:uppercase}
+/* confianza */
+.trust{background:var(--paper);border-block:2px solid var(--ink)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust .tb{padding:18px 18px 18px 0;border-right:2px solid var(--line);margin-right:18px}
+.trust .tb:last-child{border-right:0;margin-right:0}
+.trust b{display:block;font:900 32px/1 var(--f-disp);color:var(--brand)}
+.trust span{display:block;margin-top:4px;font-size:14px;color:var(--steel)}
+/* categorias */
+.cats{padding:36px 0 8px}
+.cats h2,.makes h2,.faq h2{margin:0 0 16px;font:800 34px/1 var(--f-disp)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;text-align:left;min-height:116px}
+.cat svg{width:44px;height:44px;color:var(--brand);flex:none}
+.cat b{font:800 20px/1.05 var(--f-disp)}
+.cat small{color:var(--steel);font-size:13px;margin-top:auto}
+.cat:hover{background:var(--tint)}
+.cat[aria-pressed="true"]{background:var(--ink);color:#fff}
+.cat[aria-pressed="true"] svg{color:var(--lit)} .cat[aria-pressed="true"] small{color:#b8c2c8}
+/* marcas */
+.makes{padding:34px 0 8px}
+.mlinks{display:flex;flex-wrap:wrap;gap:8px 8px}
+.mlinks button{border:0;background:none;padding:6px 12px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
+.mlinks button:hover{border-color:var(--brand);background:var(--tint)}
+.mlinks small{color:var(--steel);margin-left:4px}
+/* preguntas */
+.faq{padding:34px 0 40px}
+.faq details{background:var(--paper);border:2px solid var(--ink);margin-bottom:10px}
+.faq summary{cursor:pointer;padding:16px 18px;font:800 22px/1.15 var(--f-disp);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:900;color:var(--brand);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 18px 16px;color:var(--steel);max-width:70ch}
+@media (max-width:760px){
+  .top .wrap{gap:10px 12px} .brand{flex:1 1 100%} .top .wrap>.btn{flex:1 1 100%} .lang{flex:1 1 100%} .lang button{flex:1}
+  .util .ua{display:none} .util .wrap{justify-content:space-between}
+  .trust .wrap{grid-template-columns:1fr 1fr} .trust .tb{border-right:0;margin-right:0;padding:14px 8px 14px 0} .trust b{font-size:26px}
+  .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .cat{min-height:104px;padding:12px}
+  .cats h2,.makes h2,.faq h2{font-size:28px} .faq summary{font-size:19px}
+}
 </style>
 </head>
 <body>
 
+<div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><a id="uPhone" href="tel:+14146431189"></a></div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><span class="nm"><b>A&amp;D</b><span>Truck &amp; Auto Parts</span></span></a>
+    <a class="brand" href="#" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><svg class="nm" viewBox="0 0 360 100" role="img" aria-label="A&amp;D Truck &amp; Auto Parts"><text x="0" y="44" textLength="360" lengthAdjust="spacingAndGlyphs" class="l1">A&amp;D TRUCK</text><text x="0" y="94" textLength="360" lengthAdjust="spacingAndGlyphs" class="l2">&amp; AUTO PARTS</text></svg></a>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">Español</button>
       <button type="button" data-lang="en" aria-pressed="false">English</button>
@@ -208,18 +256,22 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
         <input id="q" type="search" autocomplete="off" enterkeyhint="search">
         <button class="btn" type="submit" id="goBtn"></button>
       </form>
+      <p class="orl" id="orl"></p>
       <div class="guided" id="guided">
-        <div><label for="fYear" id="lYear"></label><select id="fYear"></select></div>
         <div><label for="fMake" id="lMake"></label><select id="fMake"></select></div>
         <div><label for="fModel" id="lModel"></label><select id="fModel"></select></div>
+        <div><label for="fYear" id="lYear"></label><select id="fYear"></select></div>
         <div><label for="fKind" id="lKind"></label><select id="fKind"></select></div>
       </div>
-      <div class="kinds" id="kinds" role="group"></div>
       <p class="askline" id="askline"></p>
      </div>
      <figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" fetchpriority="high"><figcaption>450 S 11th St · Milwaukee</figcaption></figure>
     </div>
   </section>
+
+  <section class="trust" aria-label="A&D"><div class="wrap" id="trust"></div></section>
+
+  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catgrid" id="kinds" role="group"></div></div></section>
 
   <section id="resultados" aria-live="polite">
     <div class="wrap">
@@ -236,6 +288,9 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
     </div>
   </section>
 </main>
+
+<section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
+<section class="faq"><div class="wrap"><h2 id="faqT"></h2><div id="faqList"></div></div></section>
 
 <section class="info" id="info">
   <div class="wrap">
@@ -488,7 +543,7 @@ function fillSelects(){
   var ks = Object.keys(KINDS).sort(function(a,b){return KINDS[b].n-KINDS[a].n});
   $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+' ('+KINDS[k].n+')</option>'}).join('');
   $('#fKind').value = state.kind||'';
-  $('#kinds').innerHTML = ks.slice(0,10).map(function(k){return '<button type="button" class="chip" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+esc(KINDS[k][lang])+'<small>'+KINDS[k].n+'</small></button>'}).join('');
+  $('#kinds').innerHTML = ks.map(function(k){return '<button type="button" class="cat" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+icon(k)+'<b>'+esc(KINDS[k][lang])+'</b><small>'+KINDS[k].n+'</small></button>'}).join('');
 }
 function fillModels(){
   var sel = $('#fModel'), ty = t();
@@ -498,6 +553,58 @@ function fillModels(){
   sel.innerHTML = '<option value="">'+ty.any+'</option>'+ks.map(function(k){return '<option value="'+ms[k].vars[ms[k].vars.length-1]+'">'+esc(ms[k].label)+' ('+ms[k].n+')</option>'}).join('');
   sel.value = state.mf||'';
 }
+
+/* ---- secciones nuevas ---- */
+var ICON = {
+ wheel:'<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="5"/><path d="M24 6v13M24 29v13M6 24h13M29 24h13M11 11l9 9M28 28l9 9"/>',
+ door:'<path d="M9 41V17l7-9h17l6 9v24z"/><path d="M14 17h21M29 27h6"/>',
+ mirror:'<path d="M7 15c0-4 5-7 13-7h18l-4 22c-1 4-4 6-8 6H14c-4 0-7-3-7-7z"/><path d="M36 31l7 8"/>',
+ quarter:'<path d="M4 34h4M40 34h4M8 34l2-11 9-7h13l8 9 6 2v7h-4"/><circle cx="16" cy="34" r="4"/><circle cx="34" cy="34" r="4"/>',
+ fuelpump:'<path d="M11 42V9h17v33M7 42h25M11 19h17M28 17l8 4v13a3 3 0 0 0 6 0V18l-4-5"/>',
+ fuse:'<rect x="6" y="11" width="36" height="26"/><path d="M13 17v8M21 17v8M29 17v8M37 17v8M13 31h22"/>',
+ headlamp:'<path d="M6 24c0-9 9-14 21-14l13 6v16l-13 6C15 38 6 33 6 24z"/><path d="M14 24h15M14 18h11M14 30h11"/>',
+ tail:'<path d="M7 11h34v11l-8 15H13L7 29z"/><path d="M13 18h22"/>',
+ throttle:'<circle cx="24" cy="24" r="14"/><path d="M12 36l24-24"/><path d="M4 18v12M44 18v12"/>',
+ rocker:'<path d="M4 33h40l-3-8H7z"/><path d="M12 33v5M36 33v5"/>',
+ roof:'<path d="M4 32c6-11 14-16 23-16h9l8 16z"/><path d="M4 32h40"/>',
+ engine:'<path d="M10 18h24v19H10z"/><path d="M14 18v-6h9v6M34 24h6v9h-6M5 27h5M19 37v4"/>',
+ module:'<rect x="12" y="12" width="24" height="24"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>',
+ cluster:'<circle cx="24" cy="26" r="17"/><path d="M24 26l8-9M10 26h4M34 26h4M24 12v4"/>',
+ trans:'<path d="M7 20h22v17H7zM29 25h11v8H29zM14 20v-7h9v7"/>',
+ radio:'<rect x="5" y="14" width="38" height="21"/><circle cx="15" cy="24.5" r="4"/><circle cx="33" cy="24.5" r="4"/><path d="M21 24.5h6"/>',
+ radar:'<circle cx="24" cy="24" r="4"/><path d="M12 15a17 17 0 0 0 0 18M36 15a17 17 0 0 1 0 18M17 19a9 9 0 0 0 0 10M31 19a9 9 0 0 1 0 10"/>',
+ camera:'<rect x="5" y="14" width="29" height="21" rx="3"/><path d="M34 22l9-5v15l-9-5"/><circle cx="19" cy="24.5" r="5"/>',
+ other:'<path d="M31 7a9 9 0 0 0-10 12L7 33l8 8 14-14a9 9 0 0 0 12-10l-6 6-6-1-1-6z"/>'
+};
+function icon(k){ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[k]||ICON.other)+'</svg>'; }
+Object.assign(T.es,{
+ uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes',
+ trust:[['piezas','en inventario hoy'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
+ faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
+  ['¿Hacen envíos?','Por ahora las piezas son para recoger en Milwaukee. Si necesitas envío, llámanos o pregunta en el chat.'],
+  ['¿La pieza sigue disponible?','El inventario cambia a diario. Llama para confirmar antes de venir.'],
+  ['¿Instalan las piezas?','No, nosotros vendemos la pieza. También tenemos llanteras con venta de llantas, alineaciones y mecánica general.'],
+  ['No encuentro mi pieza','A veces entra mercancía el mismo día. Pregúntale al asistente o llámanos al (414) 643-1189 y la buscamos.']]
+});
+Object.assign(T.en,{
+ uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions',
+ trust:[['parts','in stock today'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
+ faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
+  ['Do you ship?','For now, parts are for pickup in Milwaukee. If you need shipping, call us or ask in the chat.'],
+  ['Is the part still available?','Inventory changes every day. Call to confirm before you come.'],
+  ['Do you install parts?','No, we sell the part. We also have tire shops with tire sales, alignments and general mechanic work.'],
+  ['I cannot find my part','New parts come in some days. Ask the assistant or call us at (414) 643-1189 and we will look for it.']]
+});
+function applyExtra(){
+  var ty = t();
+  $('#uHours').textContent = ty.uHours; $('#uAddr').textContent = ty.uAddr; $('#uPhone').textContent = CFG.TEL_TXT;
+  $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
+  $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?DATA.length.toLocaleString('en-US')+' ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
+  $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'; }).join('');
+  var mk = Object.keys(MAKES).sort(function(a,b){return MAKES[b].n-MAKES[a].n}).slice(0,30);
+  $('#makeLinks').innerHTML = mk.map(function(k){ return '<button type="button" data-make="'+k+'">'+esc(MAKES[k].label)+'<small>'+MAKES[k].n+'</small></button>'; }).join('');
+}
+
 function applyStatic(){
   var ty = t(); document.documentElement.lang = lang;
   $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go;
@@ -512,6 +619,7 @@ function applyStatic(){
   $('#foot').textContent = ty.foot;
   $('#chatT').textContent = ty.chatT; $('#chatIn').placeholder = ty.chatPh; $('#chatSend').textContent = ty.chatSend; $('#chatLbl').textContent = ty.chatLbl;
   $$('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang) });
+  applyExtra();
 }
 var SIDE_KINDS = {mirror:1,headlamp:1,tail:1,door:1,quarter:1,rocker:1};
 function render(){
@@ -522,7 +630,7 @@ function render(){
   $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(n);
   var sd = $('#sides'); sd.hidden = !SIDE_KINDS[state.kind];
   if(!sd.hidden) sd.innerHTML = ['','L','R'].map(function(s){ var lab = s? ty.sideShort[s] : ty.both; return '<button type="button" class="chip" data-side="'+s+'" aria-pressed="'+(state.side===s)+'">'+esc(lab)+'</button>'}).join('');
-  $('#clear').hidden = !hasFilter(); $$('#kinds .chip').forEach(function(c){ c.setAttribute('aria-pressed', state.kind===c.getAttribute('data-kind')) });
+  $('#clear').hidden = !hasFilter(); $$('#kinds .cat').forEach(function(c){ c.setAttribute('aria-pressed', state.kind===c.getAttribute('data-kind')) });
   var g = $('#grid'); g.innerHTML = state.res.slice(0,state.shown).map(card).join('');
   var rest = n - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
   var em = $('#empty'); em.hidden = n>0;
@@ -640,10 +748,11 @@ function closeChat(){ $('#chat').classList.remove('open'); $('#fab').hidden = fa
 
 /* ---------- eventos ---------- */
 document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat]'); if(!el) return;
+  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat]'); if(!el) return;
   if(el.hasAttribute('data-open')){ openDetail(el.getAttribute('data-open')); }
   else if(el.hasAttribute('data-ask')){ var it = byId(el.getAttribute('data-ask')); if(it){ var d=$('#det'); if(d.open) d.close(); ask((lang==='es'?'¿Todavía tienen ':'Do you still have ')+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+'?'); } }
   else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
+  else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
   else if(el.hasAttribute('data-side')){ state.side = el.getAttribute('data-side'); resetShown(); render(); }
   else if(el.hasAttribute('data-close')){ $('#det').close(); }
   else if(el.hasAttribute('data-ph')){ var d2 = $('#det'), i = +el.getAttribute('data-ph'), it2 = byId(d2.dataset.id); if(it2){ $('#mainPh').innerHTML = '<img src="'+esc(it2.im[i])+'" alt="" onerror="this.remove()">'; $$('.thumbs button',d2).forEach(function(b,j){ b.setAttribute('aria-current', j===i) }); } }
