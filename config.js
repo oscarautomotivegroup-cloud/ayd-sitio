@@ -1,0 +1,8 @@
+// Configuracion del sitio.
+// CHAT_URL: direccion del servidor de chat con IA (queda vacio mientras no lo tengas; el asistente funciona igual).
+// Ejemplo cuando lo tengas:  CHAT_URL: "https://chat.aanddtruckautoparts.com/chat"
+window.AYD_CONFIG = {
+  CHAT_URL: "",
+  TEL: "+14146431189",
+  TEL_TXT: "(414) 643-1189"
+};
