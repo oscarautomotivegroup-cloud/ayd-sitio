@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoPartsStore","name":"A&D Truck & Auto Parts","telephone":"+1-414-643-1189","url":"https://www.aanddtruckautoparts.com","image":"img/logo.png","address":{"@type":"PostalAddress","streetAddress":"450 S 11th St","addressLocality":"Milwaukee","addressRegion":"WI","postalCode":"53204","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"17:00"}],"sameAs":["https://www.ebay.com/usr/oscar_salvage_autoparts","https://www.facebook.com/profile.php?id=61597367429633","https://www.instagram.com/a_and_truck_auto_parts/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoPartsStore","name":"A&D Truck & Auto Parts","telephone":"+1-414-643-1189","url":"https://www.aanddtruckautoparts.com","image":"img/logo.png","address":{"@type":"PostalAddress","streetAddress":"450 S 11th St","addressLocality":"Milwaukee","addressRegion":"WI","postalCode":"53204","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"17:00"}],"hasMap":"https://maps.app.goo.gl/9pkkRK43weefEJS68","sameAs":["https://www.ebay.com/usr/oscar_salvage_autoparts","https://www.facebook.com/profile.php?id=61597367429633","https://www.instagram.com/a_and_truck_auto_parts/"]}</script>
 <style>
 :root{
   --concrete:#E7E9E8; --paper:#FFFFFF; --ink:#15222E; --steel:#4F5B63; --line:#BCC3C6;
@@ -57,6 +57,7 @@ a{color:inherit}
 .hmain{min-width:0}
 .yard{margin:0;position:relative;border:3px solid var(--ink);background:var(--photo);aspect-ratio:16/7;overflow:hidden;order:-1}
 .yard img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.yard figcaption a{color:#fff;text-decoration:none}
 .yard figcaption{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:800 18px/1 var(--f-disp);letter-spacing:.03em;padding:8px 14px}
 @media (min-width:980px){
   .hgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
@@ -193,6 +194,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .util .wrap{display:flex;gap:6px 22px;align-items:center;justify-content:flex-end;padding-block:7px;flex-wrap:wrap}
 .util .ua{margin-right:auto}
 .util a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
+.util a.ualink{font-weight:400;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .util a:hover{text-decoration:underline}
 .orl{margin:22px 0 8px;font:800 18px/1 var(--f-disp);letter-spacing:.04em;color:var(--steel);text-transform:uppercase}
 /* confianza */
@@ -242,6 +244,21 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .sct span{display:block;margin-top:3px;color:var(--steel)}
 .sc .btn{flex:none}
 @media (max-width:760px){.sc{padding:12px 14px;border-left-width:10px}.sct b{font-size:21px}.sc .btn{width:100%}}
+
+/* listas que se filtran al escribir */
+.guided>div{position:relative}
+.cbsel{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.cb{position:relative}
+.cb input{width:100%;height:46px;padding:0 34px 0 10px;border:2px solid var(--ink);background:var(--paper);border-radius:0;font-size:16px}
+.cb input::placeholder{color:var(--ink);opacity:1}
+.cb input:disabled{background:#d9dcdc;color:#7a868d}.cb input:disabled::placeholder{color:#7a868d}
+.cb::after{content:"";position:absolute;right:12px;top:19px;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}
+.cb ul{position:absolute;left:0;right:0;top:100%;margin:2px 0 0;padding:0;list-style:none;max-height:260px;overflow:auto;background:var(--paper);border:2px solid var(--ink);z-index:25;box-shadow:0 8px 0 rgba(21,34,46,.18)}
+.cb li{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line);font-size:16px}
+.cb li small{color:var(--steel);margin-left:6px}
+.cb li.on,.cb li:hover{background:var(--tint)}
+.cb li.none{color:var(--steel);cursor:default}
+.cb li b{background:#fff3b0;font-weight:700}
 </style>
 </head>
 <body>
@@ -281,7 +298,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
       </div>
       <p class="askline" id="askline"></p>
      </div>
-     <figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" fetchpriority="high"><figcaption>450 S 11th St · Milwaukee</figcaption></figure>
+     <figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" fetchpriority="high"><figcaption><a href="https://maps.app.goo.gl/9pkkRK43weefEJS68" target="_blank" rel="noopener">450 S 11th St · Milwaukee</a></figcaption></figure>
     </div>
   </section>
 
@@ -337,7 +354,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <script>
 (function(){
 'use strict';
-var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/'}, window.AYD_CONFIG||{});
+var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/'}, window.AYD_CONFIG||{});
 var DATA = window.INVENTARIO || [];
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -561,6 +578,7 @@ function fillSelects(){
   $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+' ('+KINDS[k].n+')</option>'}).join('');
   $('#fKind').value = state.kind||'';
   $('#kinds').innerHTML = ks.map(function(k){return '<button type="button" class="cat" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+icon(k)+'<b>'+esc(KINDS[k][lang])+'</b><small>'+KINDS[k].n+'</small></button>'}).join('');
+  if(typeof cbSync==='function') cbSync();
 }
 function fillModels(){
   var sel = $('#fModel'), ty = t();
@@ -618,7 +636,7 @@ Object.assign(T.en,{
 });
 function applyExtra(){
   var ty = t();
-  $('#uHours').textContent = ty.uHours; $('#uAddr').textContent = ty.uAddr; $('#uPhone').textContent = CFG.TEL_TXT;
+  $('#uHours').textContent = ty.uHours; $('#uAddr').innerHTML = '<a class="ualink" href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.uAddr)+'</a>'; $('#uPhone').textContent = CFG.TEL_TXT;
   $('#iLinksT').textContent = ty.linksT; $('#iLinksP').textContent = ty.linksP;
   $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a>';
   $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
@@ -638,7 +656,7 @@ function applyStatic(){
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
   $('#callTop').innerHTML = esc(ty.callNum)+'<b>'+CFG.TEL_TXT+'</b>';
   $('#iHoursT').textContent = ty.hoursT; $('#iHours').textContent = ty.hours; $('#iWhereT').textContent = ty.whereT;
-  $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="https://www.google.com/maps/search/?api=1&query=450+S+11th+St+Milwaukee+WI+53204" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
+  $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
   $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
   $('#foot').textContent = ty.foot;
   $('#chatT').textContent = ty.chatT; $('#chatIn').placeholder = ty.chatPh; $('#chatSend').textContent = ty.chatSend; $('#chatLbl').textContent = ty.chatLbl;
@@ -654,7 +672,7 @@ function render(){
   $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(n);
   var sd = $('#sides'); sd.hidden = !SIDE_KINDS[state.kind];
   if(!sd.hidden) sd.innerHTML = ['','L','R'].map(function(s){ var lab = s? ty.sideShort[s] : ty.both; return '<button type="button" class="chip" data-side="'+s+'" aria-pressed="'+(state.side===s)+'">'+esc(lab)+'</button>'}).join('');
-  $('#clear').hidden = !hasFilter(); $$('#kinds .cat').forEach(function(c){ c.setAttribute('aria-pressed', state.kind===c.getAttribute('data-kind')) });
+  $('#clear').hidden = !hasFilter(); $$('#kinds .cat').forEach(function(c){ c.setAttribute('aria-pressed', state.kind===c.getAttribute('data-kind')) }); if(typeof cbSync==='function') cbSync();
   var g = $('#grid'); g.innerHTML = state.res.slice(0,state.shown).map(card).join('');
   var rest = n - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
   var em = $('#empty'); em.hidden = n>0;
@@ -662,7 +680,63 @@ function render(){
 }
 function hasFilter(){ return state.size||state.year||state.make||state.mf||state.kind||state.side||state.heated||state.blind||state.text; }
 function resetShown(){ state.shown = 24; }
-function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; }
+/*CB*/
+/* ---- listas que se filtran al escribir (marca, modelo, año, pieza) ---- */
+function cbNorm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+var CBS = [];
+function cbMake(selId, labId){
+  var sel = $(selId), lab = $(labId), box = document.createElement('div'); box.className = 'cb';
+  var inp = document.createElement('input'), ul = document.createElement('ul'), id = 'cb'+selId.slice(1);
+  inp.type='text'; inp.id=id; inp.autocomplete='off'; inp.setAttribute('role','combobox'); inp.setAttribute('aria-autocomplete','list'); inp.setAttribute('aria-expanded','false'); inp.setAttribute('aria-controls',id+'L'); inp.enterKeyHint='go';
+  ul.id=id+'L'; ul.setAttribute('role','listbox'); ul.hidden=true;
+  sel.classList.add('cbsel'); sel.tabIndex=-1; sel.setAttribute('aria-hidden','true'); lab.setAttribute('for',id);
+  sel.parentNode.insertBefore(box,sel); box.appendChild(inp); box.appendChild(ul); box.appendChild(sel);
+  var c = {sel:sel, inp:inp, ul:ul, items:[], at:-1};
+  function plain(o){ return o.text.replace(/\s*\(\d+\)\s*$/,''); }
+  function build(){
+    var q = cbNorm(inp.value), shown = inp.dataset.typing==='1' ? q : '', opts = Array.prototype.slice.call(sel.options), out = [];
+    var first = opts.filter(function(o){ return o.value===''; })[0];
+    var rest = opts.filter(function(o){ return o.value!==''; });
+    if(shown){
+      var st = [], inn = [];
+      rest.forEach(function(o){ var n = cbNorm(plain(o)); if(n.indexOf(shown)===0 || n.split(' ').some(function(w){return w.indexOf(shown)===0})) st.push(o); else if(n.indexOf(shown)>-1) inn.push(o); });
+      out = st.concat(inn);
+    } else { out = (first?[first]:[]).concat(rest); }
+    c.items = out; c.at = out.length ? 0 : -1;
+    ul.innerHTML = out.length ? out.map(function(o,i){
+      var cnt = (o.text.match(/\((\d+)\)\s*$/)||[])[1], nm = plain(o);
+      if(shown){ var n=cbNorm(nm), k=n.indexOf(shown); if(k>-1 && nm.length===n.length){ nm = esc(nm.slice(0,k))+'<b>'+esc(nm.slice(k,k+shown.length))+'</b>'+esc(nm.slice(k+shown.length)); } else nm = esc(nm); } else nm = esc(nm);
+      return '<li role="option" data-i="'+i+'" class="'+(i===0?'on':'')+'">'+nm+(cnt?'<small>'+cnt+'</small>':'')+'</li>';
+    }).join('') : '<li class="none">'+esc(lang==='es'?'Sin resultados':'No matches')+'</li>';
+  }
+  function open(){ if(inp.disabled) return; build(); ul.hidden=false; inp.setAttribute('aria-expanded','true'); }
+  function close(){ ul.hidden=true; inp.setAttribute('aria-expanded','false'); inp.dataset.typing=''; c.sync(); }
+  function pick(i){
+    var o = c.items[i]; if(!o) return; sel.value = o.value; sel.dispatchEvent(new Event('change',{bubbles:true})); close(); inp.blur();
+  }
+  function mark(){ Array.prototype.forEach.call(ul.children,function(li,i){ li.classList.toggle('on',i===c.at); if(i===c.at && li.scrollIntoView) li.scrollIntoView({block:'nearest'}); }); }
+  c.sync = function(){
+    var o = sel.options[sel.selectedIndex]; inp.disabled = sel.disabled;
+    inp.placeholder = sel.options[0] ? sel.options[0].text : '';
+    if(inp.dataset.typing!=='1') inp.value = (o && o.value!=='') ? plain(o) : '';
+  };
+  inp.addEventListener('focus', function(){ inp.select(); open(); });
+  inp.addEventListener('click', function(){ if(ul.hidden) open(); });
+  inp.addEventListener('input', function(){ inp.dataset.typing='1'; if(!inp.value && sel.value!==''){ sel.value=''; sel.dispatchEvent(new Event('change',{bubbles:true})); } build(); ul.hidden=false; inp.setAttribute('aria-expanded','true'); });
+  inp.addEventListener('keydown', function(e){
+    if(e.key==='ArrowDown'){ e.preventDefault(); if(ul.hidden) open(); else { c.at = Math.min(c.items.length-1, c.at+1); mark(); } }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); c.at = Math.max(0, c.at-1); mark(); }
+    else if(e.key==='Enter'){ if(!ul.hidden && c.items.length){ e.preventDefault(); pick(c.at<0?0:c.at); } }
+    else if(e.key==='Escape'){ close(); }
+  });
+  inp.addEventListener('blur', function(){ setTimeout(close, 120); });
+  ul.addEventListener('mousedown', function(e){ e.preventDefault(); var li = e.target.closest('li[data-i]'); if(li) pick(+li.getAttribute('data-i')); });
+  CBS.push(c); return c;
+}
+function cbSync(){ CBS.forEach(function(c){ c.sync(); }); }
+function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbSync(); }
+
+function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
 /* detalle */
 function openDetail(id){
@@ -803,7 +877,7 @@ $('#fab').addEventListener('click', openChat); $('#chatX').addEventListener('cli
 document.addEventListener('click', function(e){ if(e.target && e.target.id==='askBtn') openChat(); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('#chat').classList.contains('open') && !$('#det').open) closeChat(); });
 
-applyStatic(); fillSelects(); render();
+applyStatic(); fillSelects(); cbInit(); render();
 })();
 </script>
 </body>
