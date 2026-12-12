@@ -553,7 +553,7 @@ function sub(it){
   return s.join(' · ');
 }
 function shortId(it){ return it.i; }
-function imgTag(it, alt){ return it.im && it.im[0] ? '<img loading="lazy" decoding="async" src="'+esc(it.im[0])+'" alt="'+esc(alt||title(it))+'" onerror="this.remove()">' : ''; }
+function imgTag(it, alt){ return it.im && it.im[0] ? '<img loading="lazy" decoding="async" src="'+esc(it.im[0])+'" alt="'+esc(alt||it.t)+'" onerror="this.remove()">' : ''; }
 
 function card(r){
   var it = r.it;
@@ -742,8 +742,8 @@ function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = 
 function openDetail(id){
   var it = byId(id); if(!it) return; var ty = t(), dlg = $('#det'), ph = it.im||[];
   var fitTxt = (it.f||'').replace(/\s+/g,' ').trim();
-  dlg.innerHTML = '<div class="dl"><div class="gal"><div class="main" id="mainPh">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="'+esc(title(it))+'" onerror="this.remove()">':'')+'</div>'+
-    (ph.length>1?'<div class="thumbs">'+ph.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-current="'+(i===0)+'" aria-label="'+ty.photosOf+' '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="" onerror="this.remove()"></button>'}).join('')+'</div>':'')+'</div>'+
+  dlg.innerHTML = '<div class="dl"><div class="gal"><div class="main" id="mainPh">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="'+esc(it.t)+'" onerror="this.remove()">':'')+'</div>'+
+    (ph.length>1?'<div class="thumbs">'+ph.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-current="'+(i===0)+'" aria-label="'+ty.photosOf+' '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="'+esc(it.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()"></button>'}).join('')+'</div>':'')+'</div>'+
     '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+
     '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd><dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>'+
     (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+(fitTxt?'<dt>'+esc(ty.fitl)+'</dt><dd>'+esc(fitTxt)+'</dd>':'')+
@@ -853,7 +853,7 @@ document.addEventListener('click', function(e){
   else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
   else if(el.hasAttribute('data-side')){ state.side = el.getAttribute('data-side'); resetShown(); render(); }
   else if(el.hasAttribute('data-close')){ $('#det').close(); }
-  else if(el.hasAttribute('data-ph')){ var d2 = $('#det'), i = +el.getAttribute('data-ph'), it2 = byId(d2.dataset.id); if(it2){ $('#mainPh').innerHTML = '<img src="'+esc(it2.im[i])+'" alt="" onerror="this.remove()">'; $$('.thumbs button',d2).forEach(function(b,j){ b.setAttribute('aria-current', j===i) }); } }
+  else if(el.hasAttribute('data-ph')){ var d2 = $('#det'), i = +el.getAttribute('data-ph'), it2 = byId(d2.dataset.id); if(it2){ $('#mainPh').innerHTML = '<img src="'+esc(it2.im[i])+'" alt="'+esc(it2.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()">'; $$('.thumbs button',d2).forEach(function(b,j){ b.setAttribute('aria-current', j===i) }); } }
   else if(el.hasAttribute('data-lang')){ lang = el.getAttribute('data-lang'); try{localStorage.setItem('ayd_lang',lang)}catch(x){} applyStatic(); fillSelects(); render(); }
   else if(el.hasAttribute('data-open-chat')){ openChat(); }
 });
