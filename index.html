@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoPartsStore","name":"A&D Truck & Auto Parts","telephone":"+1-414-643-1189","url":"https://www.aanddtruckautoparts.com","image":"img/logo.png","address":{"@type":"PostalAddress","streetAddress":"450 S 11th St","addressLocality":"Milwaukee","addressRegion":"WI","postalCode":"53204","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"17:00"}],"sameAs":["https://www.ebay.com/usr/oscar_salvage_autoparts","https://www.facebook.com/profile.php?id=61597367429633","https://www.instagram.com/a_and_truck_auto_parts/"]}</script>
 <style>
 :root{
   --concrete:#E7E9E8; --paper:#FFFFFF; --ink:#15222E; --steel:#4F5B63; --line:#BCC3C6;
@@ -62,7 +63,7 @@ a{color:inherit}
   .yard{order:0;aspect-ratio:4/5;margin-top:8px;box-shadow:10px 10px 0 var(--brand)}
   .yard img{object-position:42% 50%}
 }
-.shelf{display:block;width:100%;height:100%;min-height:180px;object-fit:cover;border:3px solid #fff}
+.shelf{display:block;grid-column:1/-1;width:100%;height:220px;object-fit:cover;object-position:50% 55%;border:3px solid #fff}
 
 .hero{padding:44px 0 28px}
 .hero h1{margin:0 0 14px;font:800 clamp(40px,6.2vw,76px)/.98 var(--f-disp);letter-spacing:.005em;max-width:14ch;text-wrap:balance}
@@ -117,6 +118,11 @@ a{color:inherit}
 .info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding-block:34px}
 .info h2{margin:0 0 8px;font:800 26px/1 var(--f-disp);color:var(--lit)}
 .info p{margin:0 0 6px}
+.slinks{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.slinks a{display:block;padding:10px 14px;border:2px solid #fff;font-weight:700;text-decoration:none;color:#fff}
+.slinks a:hover{background:#fff;color:var(--ink)}
+.slinks a.main{background:var(--brand);border-color:var(--lit)}
+.slinks a.main:hover{background:var(--lit);color:var(--ink)}
 .info a{color:#fff;text-decoration-color:var(--lit);text-underline-offset:3px}
 .foot{background:var(--ink);color:#b8c2c8;font-size:14px;padding:0 0 28px}
 .foot .wrap{border-top:1px solid #3a4b5a;padding-top:16px}
@@ -297,6 +303,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
     <div><h2 id="iHoursT"></h2><p id="iHours"></p></div>
     <div><h2 id="iWhereT"></h2><p id="iWhere"></p></div>
     <div><h2 id="iCallT"></h2><p id="iCall"></p></div>
+    <div><h2 id="iLinksT"></h2><p id="iLinksP"></p><div class="slinks" id="iLinks"></div></div>
     <img class="shelf" src="img/estantes.jpg" width="900" height="600" alt="Estantes con alternadores y piezas / Shelves of alternators and parts" loading="lazy">
   </div>
 </section>
@@ -320,7 +327,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <script>
 (function(){
 'use strict';
-var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189'}, window.AYD_CONFIG||{});
+var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/'}, window.AYD_CONFIG||{});
 var DATA = window.INVENTARIO || [];
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -578,19 +585,21 @@ var ICON = {
 };
 function icon(k){ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[k]||ICON.other)+'</svg>'; }
 Object.assign(T.es,{
+ linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram',
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes',
  trust:[['piezas','en inventario hoy'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
-  ['¿Hacen envíos?','Por ahora las piezas son para recoger en Milwaukee. Si necesitas envío, llámanos o pregunta en el chat.'],
+  ['¿Hacen envíos?','En el yonke las piezas son para recoger en Milwaukee. Algunas piezas también están en nuestra tienda de eBay con envío ({ebay}). Si no ves la que buscas, llámanos o pregunta en el chat.'],
   ['¿La pieza sigue disponible?','El inventario cambia a diario. Llama para confirmar antes de venir.'],
   ['¿Instalan las piezas?','No, nosotros vendemos la pieza. También tenemos llanteras con venta de llantas, alineaciones y mecánica general.'],
   ['No encuentro mi pieza','A veces entra mercancía el mismo día. Pregúntale al asistente o llámanos al (414) 643-1189 y la buscamos.']]
 });
 Object.assign(T.en,{
+ linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram',
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions',
  trust:[['parts','in stock today'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
-  ['Do you ship?','For now, parts are for pickup in Milwaukee. If you need shipping, call us or ask in the chat.'],
+  ['Do you ship?','At the yard, parts are for pickup in Milwaukee. Some parts are also in our eBay store with shipping ({ebay}). If you do not see the one you need, call us or ask in the chat.'],
   ['Is the part still available?','Inventory changes every day. Call to confirm before you come.'],
   ['Do you install parts?','No, we sell the part. We also have tire shops with tire sales, alignments and general mechanic work.'],
   ['I cannot find my part','New parts come in some days. Ask the assistant or call us at (414) 643-1189 and we will look for it.']]
@@ -598,9 +607,11 @@ Object.assign(T.en,{
 function applyExtra(){
   var ty = t();
   $('#uHours').textContent = ty.uHours; $('#uAddr').textContent = ty.uAddr; $('#uPhone').textContent = CFG.TEL_TXT;
+  $('#iLinksT').textContent = ty.linksT; $('#iLinksP').textContent = ty.linksP;
+  $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a>';
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?DATA.length.toLocaleString('en-US')+' ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
-  $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'; }).join('');
+  $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1]).replace('{ebay}','<a href="'+CFG.EBAY+'" target="_blank" rel="noopener">eBay</a>')+'</p></details>'; }).join('');
   var mk = Object.keys(MAKES).sort(function(a,b){return MAKES[b].n-MAKES[a].n}).slice(0,30);
   $('#makeLinks').innerHTML = mk.map(function(k){ return '<button type="button" data-make="'+k+'">'+esc(MAKES[k].label)+'<small>'+MAKES[k].n+'</small></button>'; }).join('');
 }
