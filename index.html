@@ -234,6 +234,14 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
   .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .cat{min-height:104px;padding:12px}
   .cats h2,.makes h2,.faq h2{font-size:28px} .faq summary{font-size:19px}
 }
+
+/* tarjeta de envios */
+.shipcard{padding-top:18px}
+.sc{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;background:var(--paper);border:3px solid var(--ink);border-left:12px solid var(--red);padding:14px 18px}
+.sct b{display:block;font:800 24px/1.05 var(--f-disp)}
+.sct span{display:block;margin-top:3px;color:var(--steel)}
+.sc .btn{flex:none}
+@media (max-width:760px){.sc{padding:12px 14px;border-left-width:10px}.sct b{font-size:21px}.sc .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -252,6 +260,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 </header>
 
 <main>
+  <section class="shipcard"><div class="wrap"><div class="sc"><div class="sct"><b id="scT"></b><span id="scP"></span></div><a class="btn" id="scBtn" target="_blank" rel="noopener"></a></div></div></section>
+
   <section class="hero">
     <div class="wrap hgrid">
      <div class="hmain">
@@ -585,6 +595,7 @@ var ICON = {
 };
 function icon(k){ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[k]||ICON.other)+'</svg>'; }
 Object.assign(T.es,{
+ scT:'¿Necesitas envío?', scP:'Algunas de nuestras piezas están en eBay con envío dentro de EE. UU.', scBtn:'Ver tienda en eBay',
  linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram',
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes',
  trust:[['piezas','en inventario hoy'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
@@ -595,6 +606,7 @@ Object.assign(T.es,{
   ['No encuentro mi pieza','A veces entra mercancía el mismo día. Pregúntale al asistente o llámanos al (414) 643-1189 y la buscamos.']]
 });
 Object.assign(T.en,{
+ scT:'Need it shipped?', scP:'Some of our parts are on eBay with shipping inside the U.S.', scBtn:'See our eBay store',
  linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram',
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions',
  trust:[['parts','in stock today'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
@@ -609,6 +621,7 @@ function applyExtra(){
   $('#uHours').textContent = ty.uHours; $('#uAddr').textContent = ty.uAddr; $('#uPhone').textContent = CFG.TEL_TXT;
   $('#iLinksT').textContent = ty.linksT; $('#iLinksP').textContent = ty.linksP;
   $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a>';
+  $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?DATA.length.toLocaleString('en-US')+' ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
   $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1]).replace('{ebay}','<a href="'+CFG.EBAY+'" target="_blank" rel="noopener">eBay</a>')+'</p></details>'; }).join('');
