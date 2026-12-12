@@ -571,13 +571,13 @@ function fillSelects(){
   $('#fYear').innerHTML = '<option value="">'+ty.any+'</option>' + (function(){var o='';for(var y=YMAX;y>=YMIN;y--) o+='<option value="'+y+'">'+y+'</option>';return o})();
   $('#fYear').value = state.year||'';
   var mks = Object.keys(MAKES).sort(function(a,b){return MAKES[a].label.localeCompare(MAKES[b].label)});
-  $('#fMake').innerHTML = '<option value="">'+ty.anyF+'</option>'+mks.map(function(k){return '<option value="'+k+'">'+esc(MAKES[k].label)+' ('+MAKES[k].n+')</option>'}).join('');
+  $('#fMake').innerHTML = '<option value="">'+ty.anyF+'</option>'+mks.map(function(k){return '<option value="'+k+'">'+esc(MAKES[k].label)+'</option>'}).join('');
   $('#fMake').value = state.make||'';
   fillModels();
   var ks = Object.keys(KINDS).sort(function(a,b){return KINDS[b].n-KINDS[a].n});
-  $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+' ('+KINDS[k].n+')</option>'}).join('');
+  $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
   $('#fKind').value = state.kind||'';
-  $('#kinds').innerHTML = ks.map(function(k){return '<button type="button" class="cat" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+icon(k)+'<b>'+esc(KINDS[k][lang])+'</b><small>'+KINDS[k].n+'</small></button>'}).join('');
+  $('#kinds').innerHTML = ks.map(function(k){return '<button type="button" class="cat" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+icon(k)+'<b>'+esc(KINDS[k][lang])+'</b></button>'}).join('');
   if(typeof cbSync==='function') cbSync();
 }
 function fillModels(){
@@ -585,7 +585,7 @@ function fillModels(){
   if(!state.make){ sel.innerHTML='<option value="">'+ty.pickMake+'</option>'; sel.disabled = true; return; }
   sel.disabled = false;
   var ms = MODELS[state.make]||{}, ks = Object.keys(ms).sort(function(a,b){return ms[a].label.localeCompare(ms[b].label,undefined,{numeric:true})});
-  sel.innerHTML = '<option value="">'+ty.any+'</option>'+ks.map(function(k){return '<option value="'+ms[k].vars[ms[k].vars.length-1]+'">'+esc(ms[k].label)+' ('+ms[k].n+')</option>'}).join('');
+  sel.innerHTML = '<option value="">'+ty.any+'</option>'+ks.map(function(k){return '<option value="'+ms[k].vars[ms[k].vars.length-1]+'">'+esc(ms[k].label)+'</option>'}).join('');
   sel.value = state.mf||'';
 }
 
@@ -616,7 +616,7 @@ Object.assign(T.es,{
  scT:'¿Necesitas envío?', scP:'Algunas de nuestras piezas están en eBay con envío dentro de EE. UU.', scBtn:'Ver tienda en eBay',
  linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram',
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes',
- trust:[['piezas','en inventario hoy'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
+ trust:[['piezas','en inventario'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
   ['¿Hacen envíos?','En el yonke las piezas son para recoger en Milwaukee. Algunas piezas también están en nuestra tienda de eBay con envío ({ebay}). Si no ves la que buscas, llámanos o pregunta en el chat.'],
   ['¿La pieza sigue disponible?','El inventario cambia a diario. Llama para confirmar antes de venir.'],
@@ -627,7 +627,7 @@ Object.assign(T.en,{
  scT:'Need it shipped?', scP:'Some of our parts are on eBay with shipping inside the U.S.', scBtn:'See our eBay store',
  linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram',
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions',
- trust:[['parts','in stock today'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
+ trust:[['parts','in stock'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
   ['Do you ship?','At the yard, parts are for pickup in Milwaukee. Some parts are also in our eBay store with shipping ({ebay}). If you do not see the one you need, call us or ask in the chat.'],
   ['Is the part still available?','Inventory changes every day. Call to confirm before you come.'],
@@ -641,10 +641,10 @@ function applyExtra(){
   $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a>';
   $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
-  $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?DATA.length.toLocaleString('en-US')+' ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
+  $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?(Math.floor(DATA.length/100)*100).toLocaleString('en-US')+'+ ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
   $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1]).replace('{ebay}','<a href="'+CFG.EBAY+'" target="_blank" rel="noopener">eBay</a>')+'</p></details>'; }).join('');
   var mk = Object.keys(MAKES).sort(function(a,b){return MAKES[b].n-MAKES[a].n}).slice(0,30);
-  $('#makeLinks').innerHTML = mk.map(function(k){ return '<button type="button" data-make="'+k+'">'+esc(MAKES[k].label)+'<small>'+MAKES[k].n+'</small></button>'; }).join('');
+  $('#makeLinks').innerHTML = mk.map(function(k){ return '<button type="button" data-make="'+k+'">'+esc(MAKES[k].label)+'</button>'; }).join('');
 }
 
 function applyStatic(){
@@ -795,7 +795,7 @@ function answer(msg){
       var rs = search(f), kc = {}; rs.forEach(function(r){kc[r.it.k]=(kc[r.it.k]||0)+1});
       var ks = Object.keys(kc).sort(function(a,b){return kc[b]-kc[a]});
       if(!ks.length) return {text:ty.none(q), contact:true, ask:q};
-      return {text:ty.needKind(q)+'\n'+ks.map(function(k){return '• '+kindName(k)+' ('+kc[k]+')'}).join('\n'), kindChips:ks.slice(0,6), vehicle:q, f:f};
+      return {text:ty.needKind(q)+'\n'+ks.map(function(k){return '• '+kindName(k)}).join('\n'), kindChips:ks.slice(0,6), vehicle:q, f:f};
     }
     var res = search(f).sort(SORTS[0]);
     if(res.length){
