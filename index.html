@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A&D Truck & Auto Parts | Milwaukee</title>
 <meta name="description" content="Refacciones usadas OEM en Milwaukee: espejos, faros, rines, puertas, motores y más. Busca por año, marca y modelo. Used OEM auto parts in Milwaukee.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5B800'/%3E%3Ctext x='32' y='44' font-family='Impact,Arial Narrow,sans-serif' font-size='34' text-anchor='middle' fill='%2315222E'%3EA%26D%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --concrete:#E7E9E8; --paper:#FFFFFF; --ink:#15222E; --steel:#4F5B63; --line:#BCC3C6;
-  --yellow:#F5B800; --yellow-d:#C99700; --rust:#A93522; --photo:#D3D8DA;
+  --brand:#1C6A88; --brand-d:#14536B; --lit:#8AD0EA; --tint:#D6ECF5; --red:#8A1C24; --rust:#A93522; --photo:#D3D8DA;
   --f-disp:'Big Shoulders Display','Arial Narrow','Roboto Condensed',Impact,sans-serif;
   --f-sten:'Big Shoulders Stencil Display','Big Shoulders Display','Arial Narrow',Impact,sans-serif;
   --f-body:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -25,29 +25,44 @@ body{margin:0;background:var(--concrete);color:var(--ink);font:400 16px/1.5 var(
 img{max-width:100%;display:block}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--yellow)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--lit)}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* encabezado */
 .top{background:var(--paper);border-bottom:2px solid var(--ink)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto}
-.brand b{font:800 44px/1 var(--f-sten);letter-spacing:.01em}
-.brand span{font:700 19px/1 var(--f-disp);color:var(--steel);letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--ink)}
+.brand .nm{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font:800 44px/1 var(--f-sten);letter-spacing:.01em;color:var(--brand)}
+.brand .nm span{font:700 19px/1 var(--f-disp);color:var(--red);letter-spacing:.02em}
 .lang{display:flex;border:2px solid var(--ink)}
 .lang button{border:0;background:var(--paper);padding:6px 12px;font-weight:600;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--yellow-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--brand);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--brand-d)}
 .btn.ink{background:var(--ink);color:#fff}
 .btn.ink:hover{background:#26394a}
-.btn.line{background:var(--paper)}
+.btn.line{background:var(--paper);color:var(--ink)}
 .btn.line:hover{background:var(--concrete)}
 .btn.small{min-height:38px;padding:6px 12px;font-size:14px}
-.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--ink) 0 10px,var(--yellow) 10px 20px)}
+.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--brand) 10px 20px)}
 
 /* portada */
+.hgrid{display:grid;grid-template-columns:1fr;gap:20px}
+.hmain{min-width:0}
+.yard{margin:0;position:relative;border:3px solid var(--ink);background:var(--photo);aspect-ratio:16/7;overflow:hidden;order:-1}
+.yard img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.yard figcaption{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:800 18px/1 var(--f-disp);letter-spacing:.03em;padding:8px 14px}
+@media (min-width:980px){
+  .hgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
+  .yard{order:0;aspect-ratio:4/5;margin-top:8px;box-shadow:10px 10px 0 var(--brand)}
+  .yard img{object-position:42% 50%}
+  .hero h1{max-width:9ch}
+}
+.shelf{display:block;width:100%;height:100%;min-height:180px;object-fit:cover;border:3px solid #fff}
+
 .hero{padding:44px 0 28px}
 .hero h1{margin:0 0 14px;font:900 clamp(46px,9vw,104px)/.9 var(--f-disp);letter-spacing:-.005em;max-width:12ch}
 .hero p.lead{margin:0 0 24px;font-size:18px;color:var(--steel);max-width:54ch}
@@ -61,12 +76,12 @@ a{color:inherit}
 .guided select:disabled{background:#d9dcdc;color:#7a868d}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:900px}
 .chip{min-height:38px;padding:4px 14px;border:2px solid var(--ink);background:var(--paper);font-weight:600;cursor:pointer;font-size:15px}
-.chip:hover{background:var(--yellow)}
+.chip:hover{background:var(--tint)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
 .chip small{font-weight:500;color:var(--steel);margin-left:4px}
 .chip[aria-pressed="true"] small{color:#cfd6da}
 .askline{margin-top:20px;font-size:16px;color:var(--steel)}
-.askline button{border:0;background:none;padding:0;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--yellow);text-underline-offset:3px;cursor:pointer}
+.askline button{border:0;background:none;padding:0;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--brand);text-underline-offset:3px;cursor:pointer}
 
 /* resultados */
 .bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0;border-top:2px solid var(--ink)}
@@ -77,17 +92,17 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:12px}
 .tag{background:var(--paper);border:2px solid var(--ink);display:flex;flex-direction:column;min-width:0}
 .tag-top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:9px;padding:6px 10px;font:800 15px/1 var(--f-sten);letter-spacing:.05em}
-.tag-top::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--concrete);box-shadow:0 0 0 2px var(--yellow);flex:none}
+.tag-top::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--concrete);box-shadow:0 0 0 2px var(--brand);flex:none}
 .photo{position:relative;aspect-ratio:4/3;background:var(--photo);overflow:hidden;border:0;padding:0;width:100%;cursor:pointer;display:block}
 .photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
 .photo .none{position:absolute;inset:0;display:grid;place-items:center;font:800 22px/1 var(--f-sten);color:#8a959b;letter-spacing:.06em}
-.price{z-index:2;position:absolute;left:0;bottom:0;background:var(--yellow);color:var(--ink);font:800 30px/1 var(--f-sten);padding:7px 14px 6px;border-top:2px solid var(--ink);border-right:2px solid var(--ink)}
+.price{z-index:2;position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:800 30px/1 var(--f-sten);padding:7px 14px 6px;border-top:2px solid var(--ink);border-right:2px solid var(--ink)}
 .tag-body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tag-body h3{margin:0;font:700 17px/1.25 var(--f-body)}
 .tag-body .sub{color:var(--steel);font-size:14px;line-height:1.35}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{font-size:13px;font-weight:600;border:1.5px solid var(--ink);padding:1px 8px}
-.badge.fit{background:var(--yellow)}
+.badge.fit{background:var(--tint)}
 .actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .actions .btn{flex:1;padding-inline:8px}
 .more{display:flex;justify-content:center;padding:14px 0 36px}
@@ -99,9 +114,9 @@ a{color:inherit}
 /* datos del yonke */
 .info{background:var(--ink);color:#fff;margin-top:20px}
 .info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding-block:34px}
-.info h2{margin:0 0 8px;font:800 26px/1 var(--f-disp);color:var(--yellow)}
+.info h2{margin:0 0 8px;font:800 26px/1 var(--f-disp);color:var(--lit)}
 .info p{margin:0 0 6px}
-.info a{color:#fff;text-decoration-color:var(--yellow);text-underline-offset:3px}
+.info a{color:#fff;text-decoration-color:var(--lit);text-underline-offset:3px}
 .foot{background:var(--ink);color:#b8c2c8;font-size:14px;padding:0 0 28px}
 .foot .wrap{border-top:1px solid #3a4b5a;padding-top:16px}
 
@@ -121,23 +136,23 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .dl .big{font:800 40px/1 var(--f-sten)}
 .dl dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
 .dl dt{color:var(--steel)} .dl dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.dl .x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:2px solid var(--ink);background:var(--yellow);font:800 22px/1 var(--f-body);cursor:pointer}
+.dl .x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:2px solid var(--ink);background:var(--lit);font:800 22px/1 var(--f-body);cursor:pointer}
 .dl .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .note{font-size:13px;color:var(--steel)}
 
 /* chat */
-.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--yellow);border:3px solid var(--yellow);padding:12px 18px;font:800 22px/1 var(--f-disp);cursor:pointer;box-shadow:0 4px 0 rgba(21,34,46,.35)}
-.fab i{width:12px;height:12px;border-radius:50%;background:var(--yellow);flex:none}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--lit);border:3px solid var(--lit);padding:12px 18px;font:800 22px/1 var(--f-disp);cursor:pointer;box-shadow:0 4px 0 rgba(21,34,46,.35)}
+.fab i{width:12px;height:12px;border-radius:50%;background:var(--lit);flex:none}
 .chat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));background:var(--paper);border:3px solid var(--ink);display:none;flex-direction:column;box-shadow:0 8px 0 rgba(21,34,46,.3)}
 .chat.open{display:flex}
 .chat header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
 .chat header b{font:800 22px/1 var(--f-disp);margin-right:auto}
-.chat header .dot{width:10px;height:10px;border-radius:50%;background:var(--yellow)}
-.chat header button{width:40px;height:40px;border:2px solid var(--yellow);background:none;color:var(--yellow);font:800 20px/1 var(--f-body);cursor:pointer}
+.chat header .dot{width:10px;height:10px;border-radius:50%;background:var(--lit)}
+.chat header button{width:40px;height:40px;border:2px solid var(--lit);background:none;color:var(--lit);font:800 20px/1 var(--f-body);cursor:pointer}
 .msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--concrete)}
 .m{max-width:92%;padding:9px 12px;border:2px solid var(--ink);font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 .m.bot{background:var(--paper);align-self:flex-start}
-.m.me{background:var(--yellow);align-self:flex-end}
+.m.me{background:var(--tint);align-self:flex-end}
 .m.typing{color:var(--steel)}
 .mini{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);padding:6px;max-width:100%}
 .mini .im{width:70px;height:52px;flex:none;background:var(--photo);overflow:hidden}
@@ -150,12 +165,13 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .sugs{display:flex;gap:6px;flex-wrap:wrap}
 .chat form{display:flex;border-top:3px solid var(--ink)}
 .chat input{flex:1;min-width:0;border:0;padding:0 12px;height:52px;font-size:16px;background:var(--paper);border-radius:0}
-.chat form button{border:0;border-left:3px solid var(--ink);background:var(--yellow);padding:0 18px;font-weight:700;cursor:pointer}
+.chat form button{border:0;border-left:3px solid var(--ink);background:var(--brand);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
 
 @media (max-width:760px){
-  .brand b{font-size:38px} .brand span{display:none}
+  .brand img{width:52px;height:52px} .brand .nm{flex-direction:column;gap:3px} .brand b{font-size:34px} .brand .nm span{font-size:15px}
+  .top .wrap{gap:10px 12px} .top .wrap>.btn{flex:1 1 100%}
   .hero{padding-top:28px}
-  .find{flex-direction:column} .find input{border-right:3px solid var(--ink);border-bottom:0} .find .btn{width:100%}
+  .find{flex-direction:column} .find input{flex:none;height:56px;border-right:3px solid var(--ink);border-bottom:0} .find .btn{width:100%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .tag-body{padding:9px 9px 11px} .tag-body h3{font-size:15px} .price{font-size:24px;padding:5px 10px 4px}
   .actions{flex-direction:column} .actions .btn{width:100%}
@@ -169,7 +185,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="A&D Truck & Auto Parts"><b>A&amp;D</b><span>Truck &amp; Auto Parts</span></a>
+    <a class="brand" href="#" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><span class="nm"><b>A&amp;D</b><span>Truck &amp; Auto Parts</span></span></a>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -181,7 +197,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 
 <main>
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hgrid">
+     <div class="hmain">
       <h1 id="h1"></h1>
       <p class="lead" id="lead"></p>
       <form class="find" id="findForm" role="search">
@@ -197,6 +214,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
       </div>
       <div class="kinds" id="kinds" role="group"></div>
       <p class="askline" id="askline"></p>
+     </div>
+     <figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" fetchpriority="high"><figcaption>450 S 11th St · Milwaukee</figcaption></figure>
     </div>
   </section>
 
@@ -221,6 +240,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
     <div><h2 id="iHoursT"></h2><p id="iHours"></p></div>
     <div><h2 id="iWhereT"></h2><p id="iWhere"></p></div>
     <div><h2 id="iCallT"></h2><p id="iCall"></p></div>
+    <img class="shelf" src="img/estantes.jpg" width="900" height="600" alt="Estantes con alternadores y piezas / Shelves of alternators and parts" loading="lazy">
   </div>
 </section>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
