@@ -613,7 +613,7 @@ function search(f){
   return out;
 }
 var SORTS = [
-  function(a,b){return a.rank-b.rank || b.it.y2-a.it.y2 || a.it.p-b.it.p},
+  function(a,b){return a.rank-b.rank || ((a.it.im&&a.it.im.length)?0:1)-((b.it.im&&b.it.im.length)?0:1) || b.it.y2-a.it.y2 || a.it.p-b.it.p},
   function(a,b){return a.rank-b.rank || a.it.p-b.it.p},
   function(a,b){return a.rank-b.rank || b.it.p-a.it.p}
 ];
