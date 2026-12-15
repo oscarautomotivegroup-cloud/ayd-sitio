@@ -103,6 +103,7 @@ a{color:inherit}
 .photo{position:relative;aspect-ratio:4/3;background:var(--photo);overflow:hidden;border:0;padding:0;width:100%;cursor:pointer;display:block}
 .photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
 .photo .none{position:absolute;inset:0;display:grid;place-items:center;font:800 22px/1 var(--f-sten);color:#8a959b;letter-spacing:.06em}
+.cfbadge{z-index:2;position:absolute;left:0;top:0;background:var(--ink);color:#fff;font:700 11px/1 var(--f-sten);letter-spacing:.03em;padding:4px 8px;border-bottom-right-radius:4px}
 .price{z-index:2;position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:800 30px/1 var(--f-sten);padding:7px 14px 6px;border-top:2px solid var(--ink);border-right:2px solid var(--ink)}
 .tag-body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tag-body h3{margin:0;font:700 17px/1.25 var(--f-body)}
@@ -151,6 +152,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .dl .x{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:2px solid var(--ink);background:var(--lit);font:800 22px/1 var(--f-body);cursor:pointer}
 .dl .go{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .note{font-size:13px;color:var(--steel)}
+.cfnote{background:var(--tint);border:1.5px solid var(--ink);padding:8px 10px;margin:4px 0 10px}
 
 /* chat */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(21,34,46,.35))}
@@ -394,7 +396,7 @@ var T = {
   hoursT:'Horario', hours:'Lunes a viernes, 8:30 am a 5:00 pm.', whereT:'Dónde estamos', where:'450 S 11th St, Milwaukee, WI 53204', map:'Ver en el mapa',
   callT:'Llámanos o mándanos mensaje', callP:'Hablamos español e inglés. Las piezas son para recoger en el yonke; si necesitas envío, pregúntanos.',
   foot:'© A&D Truck & Auto Parts. Inventario y precios sujetos a cambio; llama para confirmar antes de venir.',
-  nophoto:'Sin foto', photosOf:'Fotos de', close:'Cerrar', askThis:'Preguntar por esta pieza', pickup:'Para recoger en Milwaukee. Llama para confirmar que sigue disponible.',
+  nophoto:'Sin foto', photosOf:'Fotos de', close:'Cerrar', askThis:'Preguntar por esta pieza', pickup:'Para recoger en Milwaukee. Llama para confirmar que sigue disponible.', cfBadge:'Foto del vehículo', cfNote:'Estas fotos son del vehículo del que viene la pieza, no de la pieza por separado. El color, lado o detalle exacto puede variar — llama para confirmarlo.',
   chatT:'Asistente A&D', chatPh:'Escribe tu pregunta…', chatSend:'Enviar', chatLbl:'Mensaje para el asistente', typing:'Buscando…', micChat:'Hablar al asistente',
   hello:'Hola, soy el asistente de A&D. Dime la pieza y tu vehículo (año, marca y modelo). Por ejemplo: espejo derecho Ford Escape 2013.',
   sugs:[],
@@ -420,7 +422,7 @@ var T = {
   hoursT:'Hours', hours:'Monday to Friday, 8:30 am to 5:00 pm.', whereT:'Where we are', where:'450 S 11th St, Milwaukee, WI 53204', map:'Open map',
   callT:'Call or text us', callP:'We speak English and Spanish. Parts are for pickup at the yard; if you need shipping, ask us.',
   foot:'© A&D Truck & Auto Parts. Inventory and prices subject to change; call to confirm before you come.',
-  nophoto:'No photo', photosOf:'Photos of', close:'Close', askThis:'Ask about this part', pickup:'For pickup in Milwaukee. Call to confirm it is still available.',
+  nophoto:'No photo', photosOf:'Photos of', close:'Close', askThis:'Ask about this part', pickup:'For pickup in Milwaukee. Call to confirm it is still available.', cfBadge:'Vehicle photo', cfNote:'These photos show the vehicle the part comes from, not the part by itself. The exact color, side or detail may vary — call to confirm.',
   chatT:'A&D Assistant', chatPh:'Type your question…', chatSend:'Send', chatLbl:'Message for the assistant', typing:'Searching…', micChat:'Speak to the assistant',
   hello:"Hi, I'm the A&D assistant. Tell me the part and your vehicle (year, make and model). For example: right mirror Ford Escape 2013.",
   sugs:[],
@@ -577,7 +579,7 @@ function sub(it){
   return s.join(' · ');
 }
 function shortId(it){ return it.i; }
-function imgTag(it, alt){ return it.im && it.im[0] ? '<img loading="lazy" decoding="async" src="'+esc(it.im[0])+'" alt="'+esc(alt||it.t)+'" onerror="this.remove()">' : ''; }
+function imgTag(it, alt){ if(!(it.im && it.im[0])) return ''; return '<img loading="lazy" decoding="async" src="'+esc(it.im[0])+'" alt="'+esc(alt||it.t)+'" onerror="this.remove()">'+(it.cf?'<span class="cfbadge">'+esc(t().cfBadge)+'</span>':''); }
 
 function card(r){
   var it = r.it;
@@ -767,7 +769,7 @@ function openDetail(id){
   var it = byId(id); if(!it) return; var ty = t(), dlg = $('#det'), ph = it.im||[];
   dlg.innerHTML = '<div class="dl"><div class="gal"><div class="main" id="mainPh">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="'+esc(it.t)+'" onerror="this.remove()">':'')+'</div>'+
     (ph.length>1?'<div class="thumbs">'+ph.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-current="'+(i===0)+'" aria-label="'+ty.photosOf+' '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="'+esc(it.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()"></button>'}).join('')+'</div>':'')+'</div>'+
-    '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+
+    '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+(it.cf?'<p class="note cfnote">'+esc(ty.cfNote)+'</p>':'')+
     '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd><dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>'+
     (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
@@ -784,7 +786,7 @@ function miniCards(list){
   var ty = t();
   return '<div class="stack">'+list.map(function(r){ var it=r.it, dm=donorMilesTxt(it);
     return '<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(sub(it))+(r.rank===2?' · '+esc(ty.fit):'')+(r.qty>1?' · ×'+r.qty:'')+
-      '<span class="meta">'+esc(ty.stock)+': '+esc(it.i)+(dm?' · '+esc(ty.donor)+': '+esc(dm):'')+'</span>'+
+      '<span class="meta">'+esc(ty.stock)+': '+esc(it.i)+(dm?' · '+esc(ty.donor)+': '+esc(dm):'')+(it.cf?' · '+esc(ty.cfBadge):'')+'</span>'+
       '</div><div class="pr">$'+it.p+'</div><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(ty.see)+'</button></div>'; }).join('')+'</div>';
 }
 function contactRow(msg){
