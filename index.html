@@ -425,7 +425,9 @@ function variants(md){
   return v;
 }
 var KINDS = {}, MAKES = {}, MODELS = {};
+var SIDE_RE = /^(L|R)\b/i;
 DATA.forEach(function(it){
+  if(!it.s){ var sm = SIDE_RE.exec(it.r||it.t||''); if(sm) it.s = sm[1].toUpperCase(); }
   it._mk = norm(it.mk); it._mv = variants(it.md);
   it._fit = [];
   var re = /([A-Z0-9][A-Z0-9 \/\-]*?) (\d{4})(?:-(\d{4}))?(?=\s|$)/g, m;
@@ -516,7 +518,7 @@ function search(f){
   for(var i=0;i<DATA.length;i++){
     var it = DATA[i], rank = 1;
     if(f.kind && it.k!==f.kind) continue;
-    if(f.side && it.s && it.s!==f.side) continue;
+    if(f.side && it.s!==f.side) continue;
     if(f.size && !new RegExp('\\b'+f.size+'x','i').test(it.t+' '+it.r)) continue;
     if(f.heated && !/heated/i.test(it.t)) continue;
     if(f.blind && !/blind spot/i.test(it.t)) continue;
@@ -741,12 +743,11 @@ function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = 
 /* detalle */
 function openDetail(id){
   var it = byId(id); if(!it) return; var ty = t(), dlg = $('#det'), ph = it.im||[];
-  var fitTxt = (it.f||'').replace(/\s+/g,' ').trim();
   dlg.innerHTML = '<div class="dl"><div class="gal"><div class="main" id="mainPh">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="'+esc(it.t)+'" onerror="this.remove()">':'')+'</div>'+
     (ph.length>1?'<div class="thumbs">'+ph.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-current="'+(i===0)+'" aria-label="'+ty.photosOf+' '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="'+esc(it.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()"></button>'}).join('')+'</div>':'')+'</div>'+
     '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+
     '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd><dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>'+
-    (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+(fitTxt?'<dt>'+esc(ty.fitl)+'</dt><dd>'+esc(fitTxt)+'</dd>':'')+
+    (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+
     (it.mi && +String(it.mi).replace(/,/g,'')>=1000?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(Number(String(it.mi).replace(/,/g,'')).toLocaleString('en-US'))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div></div></div>';
   dlg.dataset.id = it.i;
