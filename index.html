@@ -391,7 +391,7 @@ var T = {
   any:'Todos', anyF:'Todas', pickMake:'Elige marca', ask:'¿No la encuentras? ', askBtn:'Pregúntale al asistente', fab:'Pregunta aquí',
   results:function(n){return n===1?'1 pieza':n+' piezas'}, all:'Todo el inventario', sort:'Ordenar', sorts:['Más nuevos primero','Precio: menor a mayor','Precio: mayor a menor'],
   more:function(n){return 'Ver más ('+n+')'}, clear:'Quitar filtros', see:'Ver', ask1:'Preguntar', side:{L:'Izquierdo (conductor)',R:'Derecho (pasajero)'}, sideShort:{L:'Izquierdo',R:'Derecho'},
-  both:'Ambos lados', fit:'También le queda', stock:'Stock', donor:'Millas del carro', det:'Detalle', fitl:'Compatible con', years:'Años', pn:'Pieza', call:'Llamar', callNum:'Llamar ',
+  both:'Ambos lados', fit:'También le queda', stock:'Stock', donor:'Millas del carro', det:'Detalle', specs:'Vehículo', fitl:'Compatible con', years:'Años', pn:'Pieza', call:'Llamar', callNum:'Llamar ',
   emptyT:'No lo veo en el inventario', emptyP:'A veces entra mercancía nueva el mismo día. Pregúntale al asistente o llámanos, y lo buscamos.',
   hoursT:'Horario', hours:'Lunes a viernes, 8:30 am a 5:00 pm.', whereT:'Dónde estamos', where:'450 S 11th St, Milwaukee, WI 53204', map:'Ver en el mapa',
   callT:'Llámanos o mándanos mensaje', callP:'Hablamos español e inglés. Las piezas son para recoger en el yonke; si necesitas envío, pregúntanos.',
@@ -417,7 +417,7 @@ var T = {
   any:'All', anyF:'All', pickMake:'Pick a make', ask:"Can't find it? ", askBtn:'Ask the assistant', fab:'Ask here',
   results:function(n){return n===1?'1 part':n+' parts'}, all:'All inventory', sort:'Sort', sorts:['Newest first','Price: low to high','Price: high to low'],
   more:function(n){return 'Show more ('+n+')'}, clear:'Clear filters', see:'View', ask1:'Ask', side:{L:'Left (driver)',R:'Right (passenger)'}, sideShort:{L:'Left',R:'Right'},
-  both:'Both sides', fit:'Also fits', stock:'Stock', donor:'Donor car miles', det:'Details', fitl:'Fits', years:'Years', pn:'Part', call:'Call', callNum:'Call ',
+  both:'Both sides', fit:'Also fits', stock:'Stock', donor:'Donor car miles', det:'Details', specs:'Vehicle', fitl:'Fits', years:'Years', pn:'Part', call:'Call', callNum:'Call ',
   emptyT:"I don't see it in inventory", emptyP:'New parts sometimes come in the same day. Ask the assistant or call us and we will look for it.',
   hoursT:'Hours', hours:'Monday to Friday, 8:30 am to 5:00 pm.', whereT:'Where we are', where:'450 S 11th St, Milwaukee, WI 53204', map:'Open map',
   callT:'Call or text us', callP:'We speak English and Spanish. Parts are for pickup at the yard; if you need shipping, ask us.',
@@ -574,6 +574,17 @@ function filt(){ return {size:state.size, year:state.year||0, make:state.make, m
 function kindName(k){ return KINDS[k] ? KINDS[k][lang] : k; }
 function donorMilesTxt(it){ var v = it.mi && +String(it.mi).replace(/,/g,''); return (v>=1000) ? Number(v).toLocaleString('en-US') : ''; }
 function title(it){ if(!it.mk || it.mk==='Unknown') return it.r || kindName(it.k); return (it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+' '+it.mk+' '+it.md; }
+function specsTxt(it){
+  var p = [];
+  if(it.tr) p.push(it.tr);
+  if(it.bd) p.push(it.bd);
+  if(it.dr) p.push(it.dr);
+  if(it.cy || it.en) p.push((it.cy?it.cy+'cyl ':'')+(it.en?it.en+'L':''));
+  if(it.tn) p.push(it.tn+(it.ns?' ('+it.ns+'spd)':''));
+  if(it.fu) p.push(it.fu);
+  if(it.ws) p.push(it.ws+'" '+(lang==='en'?'wheels':'rines'));
+  return p.join(' · ');
+}
 function detailTxt(it){ return it.rc || it.r || ''; }
 function sub(it){
   var s = [kindName(it.k)]; if(it.s) s.push(t().sideShort[it.s]);
@@ -775,6 +786,7 @@ function openDetail(id){
     '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+(it.cf?'<p class="note cfnote">'+esc(ty.cfNote)+'</p>':'')+
     '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd>'+((it.mk && it.mk!=='Unknown')?'<dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>':'')+
     (detailTxt(it)?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(detailTxt(it))+'</dd>':'')+
+    (specsTxt(it)?'<dt>'+esc(ty.specs)+'</dt><dd>'+esc(specsTxt(it))+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div></div></div>';
   dlg.dataset.id = it.i;
