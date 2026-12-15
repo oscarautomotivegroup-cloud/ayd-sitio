@@ -245,14 +245,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 /* categorias */
 .cats{padding:36px 0 8px}
 .cats h2,.makes h2,.faq h2,.comments h2{margin:0 0 16px;font:800 34px/1 var(--f-disp)}
-.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;text-align:left;min-height:116px}
-.cat svg{width:44px;height:44px;color:var(--brand);flex:none}
-.cat b{font:800 20px/1.05 var(--f-disp)}
-.cat small{color:var(--steel);font-size:13px;margin-top:auto}
-.cat:hover{background:var(--tint)}
-.cat[aria-pressed="true"]{background:var(--ink);color:#fff}
-.cat[aria-pressed="true"] svg{color:var(--lit)} .cat[aria-pressed="true"] small{color:#b8c2c8}
+.catselect{width:100%;max-width:520px;padding:16px 18px;border:2px solid var(--ink);background:var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2315222e" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 16px center/18px 18px;appearance:none;-webkit-appearance:none;font:700 18px/1.2 inherit;color:var(--ink);cursor:pointer}
+.catselect:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* marcas */
 .makes{padding:34px 0 8px}
 .mlinks{display:flex;flex-wrap:wrap;gap:8px 8px}
@@ -366,7 +360,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 
   <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
 
-  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catgrid" id="kinds" role="group"></div></div></section>
+  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><select class="catselect" id="kinds"></select></div></section>
 
   <section id="resultados" aria-live="polite">
     <div class="wrap">
@@ -810,7 +804,8 @@ function fillSelects(){
   var ks = Object.keys(KINDS).sort(function(a,b){return KINDS[b].n-KINDS[a].n});
   $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
   $('#fKind').value = state.kind||'';
-  $('#kinds').innerHTML = ks.map(function(k){return '<button type="button" class="cat" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+icon(k)+'<b>'+esc(KINDS[k][lang])+'</b></button>'}).join('');
+  $('#kinds').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
+  $('#kinds').value = state.kind||'';
   if(typeof cbSync==='function') cbSync();
 }
 function fillModels(){
@@ -918,7 +913,7 @@ function render(){
   $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(n);
   var sd = $('#sides'); sd.hidden = !SIDE_KINDS[state.kind];
   if(!sd.hidden) sd.innerHTML = ['','L','R'].map(function(s){ var lab = s? ty.sideShort[s] : ty.both; return '<button type="button" class="chip" data-side="'+s+'" aria-pressed="'+(state.side===s)+'">'+esc(lab)+'</button>'}).join('');
-  $('#clear').hidden = !hasFilter(); $$('#kinds .cat').forEach(function(c){ c.setAttribute('aria-pressed', state.kind===c.getAttribute('data-kind')) }); if(typeof cbSync==='function') cbSync();
+  $('#clear').hidden = !hasFilter(); $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync();
   var g = $('#grid'); g.innerHTML = state.res.slice(0,state.shown).map(card).join('');
   var rest = n - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
   var em = $('#empty'); em.hidden = n>0;
@@ -982,7 +977,7 @@ function cbMake(selId, labId){
 function cbSync(){ CBS.forEach(function(c){ c.sync(); }); }
 function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbSync(); }
 
-function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
+function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
 /* detalle */
 function openDetail(id){
@@ -1139,6 +1134,7 @@ $('#fYear').addEventListener('change', function(){ state.year = +this.value||0; 
 $('#fMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); render(); goInventory('results'); });
 $('#fModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); render(); goInventory('results'); });
 $('#fKind').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); goInventory('results'); });
+$('#kinds').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); });
 $('#sort').addEventListener('change', function(){ state.sort = +this.value; render(); });
 $('#clear').addEventListener('click', function(){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); });
 $('#moreBtn').addEventListener('click', function(){ state.shown += 24; render(); });
