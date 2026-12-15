@@ -235,6 +235,13 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .trust .tb:last-child{border-right:0;margin-right:0}
 .trust b{display:block;font:900 32px/1 var(--f-disp);color:var(--brand)}
 .trust span{display:block;margin-top:4px;font-size:14px;color:var(--steel)}
+/* pagina de inventario (separada de la principal) */
+.invhead{background:var(--ink);color:#fff;padding-block:26px;border-bottom:4px solid var(--brand)}
+.invhead .back{display:inline-block;color:#cfd6da;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:8px}
+.invhead .back:hover{color:#fff;text-decoration:underline}
+.invhead .back::before{content:"← "}
+.invhead h1{margin:0;font:800 clamp(26px,4.4vw,42px)/1.05 var(--f-sten);text-transform:uppercase}
+
 /* categorias */
 .cats{padding:36px 0 8px}
 .cats h2,.makes h2,.faq h2,.comments h2{margin:0 0 16px;font:800 34px/1 var(--f-disp)}
@@ -306,7 +313,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><nav id="navLinks" aria-label="Accesos"></nav><a id="uPhone" href="tel:+14146431189"></a></div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><svg class="nm" viewBox="0 0 360 100" role="img" aria-label="A&amp;D Truck &amp; Auto Parts"><text x="0" y="44" textLength="360" lengthAdjust="spacingAndGlyphs" class="l1">A&amp;D TRUCK</text><text x="0" y="94" textLength="360" lengthAdjust="spacingAndGlyphs" class="l2">&amp; AUTO PARTS</text></svg></a>
+    <a class="brand" href="#" id="brandHome" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><svg class="nm" viewBox="0 0 360 100" role="img" aria-label="A&amp;D Truck &amp; Auto Parts"><text x="0" y="44" textLength="360" lengthAdjust="spacingAndGlyphs" class="l1">A&amp;D TRUCK</text><text x="0" y="94" textLength="360" lengthAdjust="spacingAndGlyphs" class="l2">&amp; AUTO PARTS</text></svg></a>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">Español</button>
       <button type="button" data-lang="en" aria-pressed="false">English</button>
@@ -316,6 +323,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 </header>
 
 <main>
+ <div id="pageHome">
   <section class="hero" id="heroTop">
     <div class="wrap herogrid">
      <div class="panel panel-find">
@@ -351,6 +359,12 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
   <section class="yardstrip"><div class="wrap"><figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" loading="lazy"><figcaption><a href="https://maps.app.goo.gl/9pkkRK43weefEJS68" target="_blank" rel="noopener">450 S 11th St · Milwaukee</a></figcaption></figure></div></section>
 
   <section class="trust" aria-label="A&D"><div class="wrap" id="trust"></div></section>
+ </div>
+
+ <div id="pageInv" hidden>
+  <section class="invhead"><div class="wrap"><a class="back" href="#" id="backHome"></a><h1 id="invT"></h1></div></section>
+
+  <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
 
   <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catgrid" id="kinds" role="group"></div></div></section>
 
@@ -368,9 +382,9 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
       <div class="empty" id="empty" hidden></div>
     </div>
   </section>
+ </div>
 </main>
 
-<section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
 <section class="faq"><div class="wrap"><h2 id="faqT"></h2><div id="faqList"></div></div></section>
 
 <section class="comments"><div class="wrap"><h2 id="comT"></h2><p id="comP"></p>
@@ -837,7 +851,7 @@ Object.assign(T.es,{
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes', comT:'Lo que dicen nuestros clientes', comP:'Déjanos tu comentario con tu cuenta de Facebook.',
  trust:[['piezas','en inventario'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
  sellT:'¿Tienes un carro viejo o chocado? Te lo compramos', sellP:'Compramos carros usados, viejos o chocados en Milwaukee. Trae tu carro y te pagamos el mismo día.', sellReq:['Título del carro a tu nombre','Identificación con foto'], sellBtn:'Llamar para cotizar',
- navCats:'Categorías', navInv:'Ver inventario', navSell:'Vende tu carro',
+ navCats:'Categorías', navInv:'Ver inventario', navSell:'Vende tu carro', invT:'Inventario completo', backHome:'Volver al inicio',
  pillInv:'Ver inventario', pillCats:'Categorías',
  footTag:'Piezas OEM usadas en Milwaukee · (414) 643-1189',
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
@@ -852,7 +866,7 @@ Object.assign(T.en,{
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions', comT:'What our customers say', comP:'Leave us a comment with your Facebook account.',
  trust:[['parts','in stock'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
  sellT:'Have an old or wrecked car? We buy it', sellP:'We buy used, old or wrecked cars in Milwaukee. Bring your car and get paid the same day.', sellReq:['Car title in your name','Photo ID'], sellBtn:'Call for a quote',
- navCats:'Categories', navInv:'View inventory', navSell:'Sell your car',
+ navCats:'Categories', navInv:'View inventory', navSell:'Sell your car', invT:'Full inventory', backHome:'Back to home',
  pillInv:'View inventory', pillCats:'Categories',
  footTag:'Used OEM parts in Milwaukee · (414) 643-1189',
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
@@ -869,9 +883,10 @@ function applyExtra(){
   $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
   $('#sellT').textContent = ty.sellT; $('#sellP').textContent = ty.sellP; $('#sellReq').innerHTML = ty.sellReq.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join(''); $('#sellBtn').textContent = ty.sellBtn;
-  $('#navLinks').innerHTML = '<a href="#porpieza">'+esc(ty.navCats)+'</a><a href="#resultados">'+esc(ty.navInv)+'</a><a href="#sell">'+esc(ty.navSell)+'</a>';
-  $('#findPills').innerHTML = '<a class="pill" href="#resultados">'+esc(ty.pillInv)+'</a><a class="pill" href="#porpieza">'+esc(ty.pillCats)+'</a>';
+  $('#navLinks').innerHTML = '<a href="#inventario" data-nav="inv-cats">'+esc(ty.navCats)+'</a><a href="#inventario" data-nav="inv">'+esc(ty.navInv)+'</a><a href="#sell" data-nav="sell">'+esc(ty.navSell)+'</a>';
+  $('#findPills').innerHTML = '<a class="pill" href="#inventario" data-nav="inv">'+esc(ty.pillInv)+'</a><a class="pill" href="#inventario" data-nav="inv-cats">'+esc(ty.pillCats)+'</a>';
   $('#footTag').textContent = ty.footTag;
+  $('#invT').textContent = ty.invT; $('#backHome').textContent = ty.backHome;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?(Math.floor(DATA.length/100)*100).toLocaleString('en-US')+'+ ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
   $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1]).replace('{ebay}','<a href="'+CFG.EBAY+'" target="_blank" rel="noopener">eBay</a>')+'</p></details>'; }).join('');
   var mk = Object.keys(MAKES).sort(function(a,b){return MAKES[b].n-MAKES[a].n}).slice(0,30);
@@ -1082,34 +1097,58 @@ function renderGreeting(){ say(t().hello); var s = document.createElement('div')
 function openChat(){ $('#chat').classList.add('open'); $('#fab').hidden = true; if(!greeted){ greeted = true; renderGreeting(); } setTimeout(function(){ $('#chatIn').focus(); }, 50); }
 function closeChat(){ $('#chat').classList.remove('open'); $('#fab').hidden = false; }
 
+/* ---------- navegacion entre "paginas" (inicio / inventario) ---------- */
+function showPage(id){ $('#pageHome').hidden = (id!=='home'); $('#pageInv').hidden = (id!=='inv'); }
+function routeFromHash(){ showPage(location.hash==='#inventario' ? 'inv' : 'home'); }
+function goInventory(target){
+  showPage('inv');
+  if(location.hash !== '#inventario'){ try{ history.pushState(null,'','#inventario'); }catch(x){ location.hash='inventario'; } }
+  requestAnimationFrame(function(){ var el = document.querySelector(target==='results' ? '#resultados' : '.invhead'); if(el) el.scrollIntoView({behavior:'smooth'}); });
+}
+function goHome(target){
+  showPage('home');
+  if(location.hash){ try{ history.pushState(null,'', location.pathname+location.search); }catch(x){} }
+  requestAnimationFrame(function(){ var el = target ? document.querySelector(target) : null; if(el) el.scrollIntoView({behavior:'smooth'}); else window.scrollTo({top:0,behavior:'smooth'}); });
+}
+window.addEventListener('popstate', routeFromHash);
+
 /* ---------- eventos ---------- */
 document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat]'); if(!el) return;
+  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav]'); if(!el) return;
   if(el.hasAttribute('data-open')){ openDetail(el.getAttribute('data-open')); }
   else if(el.hasAttribute('data-ask')){ var it = byId(el.getAttribute('data-ask')); if(it){ var d=$('#det'); if(d.open) d.close(); ask((lang==='es'?'¿Todavía tienen ':'Do you still have ')+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+'?'); } }
-  else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
-  else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
+  else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); goInventory('results'); }
+  else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); goInventory('results'); }
   else if(el.hasAttribute('data-side')){ state.side = el.getAttribute('data-side'); resetShown(); render(); }
   else if(el.hasAttribute('data-close')){ $('#det').close(); }
   else if(el.hasAttribute('data-ph')){ var d2 = $('#det'), i = +el.getAttribute('data-ph'), it2 = byId(d2.dataset.id); if(it2){ $('#mainPh').innerHTML = '<img src="'+esc(it2.im[i])+'" alt="'+esc(it2.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()">'; $$('.thumbs button',d2).forEach(function(b,j){ b.setAttribute('aria-current', j===i) }); } }
   else if(el.hasAttribute('data-lang')){ lang = el.getAttribute('data-lang'); try{localStorage.setItem('ayd_lang',lang)}catch(x){} applyStatic(); fillSelects(); render(); if(greeted && hist.length===0){ $('#msgs').innerHTML=''; renderGreeting(); } }
   else if(el.hasAttribute('data-open-chat')){ openChat(); }
+  else if(el.hasAttribute('data-nav')){
+    e.preventDefault();
+    var nv = el.getAttribute('data-nav');
+    if(nv==='sell'){ goHome('#sell'); }
+    else if(nv==='inv-cats'){ goInventory('top'); requestAnimationFrame(function(){ var c=$('#porpieza'); if(c) c.scrollIntoView({behavior:'smooth'}); }); }
+    else { goInventory('top'); }
+  }
 });
+$('#backHome').addEventListener('click', function(e){ e.preventDefault(); goHome(); });
+$('#brandHome').addEventListener('click', function(e){ e.preventDefault(); goHome(); });
 $('#det').addEventListener('click', function(e){ if(e.target===this) this.close(); });
-$('#fYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); render(); });
-$('#fMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); render(); });
-$('#fModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); render(); });
-$('#fKind').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); });
+$('#fYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); render(); goInventory('results'); });
+$('#fMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); render(); goInventory('results'); });
+$('#fModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); render(); goInventory('results'); });
+$('#fKind').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); goInventory('results'); });
 $('#sort').addEventListener('change', function(){ state.sort = +this.value; render(); });
 $('#clear').addEventListener('click', function(){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); });
 $('#moreBtn').addEventListener('click', function(){ state.shown += 24; render(); });
 $('#findForm').addEventListener('submit', function(e){
   e.preventDefault(); var q = $('#q').value.trim(); if(!q) return;
-  if(findByStock(q).length){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=q; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); return; }
+  if(findByStock(q).length){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=q; resetShown(); syncSelects(); render(); goInventory('results'); return; }
   var f = interpret(q);
   if(f.kind||f.make||f.mf||f.year){ applyFilters(f); }
   else { state.year=0; state.make=''; state.mf=''; state.kind=''; state.side=''; state.text=q; resetShown(); syncSelects(); render(); }
-  $('#resultados').scrollIntoView({behavior:'smooth'});
+  goInventory('results');
 });
 $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v = $('#chatIn').value; $('#chatIn').value=''; ask(v); });
 
@@ -1153,7 +1192,7 @@ $('#fab').addEventListener('click', openChat); $('#chatX').addEventListener('cli
 document.addEventListener('click', function(e){ if(e.target && e.target.id==='askBtn') openChat(); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('#chat').classList.contains('open') && !$('#det').open) closeChat(); });
 
-applyStatic(); fillSelects(); cbInit(); render();
+applyStatic(); fillSelects(); cbInit(); render(); routeFromHash();
 })();
 </script>
 </body>
