@@ -249,10 +249,11 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .catselect:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* marcas */
 .makes{padding:34px 0 8px}
-.mlinks{display:flex;flex-wrap:wrap;gap:8px 8px}
-.mlinks button{border:0;background:none;padding:6px 12px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
-.mlinks button:hover{border-color:var(--brand);background:var(--tint)}
-.mlinks small{color:var(--steel);margin-left:4px}
+.makeselects{display:flex;flex-wrap:wrap;gap:16px}
+.makeselects>div{flex:1 1 220px;max-width:320px}
+.makeselects label{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--steel);margin-bottom:6px}
+.makeselects select{width:100%;padding:16px 18px;border:2px solid var(--ink);background:var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2315222e" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 16px center/18px 18px;appearance:none;-webkit-appearance:none;font:700 18px/1.2 inherit;color:var(--ink);cursor:pointer}
+.makeselects select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* preguntas */
 .faq{padding:34px 0 40px}
 .faq details{background:var(--paper);border:2px solid var(--ink);margin-bottom:10px}
@@ -358,7 +359,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
  <div id="pageInv" hidden>
   <section class="invhead"><div class="wrap"><a class="back" href="#" id="backHome"></a><h1 id="invT"></h1></div></section>
 
-  <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
+  <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="makeselects"><div><label for="makesYear" id="lMakesYear"></label><select id="makesYear"></select></div><div><label for="makesMake" id="lMakesMake"></label><select id="makesMake"></select></div></div></div></section>
 
   <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><select class="catselect" id="kinds"></select></div></section>
 
@@ -797,9 +798,13 @@ function fillSelects(){
   var ty = t();
   $('#fYear').innerHTML = '<option value="">'+ty.any+'</option>' + (function(){var o='';for(var y=YMAX;y>=YMIN;y--) o+='<option value="'+y+'">'+y+'</option>';return o})();
   $('#fYear').value = state.year||'';
+  $('#makesYear').innerHTML = $('#fYear').innerHTML;
+  $('#makesYear').value = state.year||'';
   var mks = Object.keys(MAKES).sort(function(a,b){return MAKES[a].label.localeCompare(MAKES[b].label)});
   $('#fMake').innerHTML = '<option value="">'+ty.anyF+'</option>'+mks.map(function(k){return '<option value="'+k+'">'+esc(MAKES[k].label)+'</option>'}).join('');
   $('#fMake').value = state.make||'';
+  $('#makesMake').innerHTML = $('#fMake').innerHTML;
+  $('#makesMake').value = state.make||'';
   fillModels();
   var ks = Object.keys(KINDS).sort(function(a,b){return KINDS[b].n-KINDS[a].n});
   $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
@@ -884,14 +889,13 @@ function applyExtra(){
   $('#invT').textContent = ty.invT; $('#backHome').textContent = ty.backHome;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?(Math.floor(DATA.length/100)*100).toLocaleString('en-US')+'+ ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
   $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1]).replace('{ebay}','<a href="'+CFG.EBAY+'" target="_blank" rel="noopener">eBay</a>')+'</p></details>'; }).join('');
-  var mk = Object.keys(MAKES).sort(function(a,b){return MAKES[b].n-MAKES[a].n}).slice(0,30);
-  $('#makeLinks').innerHTML = mk.map(function(k){ return '<button type="button" data-make="'+k+'">'+esc(MAKES[k].label)+'</button>'; }).join('');
 }
 
 function applyStatic(){
   var ty = t(); document.documentElement.lang = lang;
   $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
   $('#lYear').textContent = ty.year; $('#lMake').textContent = ty.make; $('#lModel').textContent = ty.model; $('#lKind').textContent = ty.kind;
+  $('#lMakesYear').textContent = ty.year; $('#lMakesMake').textContent = ty.make;
   $('#askline').innerHTML = esc(ty.ask)+'<button type="button" id="askBtn">'+esc(ty.askBtn)+'</button>';
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
@@ -977,7 +981,7 @@ function cbMake(selId, labId){
 function cbSync(){ CBS.forEach(function(c){ c.sync(); }); }
 function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbSync(); }
 
-function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
+function syncSelects(){ $('#fYear').value = state.year||''; $('#makesYear').value = state.year||''; $('#fMake').value = state.make||''; $('#makesMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
 /* detalle */
 function openDetail(id){
@@ -1132,6 +1136,8 @@ $('#brandHome').addEventListener('click', function(e){ e.preventDefault(); goHom
 $('#det').addEventListener('click', function(e){ if(e.target===this) this.close(); });
 $('#fYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); render(); goInventory('results'); });
 $('#fMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); render(); goInventory('results'); });
+$('#makesYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); syncSelects(); render(); });
+$('#makesMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); syncSelects(); render(); });
 $('#fModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); render(); goInventory('results'); });
 $('#fKind').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); goInventory('results'); });
 $('#kinds').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); });
