@@ -574,9 +574,10 @@ function filt(){ return {size:state.size, year:state.year||0, make:state.make, m
 function kindName(k){ return KINDS[k] ? KINDS[k][lang] : k; }
 function donorMilesTxt(it){ var v = it.mi && +String(it.mi).replace(/,/g,''); return (v>=1000) ? Number(v).toLocaleString('en-US') : ''; }
 function title(it){ if(!it.mk || it.mk==='Unknown') return it.r || kindName(it.k); return (it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+' '+it.mk+' '+it.md; }
+function detailTxt(it){ return it.rc || it.r || ''; }
 function sub(it){
   var s = [kindName(it.k)]; if(it.s) s.push(t().sideShort[it.s]);
-  var r = it.r.replace(/^(Left|Right)\s+(Driver|Passenger)(\s+Side)?\s*/i,'').replace(/^(Door Mirror|Headlamp|Headlight Assembly)\s*-?\s*/i,'');
+  var r = detailTxt(it).replace(/^(Left|Right)\s+(Driver|Passenger)(\s+Side)?\s*/i,'').replace(/^(Door Mirror|Headlamp|Headlight Assembly)\s*-?\s*/i,'');
   if(r && r.length>2 && norm(r)!==norm(KINDS[it.k][lang])) s.push(r.length>60?r.slice(0,58)+'…':r);
   return s.join(' · ');
 }
@@ -773,7 +774,7 @@ function openDetail(id){
     (ph.length>1?'<div class="thumbs">'+ph.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-current="'+(i===0)+'" aria-label="'+ty.photosOf+' '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="'+esc(it.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()"></button>'}).join('')+'</div>':'')+'</div>'+
     '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+(it.cf?'<p class="note cfnote">'+esc(ty.cfNote)+'</p>':'')+
     '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd>'+((it.mk && it.mk!=='Unknown')?'<dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>':'')+
-    (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+
+    (detailTxt(it)?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(detailTxt(it))+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div></div></div>';
   dlg.dataset.id = it.i;
