@@ -916,7 +916,8 @@ function ask(msg, fromChip){
   } else { botSay(ans,msg); hist.push({r:'bot',c:ans.text}); }
 }
 var greeted = false;
-function openChat(){ $('#chat').classList.add('open'); $('#fab').hidden = true; if(!greeted){ greeted = true; say(t().hello); var s = document.createElement('div'); s.className='sugs'; SUGS[lang].forEach(function(x){ var bt=document.createElement('button'); bt.type='button'; bt.className='chip'; bt.textContent=x; bt.addEventListener('click',function(){ ask(x,true); }); s.appendChild(bt); }); var w=document.createElement('div'); w.className='m bot'; w.style.cssText='border:0;padding:0;background:none'; w.appendChild(s); $('#msgs').appendChild(w); } setTimeout(function(){ $('#chatIn').focus(); }, 50); }
+function renderGreeting(){ say(t().hello); var s = document.createElement('div'); s.className='sugs'; SUGS[lang].forEach(function(x){ var bt=document.createElement('button'); bt.type='button'; bt.className='chip'; bt.textContent=x; bt.addEventListener('click',function(){ ask(x,true); }); s.appendChild(bt); }); var w=document.createElement('div'); w.className='m bot'; w.style.cssText='border:0;padding:0;background:none'; w.appendChild(s); $('#msgs').appendChild(w); }
+function openChat(){ $('#chat').classList.add('open'); $('#fab').hidden = true; if(!greeted){ greeted = true; renderGreeting(); } setTimeout(function(){ $('#chatIn').focus(); }, 50); }
 function closeChat(){ $('#chat').classList.remove('open'); $('#fab').hidden = false; }
 
 /* ---------- eventos ---------- */
@@ -929,7 +930,7 @@ document.addEventListener('click', function(e){
   else if(el.hasAttribute('data-side')){ state.side = el.getAttribute('data-side'); resetShown(); render(); }
   else if(el.hasAttribute('data-close')){ $('#det').close(); }
   else if(el.hasAttribute('data-ph')){ var d2 = $('#det'), i = +el.getAttribute('data-ph'), it2 = byId(d2.dataset.id); if(it2){ $('#mainPh').innerHTML = '<img src="'+esc(it2.im[i])+'" alt="'+esc(it2.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()">'; $$('.thumbs button',d2).forEach(function(b,j){ b.setAttribute('aria-current', j===i) }); } }
-  else if(el.hasAttribute('data-lang')){ lang = el.getAttribute('data-lang'); try{localStorage.setItem('ayd_lang',lang)}catch(x){} applyStatic(); fillSelects(); render(); }
+  else if(el.hasAttribute('data-lang')){ lang = el.getAttribute('data-lang'); try{localStorage.setItem('ayd_lang',lang)}catch(x){} applyStatic(); fillSelects(); render(); if(greeted && hist.length===0){ $('#msgs').innerHTML=''; renderGreeting(); } }
   else if(el.hasAttribute('data-open-chat')){ openChat(); }
 });
 $('#det').addEventListener('click', function(e){ if(e.target===this) this.close(); });
