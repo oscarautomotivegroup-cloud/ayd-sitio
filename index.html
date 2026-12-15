@@ -354,7 +354,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <script>
 (function(){
 'use strict';
-var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/'}, window.AYD_CONFIG||{});
+var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/'}, window.AYD_CONFIG||{});
 var DATA = window.INVENTARIO || [];
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -614,7 +614,7 @@ var ICON = {
 function icon(k){ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[k]||ICON.other)+'</svg>'; }
 Object.assign(T.es,{
  scT:'¿Necesitas envío?', scP:'Algunas de nuestras piezas están en eBay con envío dentro de EE. UU.', scBtn:'Ver tienda en eBay',
- linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram',
+ linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram', fbbizBtn:'Catálogo Facebook Business', carpartBtn:'Car-Part.com',
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes',
  trust:[['piezas','en inventario'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
@@ -625,7 +625,7 @@ Object.assign(T.es,{
 });
 Object.assign(T.en,{
  scT:'Need it shipped?', scP:'Some of our parts are on eBay with shipping inside the U.S.', scBtn:'See our eBay store',
- linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram',
+ linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram', fbbizBtn:'Facebook Business catalog', carpartBtn:'Car-Part.com',
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions',
  trust:[['parts','in stock'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
@@ -638,7 +638,7 @@ function applyExtra(){
   var ty = t();
   $('#uHours').textContent = ty.uHours; $('#uAddr').innerHTML = '<a class="ualink" href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.uAddr)+'</a>'; $('#uPhone').textContent = CFG.TEL_TXT;
   $('#iLinksT').textContent = ty.linksT; $('#iLinksP').textContent = ty.linksP;
-  $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a>';
+  $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a><a href="'+CFG.FBBIZ+'" target="_blank" rel="noopener">'+esc(ty.fbbizBtn)+'</a><a href="'+CFG.CARPART+'" target="_blank" rel="noopener">'+esc(ty.carpartBtn)+'</a>';
   $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?(Math.floor(DATA.length/100)*100).toLocaleString('en-US')+'+ ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
