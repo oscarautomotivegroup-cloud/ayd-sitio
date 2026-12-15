@@ -93,6 +93,12 @@ a{color:inherit}
 .find{position:relative;display:flex;gap:8px;max-width:820px;background:var(--paper);color:var(--ink);padding:8px;border-radius:var(--r-lg);box-shadow:var(--glow-brand),var(--sh-lg);border:1px solid rgba(255,255,255,.08)}
 .find input{flex:1;min-width:0;height:52px;padding:0 16px;border:0;background:none;font-size:17px;border-radius:var(--r-md)}
 .find input::placeholder{color:#8a949b}
+.mic{flex:none;width:52px;height:52px;border:0;border-radius:var(--r-md);background:none;color:var(--steel);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mic:hover{background:var(--concrete)}
+.mic svg{width:22px;height:22px}
+.mic.on{background:var(--red);color:#fff}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(138,28,36,.45)}50%{box-shadow:0 0 0 7px rgba(138,28,36,0)}}
+.mic.on{animation:micpulse 1.2s ease-in-out infinite}
 .find .btn{height:52px;padding-inline:26px;font-size:16px;background:var(--grad-brand)}
 .find .btn:hover{background:var(--grad-brand);filter:brightness(1.12)}
 .guided{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:820px;margin-top:18px}
@@ -201,6 +207,10 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
 .chat form{display:flex;border-top:1px solid var(--line);padding:8px}
 .chat input{flex:1;min-width:0;border:0;padding:0 12px;height:44px;font-size:15px;background:none}
 .chat form button{border:0;background:var(--brand);color:#fff;border-radius:var(--r-pill);padding:0 18px;font-weight:600;cursor:pointer}
+.chat form .mic{width:44px;height:44px;background:none;color:var(--steel)}
+.chat form .mic:hover{background:var(--concrete)}
+.chat form .mic.on{background:var(--red);color:#fff}
+.chat form .mic svg{width:20px;height:20px}
 
 @media (max-width:760px){
   .brand .nm{height:24px;min-width:0} .brand .nm text{font-size:40px}
@@ -326,6 +336,7 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
       <form class="find" id="findForm" role="search">
         <label class="sr" for="q" id="qLabel"></label>
         <input id="q" type="search" autocomplete="off" enterkeyhint="search">
+        <button class="mic" type="button" id="micQ" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 19v3"/></svg></button>
         <button class="btn" type="submit" id="goBtn"></button>
       </form>
       <p class="orl" id="orl"></p>
@@ -386,6 +397,7 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
   <form id="chatForm" autocomplete="off">
     <label class="sr" for="chatIn" id="chatLbl"></label>
     <input id="chatIn" type="text" enterkeyhint="send">
+    <button class="mic" type="button" id="micChat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 19v3"/></svg></button>
     <button type="submit" id="chatSend"></button>
   </form>
 </section>
@@ -407,6 +419,7 @@ var T = {
  es:{
   h1:'¿Qué pieza necesitas?', lead:'Refacciones usadas originales (OEM) de carros y camionetas, en Milwaukee. Escribe lo que buscas como se lo dirías a un mostrador.',
   ph:'Ejemplo: espejo derecho Ford Escape 2013', qLabel:'Buscar pieza', go:'Buscar', year:'Año', make:'Marca', model:'Modelo', kind:'Pieza',
+  mic:'Buscar por voz', micOn:'Escuchando… habla ahora', micErr:'No pude escucharte. Intenta de nuevo o escribe.',
   any:'Todos', anyF:'Todas', pickMake:'Elige marca', ask:'¿No la encuentras? ', askBtn:'Pregúntale al asistente', fab:'Pregunta aquí',
   results:function(n){return n===1?'1 pieza':n+' piezas'}, all:'Todo el inventario', sort:'Ordenar', sorts:['Más nuevos primero','Precio: menor a mayor','Precio: mayor a menor'],
   more:function(n){return 'Ver más ('+n+')'}, clear:'Quitar filtros', see:'Ver', ask1:'Preguntar', side:{L:'Izquierdo (conductor)',R:'Derecho (pasajero)'}, sideShort:{L:'Izquierdo',R:'Derecho'},
@@ -416,7 +429,7 @@ var T = {
   callT:'Llámanos o mándanos mensaje', callP:'Hablamos español e inglés. Las piezas son para recoger en el yonke; si necesitas envío, pregúntanos.',
   foot:'© A&D Truck & Auto Parts. Inventario y precios sujetos a cambio; llama para confirmar antes de venir.',
   nophoto:'Sin foto', photosOf:'Fotos de', close:'Cerrar', askThis:'Preguntar por esta pieza', pickup:'Para recoger en Milwaukee. Llama para confirmar que sigue disponible.',
-  chatT:'Asistente A&D', chatPh:'Escribe tu pregunta…', chatSend:'Enviar', chatLbl:'Mensaje para el asistente', typing:'Buscando…',
+  chatT:'Asistente A&D', chatPh:'Escribe tu pregunta…', chatSend:'Enviar', chatLbl:'Mensaje para el asistente', typing:'Buscando…', micChat:'Hablar al asistente',
   hello:'Hola, soy el asistente de A&D. Dime la pieza y tu vehículo (año, marca y modelo). Por ejemplo: espejo derecho Ford Escape 2013.',
   sugs:[],
   needVeh:function(k){return 'Para '+k+', ¿de qué año, marca y modelo es tu vehículo?'}, needKind:function(v){return 'Para '+v+', ¿qué pieza buscas? Esto es lo que tengo:'},
@@ -432,6 +445,7 @@ var T = {
  en:{
   h1:'What part do you need?', lead:'Used original (OEM) parts for cars and trucks in Milwaukee. Type what you need the way you would at the counter.',
   ph:'Example: right mirror Ford Escape 2013', qLabel:'Search for a part', go:'Search', year:'Year', make:'Make', model:'Model', kind:'Part',
+  mic:'Search by voice', micOn:'Listening… speak now', micErr:"Couldn't hear you. Try again or type.",
   any:'All', anyF:'All', pickMake:'Pick a make', ask:"Can't find it? ", askBtn:'Ask the assistant', fab:'Ask here',
   results:function(n){return n===1?'1 part':n+' parts'}, all:'All inventory', sort:'Sort', sorts:['Newest first','Price: low to high','Price: high to low'],
   more:function(n){return 'Show more ('+n+')'}, clear:'Clear filters', see:'View', ask1:'Ask', side:{L:'Left (driver)',R:'Right (passenger)'}, sideShort:{L:'Left',R:'Right'},
@@ -441,7 +455,7 @@ var T = {
   callT:'Call or text us', callP:'We speak English and Spanish. Parts are for pickup at the yard; if you need shipping, ask us.',
   foot:'© A&D Truck & Auto Parts. Inventory and prices subject to change; call to confirm before you come.',
   nophoto:'No photo', photosOf:'Photos of', close:'Close', askThis:'Ask about this part', pickup:'For pickup in Milwaukee. Call to confirm it is still available.',
-  chatT:'A&D Assistant', chatPh:'Type your question…', chatSend:'Send', chatLbl:'Message for the assistant', typing:'Searching…',
+  chatT:'A&D Assistant', chatPh:'Type your question…', chatSend:'Send', chatLbl:'Message for the assistant', typing:'Searching…', micChat:'Speak to the assistant',
   hello:"Hi, I'm the A&D assistant. Tell me the part and your vehicle (year, make and model). For example: right mirror Ford Escape 2013.",
   sugs:[],
   needVeh:function(k){return 'For '+k+', what is the year, make and model of your vehicle?'}, needKind:function(v){return 'For '+v+', which part do you need? This is what I have:'},
@@ -695,7 +709,7 @@ function applyExtra(){
 
 function applyStatic(){
   var ty = t(); document.documentElement.lang = lang;
-  $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go;
+  $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
   $('#lYear').textContent = ty.year; $('#lMake').textContent = ty.make; $('#lModel').textContent = ty.model; $('#lKind').textContent = ty.kind;
   $('#askline').innerHTML = esc(ty.ask)+'<button type="button" id="askBtn">'+esc(ty.askBtn)+'</button>';
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
@@ -705,7 +719,7 @@ function applyStatic(){
   $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
   $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
   $('#foot').textContent = ty.foot;
-  $('#chatT').textContent = ty.chatT; $('#chatIn').placeholder = ty.chatPh; $('#chatSend').textContent = ty.chatSend; $('#chatLbl').textContent = ty.chatLbl;
+  $('#chatT').textContent = ty.chatT; $('#chatIn').placeholder = ty.chatPh; $('#chatSend').textContent = ty.chatSend; $('#chatLbl').textContent = ty.chatLbl; $('#micChat').title = $('#micChat').setAttribute('aria-label', ty.micChat) || ty.micChat;
   $$('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang) });
   applyExtra();
 }
@@ -918,6 +932,31 @@ $('#findForm').addEventListener('submit', function(e){
   $('#resultados').scrollIntoView({behavior:'smooth'});
 });
 $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v = $('#chatIn').value; $('#chatIn').value=''; ask(v); });
+
+/* ---------- voz (buscador y chat) ---------- */
+(function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function wire(btn, input, onDone){
+    if(!btn || !input) return;
+    if(!SR) { btn.hidden = true; return; }
+    btn.hidden = false;
+    var rec = null, active = false;
+    function stop(){ active = false; btn.classList.remove('on'); }
+    btn.addEventListener('click', function(){
+      if(active){ if(rec) try{ rec.stop(); }catch(e){} return; }
+      try{ rec = new SR(); }catch(e){ btn.hidden = true; return; }
+      rec.lang = lang === 'en' ? 'en-US' : 'es-US';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      active = true; btn.classList.add('on');
+      rec.onresult = function(ev){ var tr = ev.results[0][0].transcript; input.value = tr; stop(); if(onDone) onDone(); };
+      rec.onerror = stop; rec.onend = stop;
+      try{ rec.start(); }catch(e){ stop(); }
+    });
+  }
+  wire($('#micQ'), $('#q'), function(){ if($('#findForm').requestSubmit) $('#findForm').requestSubmit(); else $('#goBtn').click(); });
+  wire($('#micChat'), $('#chatIn'), function(){ if($('#chatForm').requestSubmit) $('#chatForm').requestSubmit(); else $('#chatSend').click(); });
+})();
 $('#fab').addEventListener('click', openChat); $('#chatX').addEventListener('click', closeChat);
 document.addEventListener('click', function(e){ if(e.target && e.target.id==='askBtn') openChat(); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('#chat').classList.contains('open') && !$('#det').open) closeChat(); });
