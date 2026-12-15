@@ -453,6 +453,7 @@ var T = {
   needVeh:function(k){return 'Para '+k+', ¿de qué año, marca y modelo es tu vehículo?'}, needKind:function(v){return 'Para '+v+', ¿qué pieza buscas? Esto es lo que tengo:'},
   dontGet:'No entendí bien. Dime la pieza y el vehículo, por ejemplo: faro izquierdo Nissan Altima 2012.',
   yes:function(n,q){return (n===1?'Sí, tengo 1 opción':'Sí, tengo '+n+' opciones')+' para '+q+':'},
+  stockFound:function(n,q){return (n===1?'Encontré esta pieza con el stock ':'Encontré '+n+' piezas con el stock ')+q+':'},
   fitIntro:'Estas también le quedan (según la lista de compatibilidad):', otherYears:function(q){return 'No tengo '+q+' de ese año exacto, pero sí para otros años. Confirma que le queda antes de comprar:'},
   otherSide:function(q){return 'De ese lado no tengo, pero tengo del otro lado:'}, none:function(q){return 'Ahorita no veo '+q+' en el inventario. A veces entra mercancía el mismo día: llámanos o mándanos mensaje y lo buscamos.'},
   showAll:function(n){return 'Ver las '+n+' en la página'}, confirm:'Esto es lo que aparece hoy en el sistema. Llama para confirmar antes de venir.',
@@ -479,6 +480,7 @@ var T = {
   needVeh:function(k){return 'For '+k+', what is the year, make and model of your vehicle?'}, needKind:function(v){return 'For '+v+', which part do you need? This is what I have:'},
   dontGet:"I didn't quite get that. Tell me the part and the vehicle, for example: left headlight Nissan Altima 2012.",
   yes:function(n,q){return (n===1?'Yes, I have 1 option':'Yes, I have '+n+' options')+' for '+q+':'},
+  stockFound:function(n,q){return (n===1?'Found this part with stock number ':'Found '+n+' parts with stock number ')+q+':'},
   fitIntro:'These also fit (according to the compatibility list):', otherYears:function(q){return "I don't have "+q+' for that exact year, but I have it for other years. Please confirm it fits before buying:'},
   otherSide:function(q){return "I don't have that side, but I do have the other side:"}, none:function(q){return "I don't see "+q+' in inventory right now. New parts sometimes come in the same day: call or text us and we will look for it.'},
   showAll:function(n){return 'See all '+n+' on the page'}, confirm:'This is what shows in our system today. Please call to confirm before you come.',
@@ -658,6 +660,7 @@ function card(r){
    '<button class="btn ink small" type="button" data-ask="'+esc(it.i)+'">'+esc(t().ask1)+'</button></div></div></article>';
 }
 function byId(id){ for(var i=0;i<DATA.length;i++) if(DATA[i].i===id) return DATA[i]; }
+function findByStock(qRaw){ var q = norm(qRaw).trim(); if(!/^\d{4,9}(-\d{1,9})?$/.test(q)) return []; return DATA.filter(function(it){ var id = it.i.toLowerCase(); return id===q || id.indexOf(q)===0; }); }
 
 function fillSelects(){
   var ty = t();
@@ -762,7 +765,7 @@ function applyStatic(){
 var SIDE_KINDS = {mirror:1,headlamp:1,tail:1,door:1,quarter:1,rocker:1};
 function render(){
   state.res = search(filt());
-  if(state.text){ var toks = norm(state.text).split(/\s+/).filter(Boolean); state.res = state.res.filter(function(r){return toks.every(function(w){return r.it._txt.indexOf(w)>-1})}); }
+  if(state.text){ var toks = norm(state.text).split(/\s+/).filter(Boolean); state.res = state.res.filter(function(r){return toks.every(function(w){return r.it._txt.indexOf(w)>-1 || r.it.i.toLowerCase().indexOf(w)>-1})}); }
   state.res.sort(SORTS[state.sort]);
   var ty = t(), n = state.res.length;
   $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(n);
@@ -880,6 +883,8 @@ function withLang(l, fn){ var old = lang; lang = l; try{ return fn(); } finally 
 function answer(msg){
   var rl = replyLang(msg);
   return withLang(rl, function(){
+    var stockHits = findByStock(msg);
+    if(stockHits.length){ var ty0 = t(); return {text: ty0.stockFound(stockHits.length, msg.trim()), list: grouped(stockHits.map(function(it){return {it:it, rank:1};})).slice(0,6), more: stockHits.length, confirm:true}; }
     var ty = t(), n = norm(msg), f = interpret(msg), q = qText(f);
     if(/\b(horario|hora|horas|abren|abierto|cierran|open|hours|close|closing)\b/.test(n)) return {text:ty.hours_a};
     if(/\b(direccion|donde|ubicacion|address|where|location|mapa|map)\b/.test(n) && !f.kind) return {text:ty.where_a};
@@ -968,6 +973,7 @@ $('#clear').addEventListener('click', function(){ state.size=''; state.year=0; s
 $('#moreBtn').addEventListener('click', function(){ state.shown += 24; render(); });
 $('#findForm').addEventListener('submit', function(e){
   e.preventDefault(); var q = $('#q').value.trim(); if(!q) return;
+  if(findByStock(q).length){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=q; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); return; }
   var f = interpret(q);
   if(f.kind||f.make||f.mf||f.year){ applyFilters(f); }
   else { state.year=0; state.make=''; state.mf=''; state.kind=''; state.side=''; state.text=q; resetShown(); syncSelects(); render(); }
