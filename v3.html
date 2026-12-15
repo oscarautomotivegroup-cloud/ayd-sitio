@@ -851,8 +851,8 @@ Object.assign(T.es,{
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes', comT:'Lo que dicen nuestros clientes', comP:'Déjanos tu comentario con tu cuenta de Facebook.',
  trust:[['piezas','en inventario'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
  sellT:'¿Tienes un carro viejo o chocado? Te lo compramos', sellP:'Compramos carros usados, viejos o chocados en Milwaukee. Trae tu carro y te pagamos el mismo día.', sellReq:['Título del carro a tu nombre','Identificación con foto'], sellBtn:'Llamar para cotizar',
- navCats:'Categorías', navInv:'Ver inventario', navSell:'Vende tu carro', invT:'Inventario completo', backHome:'Volver al inicio',
- pillInv:'Ver inventario', pillCats:'Categorías',
+ navInv:'Ver inventario', navSell:'Vende tu carro', invT:'Inventario completo', backHome:'Volver al inicio',
+ pillInv:'Ver inventario',
  footTag:'Piezas OEM usadas en Milwaukee · (414) 643-1189',
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
   ['¿Hacen envíos?','En el yonke las piezas son para recoger en Milwaukee. Algunas piezas también están en nuestra tienda de eBay con envío ({ebay}). Si no ves la que buscas, llámanos o pregunta en el chat.'],
@@ -866,8 +866,8 @@ Object.assign(T.en,{
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions', comT:'What our customers say', comP:'Leave us a comment with your Facebook account.',
  trust:[['parts','in stock'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
  sellT:'Have an old or wrecked car? We buy it', sellP:'We buy used, old or wrecked cars in Milwaukee. Bring your car and get paid the same day.', sellReq:['Car title in your name','Photo ID'], sellBtn:'Call for a quote',
- navCats:'Categories', navInv:'View inventory', navSell:'Sell your car', invT:'Full inventory', backHome:'Back to home',
- pillInv:'View inventory', pillCats:'Categories',
+ navInv:'View inventory', navSell:'Sell your car', invT:'Full inventory', backHome:'Back to home',
+ pillInv:'View inventory',
  footTag:'Used OEM parts in Milwaukee · (414) 643-1189',
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
   ['Do you ship?','At the yard, parts are for pickup in Milwaukee. Some parts are also in our eBay store with shipping ({ebay}). If you do not see the one you need, call us or ask in the chat.'],
@@ -883,8 +883,8 @@ function applyExtra(){
   $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
   $('#sellT').textContent = ty.sellT; $('#sellP').textContent = ty.sellP; $('#sellReq').innerHTML = ty.sellReq.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join(''); $('#sellBtn').textContent = ty.sellBtn;
-  $('#navLinks').innerHTML = '<a href="#inventario" data-nav="inv-cats">'+esc(ty.navCats)+'</a><a href="#inventario" data-nav="inv">'+esc(ty.navInv)+'</a><a href="#sell" data-nav="sell">'+esc(ty.navSell)+'</a>';
-  $('#findPills').innerHTML = '<a class="pill" href="#inventario" data-nav="inv">'+esc(ty.pillInv)+'</a><a class="pill" href="#inventario" data-nav="inv-cats">'+esc(ty.pillCats)+'</a>';
+  $('#navLinks').innerHTML = '<a href="#inventario" data-nav="inv">'+esc(ty.navInv)+'</a><a href="#sell" data-nav="sell">'+esc(ty.navSell)+'</a>';
+  $('#findPills').innerHTML = '<a class="pill" href="#inventario" data-nav="inv">'+esc(ty.pillInv)+'</a>';
   $('#footTag').textContent = ty.footTag;
   $('#invT').textContent = ty.invT; $('#backHome').textContent = ty.backHome;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?(Math.floor(DATA.length/100)*100).toLocaleString('en-US')+'+ ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
@@ -1127,7 +1127,6 @@ document.addEventListener('click', function(e){
     e.preventDefault();
     var nv = el.getAttribute('data-nav');
     if(nv==='sell'){ goHome('#sell'); }
-    else if(nv==='inv-cats'){ goInventory('top'); requestAnimationFrame(function(){ var c=$('#porpieza'); if(c) c.scrollIntoView({behavior:'smooth'}); }); }
     else { goInventory('top'); }
   }
 });
