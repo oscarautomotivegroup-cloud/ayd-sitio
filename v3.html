@@ -245,7 +245,9 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 /* categorias */
 .cats{padding:36px 0 8px}
 .cats h2,.makes h2,.faq h2,.comments h2{margin:0 0 16px;font:800 34px/1 var(--f-disp)}
-.catselect{width:100%;max-width:520px;padding:16px 18px;border:2px solid var(--ink);background:var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2315222e" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 16px center/18px 18px;appearance:none;-webkit-appearance:none;font:700 18px/1.2 inherit;color:var(--ink);cursor:pointer}
+.catselectwrap{max-width:520px}
+.catselectwrap label{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--steel);margin-bottom:6px}
+.catselect{width:100%;padding:16px 18px;border:2px solid var(--ink);background:var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2315222e" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 16px center/18px 18px;appearance:none;-webkit-appearance:none;font:700 18px/1.2 inherit;color:var(--ink);cursor:pointer}
 .catselect:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* marcas */
 .makes{padding:34px 0 8px}
@@ -361,7 +363,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 
   <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="makeselects"><div><label for="makesYear" id="lMakesYear"></label><select id="makesYear"></select></div><div><label for="makesMake" id="lMakesMake"></label><select id="makesMake"></select></div></div></div></section>
 
-  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><select class="catselect" id="kinds"></select></div></section>
+  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catselectwrap"><label for="kinds" id="lKinds"></label><select class="catselect" id="kinds"></select></div></div></section>
 
   <section id="resultados" aria-live="polite">
     <div class="wrap">
@@ -896,6 +898,7 @@ function applyStatic(){
   $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
   $('#lYear').textContent = ty.year; $('#lMake').textContent = ty.make; $('#lModel').textContent = ty.model; $('#lKind').textContent = ty.kind;
   $('#lMakesYear').textContent = ty.year; $('#lMakesMake').textContent = ty.make;
+  $('#lKinds').textContent = ty.kind;
   $('#askline').innerHTML = esc(ty.ask)+'<button type="button" id="askBtn">'+esc(ty.askBtn)+'</button>';
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
@@ -979,7 +982,7 @@ function cbMake(selId, labId){
   CBS.push(c); return c;
 }
 function cbSync(){ CBS.forEach(function(c){ c.sync(); }); }
-function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbSync(); }
+function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbMake('#makesYear','#lMakesYear'); cbMake('#makesMake','#lMakesMake'); cbMake('#kinds','#lKinds'); cbSync(); }
 
 function syncSelects(){ $('#fYear').value = state.year||''; $('#makesYear').value = state.year||''; $('#fMake').value = state.make||''; $('#makesMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
