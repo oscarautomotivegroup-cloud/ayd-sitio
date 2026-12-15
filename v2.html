@@ -624,6 +624,7 @@ function filt(){ return {size:state.size, year:state.year||0, make:state.make, m
 function kindName(k){ return KINDS[k] ? KINDS[k][lang] : k; }
 function donorMilesTxt(it){ var v = it.mi && +String(it.mi).replace(/,/g,''); return (v>=1000) ? Number(v).toLocaleString('en-US') : ''; }
 function title(it){ if(!it.mk || it.mk==='Unknown') return it.r || kindName(it.k); return (it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+' '+it.mk+' '+it.md; }
+function cardTitle(it){ var base = title(it); var part = kindName(it.k)+(it.s?' '+t().sideShort[it.s]:''); if(!it.mk || it.mk==='Unknown') return base; return base+' - '+part; }
 function specsTxt(it){
   var p = [];
   if(it.tr) p.push(it.tr);
@@ -637,7 +638,8 @@ function specsTxt(it){
 }
 function detailTxt(it){ return it.rc || it.r || ''; }
 function sub(it){
-  var s = [kindName(it.k)]; if(it.s) s.push(t().sideShort[it.s]);
+  var repetido = it.mk && it.mk!=='Unknown';
+  var s = repetido ? [] : [kindName(it.k)]; if(!repetido && it.s) s.push(t().sideShort[it.s]);
   var r = detailTxt(it).replace(/^(Left|Right)\s+(Driver|Passenger)(\s+Side)?\s*/i,'').replace(/^(Door Mirror|Headlamp|Headlight Assembly)\s*-?\s*/i,'');
   if(r && r.length>2 && norm(r)!==norm(KINDS[it.k][lang])) s.push(r.length>60?r.slice(0,58)+'…':r);
   return s.join(' · ');
@@ -649,7 +651,7 @@ function card(r){
   var it = r.it;
   return '<article class="tag"><div class="tag-top"><span>'+esc(shortId(it))+'</span></div>'+
    '<button class="photo" type="button" data-open="'+esc(it.i)+'" aria-label="'+esc(t().see+' '+title(it))+'">'+imgTag(it)+'<span class="none">'+esc(t().nophoto)+'</span><span class="price">$'+it.p+'</span></button>'+
-   '<div class="tag-body"><h3>'+esc(title(it))+'</h3><div class="sub">'+esc(sub(it))+'</div>'+
+   '<div class="tag-body"><h3>'+esc(cardTitle(it))+'</h3><div class="sub">'+esc(sub(it))+'</div>'+
    (r.rank===2?'<div class="badges"><span class="badge fit">'+esc(t().fit)+'</span></div>':'')+
    '<div class="actions"><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(t().see)+'</button>'+
    '<button class="btn ink small" type="button" data-ask="'+esc(it.i)+'">'+esc(t().ask1)+'</button></div></div></article>';
