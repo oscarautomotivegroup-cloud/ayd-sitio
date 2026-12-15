@@ -457,10 +457,12 @@ DATA.forEach(function(it){
   while((m = re.exec(it.f||''))){ it._fit.push({v:variants(m[1]), y1:+m[2], y2:+(m[3]||m[2])}); }
   it._txt = norm(it.t+' '+it.kes+' '+it.ken+' '+it.f);
   KINDS[it.k] = KINDS[it.k] || {k:it.k, es:it.kes, en:it.ken, n:0}; KINDS[it.k].n++;
-  MAKES[it._mk] = MAKES[it._mk] || {key:it._mk, label:it.mk, n:0}; MAKES[it._mk].n++;
-  var mm = MODELS[it._mk] = MODELS[it._mk] || {};
-  var key = it._mv[it._mv.length-1];
-  mm[key] = mm[key] || {key:key, label:it.md, vars:it._mv, n:0}; mm[key].n++;
+  if(it.mk && it.mk!=='Unknown'){
+    MAKES[it._mk] = MAKES[it._mk] || {key:it._mk, label:it.mk, n:0}; MAKES[it._mk].n++;
+    var mm = MODELS[it._mk] = MODELS[it._mk] || {};
+    var key = it._mv[it._mv.length-1];
+    mm[key] = mm[key] || {key:key, label:it.md, vars:it._mv, n:0}; mm[key].n++;
+  }
 });
 var SUGS = {es:[],en:[]};
 (function(){
@@ -571,7 +573,7 @@ var state = {size:'', year:0, make:'', mf:'', mkey:'', kind:'', side:'', heated:
 function filt(){ return {size:state.size, year:state.year||0, make:state.make, mf:state.mf, kind:state.kind, side:state.side, heated:state.heated, blind:state.blind}; }
 function kindName(k){ return KINDS[k] ? KINDS[k][lang] : k; }
 function donorMilesTxt(it){ var v = it.mi && +String(it.mi).replace(/,/g,''); return (v>=1000) ? Number(v).toLocaleString('en-US') : ''; }
-function title(it){ return (it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+' '+it.mk+' '+it.md; }
+function title(it){ if(!it.mk || it.mk==='Unknown') return it.r || kindName(it.k); return (it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+' '+it.mk+' '+it.md; }
 function sub(it){
   var s = [kindName(it.k)]; if(it.s) s.push(t().sideShort[it.s]);
   var r = it.r.replace(/^(Left|Right)\s+(Driver|Passenger)(\s+Side)?\s*/i,'').replace(/^(Door Mirror|Headlamp|Headlight Assembly)\s*-?\s*/i,'');
@@ -770,7 +772,7 @@ function openDetail(id){
   dlg.innerHTML = '<div class="dl"><div class="gal"><div class="main" id="mainPh">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="'+esc(it.t)+'" onerror="this.remove()">':'')+'</div>'+
     (ph.length>1?'<div class="thumbs">'+ph.map(function(p,i){return '<button type="button" data-ph="'+i+'" aria-current="'+(i===0)+'" aria-label="'+ty.photosOf+' '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="'+esc(it.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()"></button>'}).join('')+'</div>':'')+'</div>'+
     '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+(it.cf?'<p class="note cfnote">'+esc(ty.cfNote)+'</p>':'')+
-    '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd><dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>'+
+    '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd>'+((it.mk && it.mk!=='Unknown')?'<dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>':'')+
     (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div></div></div>';
