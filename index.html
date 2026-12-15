@@ -173,6 +173,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .mini .im img{width:100%;height:100%;object-fit:cover}
 .mini .tx{min-width:0;flex:1;font-size:13px;line-height:1.3}
 .mini .tx b{display:block;font-size:14px}
+.mini .tx .meta{display:block;color:var(--steel);font-size:11px;margin-top:3px}
 .mini .pr{font:800 22px/1 var(--f-sten);flex:none}
 .mini button{flex:none}
 .stack{display:flex;flex-direction:column;gap:8px;align-self:stretch}
@@ -558,6 +559,7 @@ var SORTS = [
 var state = {size:'', year:0, make:'', mf:'', mkey:'', kind:'', side:'', heated:0, blind:0, text:'', sort:0, shown:24, res:[]};
 function filt(){ return {size:state.size, year:state.year||0, make:state.make, mf:state.mf, kind:state.kind, side:state.side, heated:state.heated, blind:state.blind}; }
 function kindName(k){ return KINDS[k] ? KINDS[k][lang] : k; }
+function donorMilesTxt(it){ var v = it.mi && +String(it.mi).replace(/,/g,''); return (v>=1000) ? Number(v).toLocaleString('en-US') : ''; }
 function title(it){ return (it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+' '+it.mk+' '+it.md; }
 function sub(it){
   var s = [kindName(it.k)]; if(it.s) s.push(t().sideShort[it.s]);
@@ -759,7 +761,7 @@ function openDetail(id){
     '<div class="txt"><button class="x" type="button" data-close aria-label="'+esc(ty.close)+'">×</button><h2 id="detT">'+esc(title(it))+'</h2><div class="big">$'+it.p+'</div>'+
     '<dl><dt>'+esc(ty.pn)+'</dt><dd>'+esc(kindName(it.k)+(it.s?' · '+ty.side[it.s]:''))+'</dd><dt>'+esc(ty.years)+'</dt><dd>'+(it.y1===it.y2?it.y1:it.y1+'–'+it.y2)+'</dd>'+
     (it.r?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(it.r)+'</dd>':'')+
-    (it.mi && +String(it.mi).replace(/,/g,'')>=1000?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(Number(String(it.mi).replace(/,/g,'')).toLocaleString('en-US'))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
+    (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div></div></div>';
   dlg.dataset.id = it.i;
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
@@ -770,7 +772,11 @@ var hist = [];
 function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
 function grouped(list){ var seen = {}, out = []; list.forEach(function(r){ var k = r.it.t+'|'+r.it.p+'|'+r.rank; if(seen[k]){ seen[k].qty++; } else { r.qty = 1; seen[k] = r; out.push(r); } }); return out; }
 function miniCards(list){
-  return '<div class="stack">'+list.map(function(r){ var it=r.it; return '<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(sub(it))+(r.rank===2?' · '+esc(t().fit):'')+(r.qty>1?' · ×'+r.qty:'')+'</div><div class="pr">$'+it.p+'</div><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(t().see)+'</button></div>'}).join('')+'</div>';
+  var ty = t();
+  return '<div class="stack">'+list.map(function(r){ var it=r.it, dm=donorMilesTxt(it);
+    return '<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(sub(it))+(r.rank===2?' · '+esc(ty.fit):'')+(r.qty>1?' · ×'+r.qty:'')+
+      '<span class="meta">'+esc(ty.stock)+': '+esc(it.i)+(dm?' · '+esc(ty.donor)+': '+esc(dm):'')+'</span>'+
+      '</div><div class="pr">$'+it.p+'</div><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(ty.see)+'</button></div>'; }).join('')+'</div>';
 }
 function contactRow(msg){
   var body = encodeURIComponent(msg||'');
@@ -814,7 +820,7 @@ function answer(msg){
       var exact = res.filter(function(r){return r.rank===1}), fits = res.filter(function(r){return r.rank===2});
       return {text:ty.yes(res.length,q), list:grouped(exact.length?exact:fits).slice(0,3), more:res.length, f:f, fitsNote: exact.length&&fits.length?grouped(fits).slice(0,2):null, confirm:true};
     }
-    if(f.year){ var g = Object.assign({},f); delete g.year; var r2 = search(g).sort(SORTS[0]); if(r2.length) return {text:ty.otherYears(q), list:grouped(r2).slice(0,3), more:r2.length, f:g, confirm:true}; }
+    if(f.year){ var g = Object.assign({},f); delete g.year; var r2 = search(g).sort(SORTS[0]); var near = r2.filter(function(r){ return r.it.y2>=f.year-2 && r.it.y1<=f.year+2; }); if(near.length) return {text:ty.otherYears(q), list:grouped(near).slice(0,3), more:near.length, f:g, confirm:true}; }
     if(f.side){ var g2 = Object.assign({},f); delete g2.side; var r3 = search(g2).sort(SORTS[0]); if(r3.length) return {text:ty.otherSide(q), list:grouped(r3).slice(0,3), more:r3.length, f:g2, confirm:true}; }
     return {text:ty.none(q), contact:true, ask:q};
   });
