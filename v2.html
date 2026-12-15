@@ -545,12 +545,140 @@ var KW = {
  radio:['radio','estereo','pantalla','stereo','head unit','navegacion','gps'],
  trans:['transmision','transmisiones','transmission','caja de velocidades'],
  radar:['radar','sensor','sensores','punto ciego sensor','blind spot sensor'],
- camera:['camara','camaras','camera','backup camera']
+ camera:['camara','camaras','camera','backup camera'],
+ abs:['abs module','modulo de frenos abs'],
+ achose:['ac hoses','mangueras de a/c'],
+ airbag:['airbag','bolsa de aire'],
+ aircln:['air cleaner box','caja de filtro de aire'],
+ airpump:['air pump','bomba de aire'],
+ airshut:['air shutter','persiana de aire'],
+ alternator:['alternador','alternator'],
+ axle:['axle shaft','flecha / eje'],
+ backdoor:['back door','puerta trasera'],
+ balancer:['harmonic balancer','polea del ciguenal'],
+ bed:['caja de pickup','truck bed'],
+ belt:['cinturon','cinturon de seguridad','cinturones','seat belt'],
+ booster:['booster de frenos','brake booster'],
+ brake:['brake','freno','frenos'],
+ bumpcov:['bumper cover','cubierta de defensa'],
+ bumper:['bumper','defensa','defensas','parachoque','parachoques'],
+ bwin:['back window','vidrio trasero'],
+ caliper:['brake caliper','caliper','caliper de freno','mordaza de freno'],
+ camproj:['camara / proyector','camera / projector'],
+ carm:['brazo de control','control arm'],
+ carrier:['carrier assembly','portador'],
+ coil:['bobina de encendido','ignition coil'],
+ column:['columna de direccion','steering column'],
+ combosw:['combination switch','switch combinado'],
+ compr:['ac compressor','compresor de a/c'],
+ cond:['condensador','condenser'],
+ console:['center console','consola','consola central'],
+ coolfan:['cooling fan motor','motor de enfriamiento'],
+ cowl:['cowl panel','panel cowl'],
+ cylhead:['cabeza de motor','cylinder head'],
+ dash:['dash panel'],
+ deadaxle:['eje trasero','rear dead axle'],
+ dswitch:['door switch','switch de puerta'],
+ dwin:['door window','vidrio de puerta'],
+ engpart:['engine part','pieza de motor'],
+ evap:['canister de evaporacion','evap canister'],
+ exhmani:['exhaust manifold','multiple de escape'],
+ fanclu:['clutch de ventilador','fan clutch'],
+ fanshr:['carcasa de ventilador','fan shroud'],
+ fender:['fender','guardafango','guardafangos','salpicadera'],
+ flamp:['front lamp','luz delantera'],
+ frame:['chasis','chasis / frame','frame'],
+ ftank:['fuel tank','tanque de gasolina'],
+ fuelinj:['fuel injection part','pieza de inyeccion'],
+ grille:['grille','parrilla','parrillas'],
+ handle:['door handle','manija','manijas'],
+ header:['header panel','panel frontal'],
+ heatmot:['heater motor','motor de calefaccion'],
+ hlatch:['hood latch','seguro de cofre'],
+ hood:['capo','cofre','cofres','hood'],
+ horn:['bocina','claxon','horn'],
+ hub:['hub','masa','masa / hub','wheel hub'],
+ hvacctl:['climate control','control de clima'],
+ ibeam:['i-beam','viga'],
+ ignition:['ignition switch','llave de encendido','switch de encendido'],
+ intake:['intake manifold','multiple de admision'],
+ intercool:['intercooler'],
+ keyless:['entrada sin llave','keyless entry module'],
+ latch:['latch','seguro / latch'],
+ manual:['manual del propietario','owner\'s manual'],
+ mcyl:['cilindro maestro','master cylinder'],
+ oilpan:['carter de aceite','oil pan'],
+ overflow:['coolant reservoir','deposito de refrigerante'],
+ pedal:['pedal electrico','power pedal assembly'],
+ qwin:['quarter window','vidrio de cuarto'],
+ radiator:['radiador','radiator'],
+ rearcam:['backup camera','camara trasera'],
+ runboard:['estribo','running board'],
+ seat:['asiento','asientos','seat'],
+ seat3:['3rd row seat','tercera fila de asiento'],
+ sgear:['caja de direccion','steering gear'],
+ shifter:['palanca de cambios','shifter'],
+ slidemot:['motor de puerta corrediza','sliding door motor'],
+ spare:['llanta de refaccion','llanta de repuesto','refaccion','spare tire / carrier'],
+ spindle:['spindle'],
+ spoiler:['spoiler'],
+ spring:['coil spring','muelle','muelles','resorte','resorte / muelle','resortes'],
+ spump:['bomba de direccion','power steering pump'],
+ stab:['barra estabilizadora','stabilizer bar'],
+ starter:['marcha','starter'],
+ steerwhl:['steering wheel','volante','volantes'],
+ strut:['amortiguador','amortiguadores','strut'],
+ tierod:['terminal de direccion','tie rod end'],
+ timecov:['tapa de distribucion','timing cover'],
+ transcl:['enfriador de transmision','transmission cooler'],
+ trimpan:['door trim panel','panel interior de puerta'],
+ trunkmot:['motor de cajuela','trunk lid motor'],
+ turbo:['turbo / supercargador','turbo / supercharger'],
+ vacpump:['bomba de vacio','vacuum pump'],
+ visor:['parasol','sun visor','visera','viseras'],
+ vwin:['vent window','vidrio triangular'],
+ washerb:['deposito de agua limpiaparabrisas','deposito limpiaparabrisas','washer bottle'],
+ waterpmp:['bomba de agua','water pump'],
+ wheelcov:['tapon de rin','wheel cover'],
+ wiper:['motor limpiaparabrisas','wiper motor'],
+ wndmotor:['motor de vidrio','window motor'],
+ wreg:['regulador de vidrio','window regulator'],
+ wshield:['parabrisas','windshield'],
+ xfer:['caja de transferencia','transfer case'],
+ xmember:['crossmember','travesano'],
 };
 var KWLIST = []; Object.keys(KW).forEach(function(k){KW[k].forEach(function(w){KWLIST.push([norm(w),k])})});
 KWLIST.sort(function(a,b){return b[0].length-a[0].length});
 var ALIAS = {chevy:'chevrolet',chev:'chevrolet',vw:'volkswagen',benz:'mercedesbenz',mercedes:'mercedesbenz',caddy:'cadillac',landrover:'landrover'};
 var SIDE_L = /\b(izq|izquierdo|izquierda|conductor|chofer|driver|left|lh)\b/, SIDE_R = /\b(der|derecho|derecha|pasajero|copiloto|passenger|right|rh)\b/;
+
+function lev(a,b){
+  if(a===b) return 0;
+  var al=a.length, bl=b.length; if(!al) return bl; if(!bl) return al;
+  var prev = new Array(bl+1); for(var j=0;j<=bl;j++) prev[j]=j;
+  for(var ii=1;ii<=al;ii++){
+    var cur=[ii];
+    for(var jj=1;jj<=bl;jj++){
+      var cost = a.charAt(ii-1)===b.charAt(jj-1) ? 0 : 1;
+      cur[jj] = Math.min(prev[jj]+1, cur[jj-1]+1, prev[jj-1]+cost);
+    }
+    prev = cur;
+  }
+  return prev[bl];
+}
+function maxDistFor(len){ if(len<=4) return 1; if(len<=7) return 1; return 2; }
+function fuzzyBest(word, list, maxDistFn){
+  if(word.length<4) return null;
+  maxDistFn = maxDistFn || maxDistFor;
+  var best=null, bestD=99;
+  for(var i=0;i<list.length;i++){
+    var cand = list[i]; if(Math.abs(cand.length-word.length)>2) continue;
+    var d = lev(word, cand); var md = maxDistFn(Math.max(word.length,cand.length));
+    if(d<=md && d<bestD){ bestD=d; best=cand; }
+  }
+  return best;
+}
+function maxDistForMake(len){ if(len<=4) return 1; return 2; }
 
 function interpret(q){
   var n = ' '+norm(q).replace(/[^a-z0-9\- ]/g,' ')+' ', f = {};
@@ -558,6 +686,16 @@ function interpret(q){
   var sz = n.match(/\b(1[2-9]|2[0-6])\s*(pulgadas|pulgada|pulg|inch|inches|in)\b/); if(sz){ f.size = sz[1]; n = n.replace(sz[0],' '); if(!/\b(rin|rines|wheel|wheels|rim|rims|aro|aros)\b/.test(n)) n += ' rin '; }
   var kd = null;
   for(var i=0;i<KWLIST.length;i++){ var w=KWLIST[i][0]; if(n.indexOf(' '+w+' ')>-1 || n.indexOf(' '+w+'s ')>-1){ kd=KWLIST[i][1]; n = n.replace(' '+w+' ',' '); break; } }
+  if(!kd){
+    var kdToks = n.trim().split(/\s+/).filter(Boolean);
+    for(var ki=0;ki<kdToks.length && !kd;ki++){
+      var w1 = kdToks[ki], w2 = kdToks[ki+1] ? kdToks[ki]+' '+kdToks[ki+1] : null;
+      for(var kj=0;kj<KWLIST.length && !kd;kj++){
+        var kw = KWLIST[kj][0];
+        if((w2 && lev(w2,kw)<=maxDistFor(Math.max(w2.length,kw.length))) || lev(w1,kw)<=maxDistFor(Math.max(w1.length,kw.length))){ kd = KWLIST[kj][1]; }
+      }
+    }
+  }
   if(kd) f.kind = kd;
   if(SIDE_L.test(n)) f.side='L'; else if(SIDE_R.test(n)) f.side='R';
   if(/\b(calefact\w*|heated|calefaccion)\b/.test(n)) f.heated=1;
@@ -568,6 +706,7 @@ function interpret(q){
   var mk = null; Object.keys(MAKES).forEach(function(k){ if(!mk){ if(sq.indexOf(k)>-1 && k.length>=3) mk=k; } });
   if(!mk) tk.forEach(function(w){ if(ALIAS[w] && MAKES[ALIAS[w]]) mk = ALIAS[w]; });
   if(!mk) tk.forEach(function(w){ if(MAKES[w]) mk=w; });
+  if(!mk){ var makeKeys = Object.keys(MAKES); tk.forEach(function(w){ if(!mk && w.length>=4){ var fm = fuzzyBest(w, makeKeys, maxDistForMake); if(fm) mk = fm; } }); }
   if(tk.indexOf('dodge')>-1 && tk.indexOf('ram')>-1 && MAKES['ram']) mk = 'ram';
   if(mk) f.make = mk;
   // modelo
