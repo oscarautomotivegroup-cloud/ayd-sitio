@@ -565,6 +565,7 @@ function interpret(q){
   var mk = null; Object.keys(MAKES).forEach(function(k){ if(!mk){ if(sq.indexOf(k)>-1 && k.length>=3) mk=k; } });
   if(!mk) tk.forEach(function(w){ if(ALIAS[w] && MAKES[ALIAS[w]]) mk = ALIAS[w]; });
   if(!mk) tk.forEach(function(w){ if(MAKES[w]) mk=w; });
+  if(tk.indexOf('dodge')>-1 && tk.indexOf('ram')>-1 && MAKES['ram']) mk = 'ram';
   if(mk) f.make = mk;
   // modelo
   var pool = mk ? [mk] : Object.keys(MODELS), best = null;
