@@ -243,7 +243,7 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
 .trust span{display:block;margin-top:6px;font-size:13.5px;color:var(--fg-mut);line-height:1.35}
 /* categorias */
 .cats{padding:40px 0 10px}
-.cats h2,.makes h2,.faq h2{margin:0 0 18px;font:700 28px/1.15 var(--f-disp);letter-spacing:-.01em}
+.cats h2,.makes h2,.faq h2,.comments h2{margin:0 0 18px;font:700 28px/1.15 var(--f-disp);letter-spacing:-.01em}
 .catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .cat{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border:1px solid var(--glass-brd);border-radius:var(--r-md);background:var(--glass);backdrop-filter:blur(10px);color:var(--fg);cursor:pointer;text-align:left;min-height:116px;transition:box-shadow .15s,border-color .15s,transform .15s}
 .cat svg{width:30px;height:30px;color:#fff;flex:none;padding:7px;background:var(--grad-brand);border-radius:var(--r-sm);box-sizing:content-box}
@@ -266,12 +266,16 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
 .faq summary::after{content:"+";font-weight:600;font-size:20px;color:var(--brand);flex:none;transition:transform .2s}
 .faq details[open] summary::after{content:"+";transform:rotate(45deg)}
 .faq details p{margin:0;padding:0 20px 18px;color:var(--fg-mut);max-width:70ch;line-height:1.55}
+/* comentarios */
+.comments{padding:8px 0 44px}
+.comments p{margin:0 0 16px;color:var(--fg-mut);max-width:60ch}
+.comments .fb-comments{min-height:80px}
 @media (max-width:760px){
   .top .wrap{gap:10px 12px}
   .util .ua{display:none} .util .wrap{justify-content:space-between}
   .trust .wrap{grid-template-columns:1fr 1fr} .trust b{font-size:24px}
   .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .cat{min-height:104px;padding:14px}
-  .cats h2,.makes h2,.faq h2{font-size:24px} .faq summary{font-size:16px}
+  .cats h2,.makes h2,.faq h2,.comments h2{font-size:24px} .faq summary{font-size:16px}
 }
 
 /* tarjeta de envios */
@@ -312,6 +316,8 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
 </style>
 </head>
 <body>
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
 
 <div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><a id="uPhone" href="tel:+14146431189"></a></div></div>
 <header class="top">
@@ -377,6 +383,10 @@ dialog::backdrop{background:rgba(21,34,46,.5);backdrop-filter:blur(2px)}
 
 <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
 <section class="faq"><div class="wrap"><h2 id="faqT"></h2><div id="faqList"></div></div></section>
+
+<section class="comments"><div class="wrap"><h2 id="comT"></h2><p id="comP"></p>
+  <div class="fb-comments" data-href="https://aanddtruckautoparts.com/" data-width="100%" data-numposts="6" data-order-by="social" data-colorscheme="dark"></div>
+</div></section>
 
 <section class="info" id="info">
   <div class="wrap">
@@ -674,7 +684,7 @@ function icon(k){ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentCo
 Object.assign(T.es,{
  scT:'¿Necesitas envío?', scP:'Algunas de nuestras piezas están en eBay con envío dentro de EE. UU.', scBtn:'Ver tienda en eBay',
  linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram', fbbizBtn:'Catálogo Facebook Business', carpartBtn:'Car-Part.com',
- uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes',
+ uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes', comT:'Lo que dicen nuestros clientes', comP:'Déjanos tu comentario con tu cuenta de Facebook.',
  steps:[['01','Dinos tu pieza','Escríbelo como se lo dirías a un mostrador, o usa el buscador guiado por año, marca y modelo.'],['02','Te confirmamos','Revisamos el inventario y, si hace falta, el asistente te pregunta lo que falte para encontrarla.'],['03','La recoges o te la enviamos','Pasa por el yonke en Milwaukee, o pregunta por envío en las piezas que lo permiten.']],
  trust:[['piezas','en inventario'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
@@ -686,7 +696,7 @@ Object.assign(T.es,{
 Object.assign(T.en,{
  scT:'Need it shipped?', scP:'Some of our parts are on eBay with shipping inside the U.S.', scBtn:'See our eBay store',
  linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram', fbbizBtn:'Facebook Business catalog', carpartBtn:'Car-Part.com',
- uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions',
+ uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions', comT:'What our customers say', comP:'Leave us a comment with your Facebook account.',
  steps:[['01','Tell us the part','Type it the way you would at the counter, or use the guided search by year, make and model.'],['02','We confirm it','We check the inventory and, if we need more, the assistant asks what is missing to find it.'],['03','Pick it up or ship it','Come by the yard in Milwaukee, or ask about shipping on the parts that offer it.']],
  trust:[['parts','in stock'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
@@ -717,7 +727,7 @@ function applyStatic(){
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
   $('#callTop').innerHTML = esc(ty.callNum)+'<b>'+CFG.TEL_TXT+'</b>';
-  $('#iHoursT').textContent = ty.hoursT; $('#iHours').textContent = ty.hours; $('#iWhereT').textContent = ty.whereT;
+  $('#comT').textContent = ty.comT; $('#comP').textContent = ty.comP; $('#iHoursT').textContent = ty.hoursT; $('#iHours').textContent = ty.hours; $('#iWhereT').textContent = ty.whereT;
   $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
   $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
   $('#foot').textContent = ty.foot;
