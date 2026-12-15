@@ -913,11 +913,23 @@ $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v
     btn.addEventListener('click', function(){
       if(active){ if(rec) try{ rec.stop(); }catch(e){} return; }
       try{ rec = new SR(); }catch(e){ btn.hidden = true; return; }
-      rec.lang = lang === 'en' ? 'en-US' : 'es-US';
+      rec.lang = lang === 'en' ? 'en-US' : 'es-MX';
       rec.interimResults = false;
-      rec.maxAlternatives = 1;
+      rec.maxAlternatives = 5;
       active = true; btn.classList.add('on');
-      rec.onresult = function(ev){ var tr = ev.results[0][0].transcript; input.value = tr; stop(); if(onDone) onDone(); };
+      rec.onresult = function(ev){
+        var res = ev.results[0], cands = [];
+        for(var i=0; i<res.length; i++) cands.push(res[i].transcript);
+        var best = cands[0], bestScore = -1;
+        cands.forEach(function(tr){
+          try{
+            var f = interpret(tr);
+            var sc = (f.kind||f.make||f.mf||f.year) ? search(f).length : 0;
+            if(sc > bestScore){ bestScore = sc; best = tr; }
+          }catch(e){}
+        });
+        input.value = best; stop(); if(onDone) onDone();
+      };
       rec.onerror = stop; rec.onend = stop;
       try{ rec.start(); }catch(e){ stop(); }
     });
