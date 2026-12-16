@@ -116,7 +116,7 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
   <div class="kpis">
     <div class="kpi"><div class="lbl">Piezas en inventario</div><div class="val">15,887</div></div>
     <div class="kpi"><div class="lbl">Valor del inventario</div><div class="val">$1,434,951</div><div class="sub">suma de los precios de lista</div></div>
-    <div class="kpi"><div class="lbl">Listas para vender (en Yarda)</div><div class="val">12,305</div></div>
+    <div class="kpi"><div class="lbl">Listas para vender (en Yarda)</div><div class="val">12,305</div><div class="sub">77% del inventario — entre más alto, más vendemos</div></div>
     <div class="kpi"><div class="lbl">En rack / preparación</div><div class="val">2,977</div></div>
   </div>
 
@@ -240,6 +240,33 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
   </div>
 
   <div class="foot">Costo = precio pagado en subasta + grúa + comisión + cuota de pool + bodega + otros gastos registrados en Pinnacle. Ganancia promedio = ingreso promedio en piezas vendidas MENOS ese costo. No incluye piezas que todavía están en la yarda sin vender, así que varios carros pueden mejorar su número con el tiempo.</div>
+
+  <div class="section-title">¿Cuánto tarda un carro en pagarse solo?</div>
+  <div class="section-sub">Esta es la métrica #1 que recomiendan los yonkes expertos: cuántos días tardó cada carro en recuperar lo que costó, sumando las piezas que se le han vendido. En la industria, la meta es 90 días o menos — si tarda más, cuesta más financiar el siguiente carro.</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Carros que ya se pagaron solos</div><div class="val" id="pb-k-pagados"></div><div class="sub" id="pb-k-pagados-sub"></div></div>
+    <div class="kpi"><div class="lbl">Tiempo promedio en pagarse</div><div class="val" id="pb-k-prom"></div></div>
+    <div class="kpi"><div class="lbl">Tiempo típico (mediana)</div><div class="val" id="pb-k-mediana"></div><div class="sub">la mitad se paga más rápido, la mitad más lento</div></div>
+    <div class="kpi"><div class="lbl">Se pagan en 90 días o menos</div><div class="val" id="pb-k-90"></div><div class="sub">meta de la industria</div></div>
+  </div>
+
+  <div class="warn-box" id="pb-warn"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Modelos que se pagan MÁS RÁPIDO</h2>
+      <div class="desc">Días promedio desde que se compró el carro hasta que las piezas vendidas ya cubrieron su costo (mínimo 5 carros).</div>
+      <div id="pb-tabla-rapidos"></div>
+    </div>
+    <div class="card">
+      <h2>Modelos que se pagan MÁS LENTO</h2>
+      <div class="desc">Mismos requisitos. Entre más alto, más tarda ese modelo en volverse rentable.</div>
+      <div id="pb-tabla-lentos"></div>
+    </div>
+  </div>
+
+  <div class="foot">Solo cuenta carros con costo y fecha de compra registrados que YA recuperaron su costo completo con piezas vendidas. Los que todavía no se han pagado (o no han vendido nada) no entran en el promedio, así que el número real del yonke completo es más lento de lo que parece aquí.</div>
 </div>
 
 <div class="tip" id="tip"></div>
@@ -262,6 +289,8 @@ const PARTES_POR_MODELO = {"Civic":[{"parte":"Wheel","piezas":154,"ingreso":8501
 const VENTAS_POR_ANIO_VEHICULO = [{"anio":"2004","piezas":5693,"ingreso":472911.66},{"anio":"2002","piezas":5480,"ingreso":417487.34},{"anio":"2003","piezas":4537,"ingreso":364405.91},{"anio":"2006","piezas":4275,"ingreso":372052.24},{"anio":"2005","piezas":4189,"ingreso":343538.6},{"anio":"2013","piezas":4098,"ingreso":448703.26},{"anio":"2007","piezas":4010,"ingreso":383686.74},{"anio":"2008","piezas":3628,"ingreso":354139.72},{"anio":"2015","piezas":3132,"ingreso":368253.26},{"anio":"2011","piezas":3100,"ingreso":342804.94},{"anio":"2016","piezas":3010,"ingreso":412307.24},{"anio":"2000","piezas":3010,"ingreso":217605.76},{"anio":"2009","piezas":2789,"ingreso":271673.96},{"anio":"2014","piezas":2762,"ingreso":324579.99},{"anio":"2012","piezas":2719,"ingreso":283474.85},{"anio":"1999","piezas":2680,"ingreso":174626.41},{"anio":"2001","piezas":2647,"ingreso":206387.94},{"anio":"2010","piezas":2338,"ingreso":224781.62},{"anio":"2017","piezas":1904,"ingreso":257757.16},{"anio":"1998","piezas":1413,"ingreso":95885.56}];
 
 const VENTANAS_ANIO_VEHICULO = {"1":[{"anio":"2016","piezas":278,"ingreso":30489.14},{"anio":"2018","piezas":190,"ingreso":23758.28},{"anio":"2019","piezas":181,"ingreso":21260.76},{"anio":"2020","piezas":165,"ingreso":15446.68},{"anio":"2017","piezas":147,"ingreso":17433.53},{"anio":"2013","piezas":124,"ingreso":12628.0},{"anio":"2015","piezas":111,"ingreso":12934.51},{"anio":"2021","piezas":85,"ingreso":11027.74},{"anio":"2012","piezas":79,"ingreso":8590.0},{"anio":"2007","piezas":61,"ingreso":4655.44},{"anio":"2011","piezas":59,"ingreso":5603.0},{"anio":"2014","piezas":57,"ingreso":3871.0},{"anio":"2010","piezas":56,"ingreso":5139.68},{"anio":"2008","piezas":54,"ingreso":4025.0},{"anio":"2022","piezas":45,"ingreso":4721.34},{"anio":"2023","piezas":41,"ingreso":5375.0},{"anio":"2006","piezas":36,"ingreso":1910.61},{"anio":"2005","piezas":25,"ingreso":4870.0},{"anio":"2009","piezas":21,"ingreso":1565.54},{"anio":"2003","piezas":14,"ingreso":1235.0}],"2":[{"anio":"2016","piezas":645,"ingreso":83148.45},{"anio":"2018","piezas":547,"ingreso":77322.53},{"anio":"2020","piezas":466,"ingreso":57793.33},{"anio":"2019","piezas":452,"ingreso":61974.97},{"anio":"2017","piezas":378,"ingreso":54559.58},{"anio":"2015","piezas":343,"ingreso":41283.32},{"anio":"2013","piezas":254,"ingreso":27445.22},{"anio":"2021","piezas":181,"ingreso":29691.14},{"anio":"2012","piezas":144,"ingreso":14908.75},{"anio":"2022","piezas":140,"ingreso":22144.97},{"anio":"2014","piezas":128,"ingreso":11168.88},{"anio":"2011","piezas":101,"ingreso":8252.0},{"anio":"2023","piezas":93,"ingreso":15113.0},{"anio":"2008","piezas":85,"ingreso":6829.0},{"anio":"2010","piezas":78,"ingreso":7576.68},{"anio":"2007","piezas":69,"ingreso":4965.39},{"anio":"2005","piezas":41,"ingreso":5959.95},{"anio":"2006","piezas":39,"ingreso":2017.61},{"anio":"2024","piezas":34,"ingreso":3937.0},{"anio":"2009","piezas":24,"ingreso":1702.25}],"3":[{"anio":"2016","piezas":1111,"ingreso":148268.02},{"anio":"2018","piezas":895,"ingreso":130268.87},{"anio":"2019","piezas":849,"ingreso":139412.42},{"anio":"2017","piezas":722,"ingreso":102193.45},{"anio":"2020","piezas":708,"ingreso":103151.45},{"anio":"2015","piezas":619,"ingreso":72516.17},{"anio":"2013","piezas":485,"ingreso":50891.16},{"anio":"2012","piezas":278,"ingreso":30605.49},{"anio":"2014","piezas":277,"ingreso":26331.73},{"anio":"2021","piezas":231,"ingreso":38952.54},{"anio":"2011","piezas":165,"ingreso":18488.95},{"anio":"2022","piezas":158,"ingreso":24542.97},{"anio":"2008","piezas":155,"ingreso":11803.95},{"anio":"2023","piezas":133,"ingreso":19805.0},{"anio":"2010","piezas":113,"ingreso":9670.82},{"anio":"2007","piezas":84,"ingreso":5481.19},{"anio":"2024","piezas":52,"ingreso":5952.0},{"anio":"2005","piezas":51,"ingreso":6260.95},{"anio":"2006","piezas":43,"ingreso":2442.61},{"anio":"2009","piezas":39,"ingreso":2451.25}],"4":[{"anio":"2016","piezas":1677,"ingreso":240387.29},{"anio":"2015","piezas":1151,"ingreso":147962.2},{"anio":"2018","piezas":1077,"ingreso":155854.62},{"anio":"2019","piezas":1071,"ingreso":179796.27},{"anio":"2017","piezas":1060,"ingreso":142533.2},{"anio":"2013","piezas":885,"ingreso":89545.94},{"anio":"2020","piezas":774,"ingreso":112367.4},{"anio":"2014","piezas":624,"ingreso":65946.27},{"anio":"2012","piezas":453,"ingreso":49768.24},{"anio":"2011","piezas":349,"ingreso":41543.55},{"anio":"2008","piezas":277,"ingreso":22210.25},{"anio":"2021","piezas":256,"ingreso":42956.33},{"anio":"2010","piezas":198,"ingreso":19353.29},{"anio":"2022","piezas":192,"ingreso":27866.85},{"anio":"2023","piezas":162,"ingreso":22272.0},{"anio":"2007","piezas":118,"ingreso":8142.67},{"anio":"2009","piezas":73,"ingreso":5440.25},{"anio":"2005","piezas":67,"ingreso":7382.95},{"anio":"2024","piezas":52,"ingreso":5952.0},{"anio":"2006","piezas":51,"ingreso":2919.56}]};
+
+const PAYBACK = {"kpis":{"total":2597,"con_payback":1646,"sin_payback_con_ventas":523,"sin_ventas":428,"prom_dias":236,"mediana_dias":154,"pct_90dias":26.8},"top_rapidos":[{"modelo":"Fit","n":7,"dias_prom":107},{"modelo":"Gmc 1500 Pickup","n":12,"dias_prom":113},{"modelo":"Xv Crosstrek","n":5,"dias_prom":116},{"modelo":"Odyssey","n":17,"dias_prom":118},{"modelo":"Srx","n":5,"dias_prom":121},{"modelo":"Traverse","n":6,"dias_prom":126},{"modelo":"Sentra","n":28,"dias_prom":127},{"modelo":"Yukon","n":7,"dias_prom":131},{"modelo":"Infiniti G37","n":5,"dias_prom":132},{"modelo":"Murano","n":6,"dias_prom":133},{"modelo":"Journey","n":5,"dias_prom":134},{"modelo":"Rogue","n":10,"dias_prom":137},{"modelo":"Suburban 1500","n":25,"dias_prom":144},{"modelo":"Caravan","n":54,"dias_prom":147},{"modelo":"Trailblazer","n":38,"dias_prom":158}],"top_lentos":[{"modelo":"G6","n":6,"dias_prom":1080},{"modelo":"Vibe","n":5,"dias_prom":873},{"modelo":"Accent","n":5,"dias_prom":524},{"modelo":"Mazda 6","n":5,"dias_prom":485},{"modelo":"Lacrosse","n":6,"dias_prom":420},{"modelo":"Bonneville","n":7,"dias_prom":412},{"modelo":"Grand Cherokee","n":14,"dias_prom":390},{"modelo":"Colorado","n":8,"dias_prom":384},{"modelo":"Mazda 3","n":5,"dias_prom":376},{"modelo":"Monte Carlo","n":9,"dias_prom":352},{"modelo":"Corolla","n":40,"dias_prom":346},{"modelo":"Neon","n":5,"dias_prom":340},{"modelo":"Cavalier","n":8,"dias_prom":340},{"modelo":"Encore","n":6,"dias_prom":325},{"modelo":"Santa Fe","n":9,"dias_prom":325}]};
 
 const GANANCIA = {"kpis":{"total_costo_reg":2636,"total_con_ventas":2206,"pct_perdida":24.0,"perdida_acum":-405785,"suma_costo":3346889,"suma_ingreso":6899572,"ganancia_total":3552682},"top15":[{"modelo":"Xv Crosstrek","n":5,"costo_prom":2449,"ingreso_prom":7850,"ganancia_prom":5401,"margen_pct":221},{"modelo":"Sienna","n":10,"costo_prom":2185,"ingreso_prom":6623,"ganancia_prom":4437,"margen_pct":203},{"modelo":"Silverado 2500 Pickup","n":8,"costo_prom":2092,"ingreso_prom":6471,"ganancia_prom":4379,"margen_pct":209},{"modelo":"Rogue","n":11,"costo_prom":1766,"ingreso_prom":5984,"ganancia_prom":4218,"margen_pct":239},{"modelo":"Ford F250Sd Pickup","n":5,"costo_prom":2106,"ingreso_prom":6236,"ganancia_prom":4130,"margen_pct":196},{"modelo":"Murano","n":6,"costo_prom":1595,"ingreso_prom":5630,"ganancia_prom":4034,"margen_pct":253},{"modelo":"Traverse","n":7,"costo_prom":2854,"ingreso_prom":6848,"ganancia_prom":3994,"margen_pct":140},{"modelo":"Fit","n":7,"costo_prom":1852,"ingreso_prom":5831,"ganancia_prom":3979,"margen_pct":215},{"modelo":"Infiniti G37","n":5,"costo_prom":1285,"ingreso_prom":5244,"ganancia_prom":3960,"margen_pct":308},{"modelo":"Acadia","n":6,"costo_prom":2477,"ingreso_prom":6323,"ganancia_prom":3846,"margen_pct":155},{"modelo":"Mdx","n":7,"costo_prom":2285,"ingreso_prom":6057,"ganancia_prom":3772,"margen_pct":165},{"modelo":"Avalanche 1500","n":6,"costo_prom":1520,"ingreso_prom":4901,"ganancia_prom":3381,"margen_pct":222},{"modelo":"Edge","n":8,"costo_prom":1865,"ingreso_prom":5162,"ganancia_prom":3297,"margen_pct":177},{"modelo":"Pilot","n":10,"costo_prom":2062,"ingreso_prom":5299,"ganancia_prom":3237,"margen_pct":157},{"modelo":"Encore","n":6,"costo_prom":1799,"ingreso_prom":4982,"ganancia_prom":3184,"margen_pct":177}],"bottom15":[{"modelo":"Intrepid","n":8,"costo_prom":1298,"ingreso_prom":550,"ganancia_prom":-748,"margen_pct":-58},{"modelo":"Sunfire","n":5,"costo_prom":910,"ingreso_prom":439,"ganancia_prom":-471,"margen_pct":-52},{"modelo":"Alero","n":6,"costo_prom":958,"ingreso_prom":570,"ganancia_prom":-388,"margen_pct":-40},{"modelo":"Prizm","n":5,"costo_prom":576,"ingreso_prom":700,"ganancia_prom":124,"margen_pct":21},{"modelo":"Chevrolet Van","n":14,"costo_prom":1275,"ingreso_prom":1497,"ganancia_prom":222,"margen_pct":17},{"modelo":"Grand Am","n":29,"costo_prom":907,"ingreso_prom":1158,"ganancia_prom":251,"margen_pct":28},{"modelo":"Cavalier","n":16,"costo_prom":681,"ingreso_prom":1100,"ganancia_prom":419,"margen_pct":62},{"modelo":"Accent","n":8,"costo_prom":795,"ingreso_prom":1231,"ganancia_prom":437,"margen_pct":55},{"modelo":"Stratus","n":5,"costo_prom":698,"ingreso_prom":1206,"ganancia_prom":507,"margen_pct":73},{"modelo":"Montana","n":5,"costo_prom":890,"ingreso_prom":1413,"ganancia_prom":523,"margen_pct":59},{"modelo":"Bonneville","n":10,"costo_prom":1155,"ingreso_prom":1691,"ganancia_prom":536,"margen_pct":46},{"modelo":"Windstar","n":9,"costo_prom":574,"ingreso_prom":1122,"ganancia_prom":548,"margen_pct":95},{"modelo":"Sebring","n":5,"costo_prom":913,"ingreso_prom":1517,"ganancia_prom":603,"margen_pct":66},{"modelo":"Astro","n":10,"costo_prom":741,"ingreso_prom":1351,"ganancia_prom":610,"margen_pct":82},{"modelo":"Century","n":11,"costo_prom":741,"ingreso_prom":1403,"ganancia_prom":662,"margen_pct":89}]};
 
@@ -424,6 +453,35 @@ function renderGanancia(){
   pintaTabla('tabla-bottom', GANANCIA.bottom15);
 }
 renderGanancia();
+
+function renderPayback(){
+  const k = PAYBACK.kpis;
+  document.getElementById('pb-k-pagados').textContent = fmtNum(k.con_payback);
+  document.getElementById('pb-k-pagados-sub').textContent = 'de ' + fmtNum(k.total) + ' carros con costo y fecha de compra';
+  document.getElementById('pb-k-prom').textContent = fmtNum(k.prom_dias) + ' días';
+  document.getElementById('pb-k-mediana').textContent = fmtNum(k.mediana_dias) + ' días';
+  document.getElementById('pb-k-90').textContent = k.pct_90dias + '%';
+  document.getElementById('pb-warn').textContent = 'Comparado con la meta de la industria (90 días), solo el ' + k.pct_90dias +
+    '% de nuestros carros se paga en ese tiempo — la mayoría tarda más (mediana de ' + k.mediana_dias +
+    ' días). Además hay ' + fmtNum(k.sin_payback_con_ventas) + ' carros que ya vendieron algo pero todavía NO recuperan su costo, y ' +
+    fmtNum(k.sin_ventas) + ' que no han vendido nada todavía.';
+
+  function pintaDias(id, filas){
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    const max = Math.max(...filas.map(f => f.dias_prom));
+    filas.forEach(f => {
+      const pct = Math.max(2, (f.dias_prom / max) * 100);
+      const wrap = document.createElement('div');
+      wrap.className = 'row';
+      wrap.innerHTML = `<div class="nm">${f.modelo}</div><div class="track"><div class="fill" style="width:${pct}%;background:var(--brand)"></div></div><div class="n">${fmtNum(f.dias_prom)}d</div>`;
+      el.appendChild(wrap);
+    });
+  }
+  pintaDias('pb-tabla-rapidos', PAYBACK.top_rapidos);
+  pintaDias('pb-tabla-lentos', PAYBACK.top_lentos);
+}
+renderPayback();
 
 function renderTendencia(rows){
   const el = document.getElementById('chart-tendencia');
