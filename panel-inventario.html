@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventario actual | A&D Truck &amp; Auto Parts</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#E7E9E8; --paper:#FFFFFF; --ink:#15222E; --steel:#4F5B63; --line:#BCC3C6;
+  --brand:#1C6A88; --brand-d:#14536B; --lit:#8AD0EA; --tint:#D6ECF5; --red:#8A1C24; --gold:#C98A1A;
+  --f-disp:'Big Shoulders Display','Arial Narrow','Roboto Condensed',Impact,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 16px/1.5 var(--f-body)}
+img{max-width:100%}
+.top{background:var(--ink);border-bottom:4px solid var(--brand)}
+.topwrap{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.topwrap img{width:46px;height:46px}
+.topwrap .nm{color:#fff;font:800 20px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.02em}
+.topwrap .nm span{display:block;font-size:13px;color:var(--lit);font-family:var(--f-body);font-weight:600;letter-spacing:0;text-transform:none}
+.topwrap a.back{margin-left:auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.4);padding:8px 14px}
+.topwrap a.back:hover{border-color:#fff}
+.notice{background:#FFF3CD;border-bottom:2px solid #E0A800;color:#5c4400;font-size:13.5px;padding:10px max(16px,env(safe-area-inset-left,0px));text-align:center}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 56px}
+.head h1{font:900 34px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px}
+.head p{margin:0;color:var(--steel);font-size:15px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:26px 0}
+.kpi{background:var(--paper);border:2px solid var(--ink);padding:16px 18px}
+.kpi .lbl{font-size:12px;color:var(--steel);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:700}
+.kpi .val{font:900 28px/1.1 var(--f-disp)}
+.kpi .sub{font-size:12px;color:var(--steel);margin-top:4px}
+.card{background:var(--paper);border:2px solid var(--ink);padding:20px 20px 12px;margin-bottom:22px}
+.card h2{font:800 20px/1.2 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 2px}
+.card .desc{font-size:13px;color:var(--steel);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13.5px}
+.row .nm{width:150px;flex:0 0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .track{flex:1;min-width:0;background:var(--concrete);border:1px solid var(--line);height:17px;position:relative}
+.row .fill{height:100%}
+.row .n{flex:0 0 auto;width:56px;text-align:right;font-variant-numeric:tabular-nums;color:var(--steel);font-size:12px}
+.foot{font-size:12px;color:var(--steel);margin-top:4px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="top"><div class="topwrap">
+  <img src="img/logo.png" alt="">
+  <div class="nm">A&amp;D Truck &amp; Auto Parts<span>Inventario actual</span></div>
+  <a class="back" href="index.html">&larr; Volver al inventario público</a>
+</div></div>
+<div class="notice">Esta página es solo para uso interno. No está enlazada desde el sitio ni aparece en buscadores, pero cualquiera con el link la puede abrir.</div>
+
+<div class="wrap">
+  <div class="head">
+    <h1>Qué tenemos ahorita en el yonke</h1>
+    <p>Esto es lo que hay HOY en inventario (no son ventas, son piezas que todavía están aquí esperando venderse), sacado directo de Pinnacle.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Piezas en inventario</div><div class="val">15,887</div></div>
+    <div class="kpi"><div class="lbl">Valor del inventario</div><div class="val">$1,434,951</div><div class="sub">suma de los precios de lista</div></div>
+    <div class="kpi"><div class="lbl">Listas para vender (en Yarda)</div><div class="val">12,305</div></div>
+    <div class="kpi"><div class="lbl">En rack / preparación</div><div class="val">2,977</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Los 15 modelos con más piezas en stock</h2>
+      <div class="desc">De estos carros es de los que más piezas tenemos guardadas ahorita.</div>
+      <div id="list-modelos"></div>
+    </div>
+    <div class="card">
+      <h2>Las 15 piezas que más tenemos</h2>
+      <div class="desc">Sin importar la marca del carro.</div>
+      <div id="list-partes"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Dónde está guardado</h2>
+    <div class="desc">Cuántas piezas hay en cada yarda o rack.</div>
+    <div id="list-ubicaciones"></div>
+  </div>
+
+  <div class="foot">Datos sacados directo de Pinnacle el 16 de diciembre de 2026. "Valor del inventario" es la suma de los precios de lista — no es ganancia, ni lo que costó comprar los carros. 605 piezas están en otro estado (por ejemplo, apartadas o en revisión) y no se cuentan como "listas" ni "en rack".</div>
+</div>
+
+<script>
+const MODELOS = [{"modelo":"Jeep Cherokee","piezas":483,"valor":46466.0},{"modelo":"Nissan Sentra","piezas":425,"valor":36748.0},{"modelo":"Nissan Altima","piezas":389,"valor":40105.0},{"modelo":"Ford F150","piezas":373,"valor":31998.0},{"modelo":"Acura Mdx","piezas":349,"valor":27831.0},{"modelo":"Ford Fusion","piezas":311,"valor":23482.0},{"modelo":"Chevrolet Equinox","piezas":305,"valor":23737.0},{"modelo":"Ford Escape","piezas":304,"valor":24997.0},{"modelo":"Ford Edge","piezas":299,"valor":27100.0},{"modelo":"Chevrolet Impala","piezas":298,"valor":22235.0},{"modelo":"Gmc Terrain","piezas":296,"valor":25768.0},{"modelo":"Cadillac Srx","piezas":294,"valor":24165.0},{"modelo":"Honda Civic","piezas":291,"valor":28335.0},{"modelo":"Honda Pilot","piezas":287,"valor":23827.0},{"modelo":"Chevrolet Cruze","piezas":270,"valor":18702.0}];
+const PARTES = [{"parte":"Chassis Brain Box","piezas":736,"valor":49278.0},{"parte":"Lower Control Arm","piezas":734,"valor":42202.0},{"parte":"Caliper","piezas":499,"valor":21108.0},{"parte":"Air Bag","piezas":459,"valor":34111.0},{"parte":"Wnd Regulator","piezas":393,"valor":24168.0},{"parte":"Wheel","piezas":355,"valor":25009.0},{"parte":"Door Window","piezas":355,"valor":22555.0},{"parte":"Coil/Coil Pack","piezas":329,"valor":8756.0},{"parte":"Console Front","piezas":303,"valor":22751.0},{"parte":"Axle Shaft","piezas":302,"valor":18319.0},{"parte":"Taillight","piezas":263,"valor":19773.0},{"parte":"A/V Equipment","piezas":259,"valor":21433.0},{"parte":"Seat Belt","piezas":245,"valor":14945.0},{"parte":"Sunvisor","piezas":237,"valor":10428.0},{"parte":"Rocker&Post","piezas":236,"valor":74470.0}];
+const UBICACIONES = [{"ubicacion":"YARD N","piezas":5955},{"ubicacion":"RACK","piezas":2605},{"ubicacion":"YARD A","piezas":1505},{"ubicacion":"YARD 3","piezas":751},{"ubicacion":"YARD 4","piezas":675},{"ubicacion":"YARD 5","piezas":528},{"ubicacion":"YARD 7","piezas":467},{"ubicacion":"YARD 11","piezas":443},{"ubicacion":"YARD 9","piezas":432},{"ubicacion":"YARD 12","piezas":415},{"ubicacion":"YARD 2","piezas":398},{"ubicacion":"YARD 10","piezas":396},{"ubicacion":"YARD 6","piezas":362},{"ubicacion":"YARD 13","piezas":276},{"ubicacion":"YARD 8","piezas":248}];
+
+const fmtNum = n => Math.round(n).toLocaleString('en-US');
+function renderBars(containerId, rows, labelField, valField, color){
+  const el = document.getElementById(containerId);
+  const max = Math.max(...rows.map(r => r[valField]));
+  el.innerHTML = '';
+  rows.forEach(row => {
+    const pct = Math.max(2, (row[valField] / max) * 100);
+    const wrap = document.createElement('div');
+    wrap.className = 'row';
+    wrap.innerHTML = `<div class="nm" title="${row[labelField]}">${row[labelField]}</div>
+      <div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="n">${fmtNum(row[valField])}</div>`;
+    el.appendChild(wrap);
+  });
+}
+renderBars('list-modelos', MODELOS, 'modelo', 'piezas', 'var(--brand)');
+renderBars('list-partes', PARTES, 'parte', 'piezas', 'var(--red)');
+renderBars('list-ubicaciones', UBICACIONES, 'ubicacion', 'piezas', 'var(--gold)');
+</script>
+</body>
+</html>
