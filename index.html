@@ -219,7 +219,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 @media (max-width:760px){
   .brand{gap:12px} .brand img{width:80px;height:80px} .brand .nm{height:66px;min-width:0;max-width:calc(100vw - 150px)}
   .hero{padding-top:28px}
-  .find{flex-direction:column} .find input{flex:none;height:56px;border-right:3px solid var(--ink);border-bottom:0} .find .mic{width:100%;height:50px;border-right:3px solid var(--ink);border-bottom:0} .find .btn{width:100%}
+  .find{position:relative;flex-direction:column} .find input{flex:none;height:56px;padding-right:54px;border-right:3px solid var(--ink);border-bottom:0} .find .mic{position:absolute;top:0;right:0;width:54px;height:56px;border:0;background:transparent;color:var(--ink)} .find .mic.on{background:var(--red);color:#fff} .find .btn{width:100%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .tag-body{padding:9px 9px 11px} .tag-body h3{font-size:15px} .price{font-size:24px;padding:5px 10px 4px}
   .actions{flex-direction:column} .actions .btn{width:100%}
