@@ -35,19 +35,26 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* encabezado */
-.top{background:var(--paper);border-bottom:2px solid var(--ink)}
-.top .wrap{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+/* encabezado tipo PYP: barra negra con nav + marca */
+.util{background:var(--ink);color:#fff;font-size:13px;border-bottom:1px solid rgba(255,255,255,.15)}
+.util .wrap{display:flex;gap:6px 18px;align-items:center;padding-block:7px;flex-wrap:wrap}
+.util .ua{opacity:.85}
+.util nav{display:flex;gap:16px;margin:0 auto 0 18px;flex-wrap:wrap}
+.util nav a{color:#fff;font-weight:800;text-decoration:none;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.util nav a:hover{text-decoration:underline;text-decoration-color:var(--lit)}
+.util a#uPhone{color:#fff;font-weight:800;text-decoration:none}
+.top{background:var(--ink);border-bottom:4px solid var(--brand)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.brand img{width:104px;height:104px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--ink)}
-.brand .nm{height:84px;width:auto;flex:none;overflow:visible}
-.brand .nm text{font-family:var(--f-disp);font-weight:900;font-size:50px}
-.brand .nm .l1{fill:var(--brand)}
-.brand .nm .l2{fill:var(--red)}
-.lang{display:flex;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--red)}
-.lang button{border:0;background:var(--paper);padding:0 18px;min-height:46px;font:800 18px/1 var(--f-disp);letter-spacing:.02em;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--brand);color:#fff}
-.lang button:not([aria-pressed="true"]):hover{background:var(--tint)}
+.brand img{width:84px;height:84px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #fff}
+.brand .nm{height:70px;width:auto;flex:none;overflow:visible}
+.brand .nm text{font-family:var(--f-sten);font-weight:900;font-size:50px}
+.brand .nm .l1{fill:#fff}
+.brand .nm .l2{fill:var(--lit)}
+.lang{display:flex;border:3px solid #fff}
+.lang button{border:0;background:transparent;color:#fff;padding:0 18px;min-height:46px;font:800 16px/1 var(--f-disp);letter-spacing:.02em;cursor:pointer;text-transform:uppercase}
+.lang button[aria-pressed="true"]{background:var(--lit);color:var(--ink)}
+.lang button:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.18)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--brand);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--brand-d)}
 .btn.ink{background:var(--ink);color:#fff}
@@ -55,45 +62,60 @@ a{color:inherit}
 .btn.line{background:var(--paper);color:var(--ink)}
 .btn.line:hover{background:var(--concrete)}
 .btn.small{min-height:38px;padding:6px 12px;font-size:14px}
-.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--brand) 10px 20px)}
+.top .wrap>.btn{border-color:#fff}
 
-/* portada */
-.hgrid{display:grid;grid-template-columns:1fr;gap:20px}
-.hmain{min-width:0}
-.yard{margin:0;position:relative;border:3px solid var(--ink);background:var(--photo);aspect-ratio:16/7;overflow:hidden;order:-1}
+/* tira de la foto del yonke (ya no va dentro del hero) */
+.yardstrip{background:var(--paper)}
+.yardstrip .wrap{padding-block:18px}
+.yardstrip .yard{margin:0;position:relative;border:3px solid var(--ink);background:var(--photo);aspect-ratio:21/6;overflow:hidden}
 .yard img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .yard figcaption a{color:#fff;text-decoration:none}
 .yard figcaption{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:800 18px/1 var(--f-disp);letter-spacing:.03em;padding:8px 14px}
-@media (min-width:980px){
-  .hgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
-  .yard{order:0;aspect-ratio:4/5;margin-top:8px;box-shadow:10px 10px 0 var(--brand)}
-  .yard img{object-position:42% 50%}
-}
+@media (max-width:760px){ .yardstrip .yard{aspect-ratio:16/10} }
 .shelf{display:block;grid-column:1/-1;width:100%;height:220px;object-fit:cover;object-position:50% 55%;border:3px solid #fff}
 
-.hero{padding:44px 0 28px}
-.hero h1{margin:0 0 14px;font:800 clamp(40px,6.2vw,76px)/.98 var(--f-disp);letter-spacing:.005em;max-width:14ch;text-wrap:balance}
-.hero p.lead{margin:0 0 24px;font-size:18px;color:var(--steel);max-width:54ch}
-.find{display:flex;gap:0;max-width:820px}
-.find input{flex:1;min-width:0;height:64px;padding:0 18px;border:3px solid var(--ink);border-right:0;background:var(--paper);font-size:19px;border-radius:0}
-.find input::placeholder{color:#7a868d}
-.find .btn{height:64px;padding-inline:28px;font-size:18px;border-width:3px}
-.mic{flex:none;width:58px;height:64px;border:3px solid var(--ink);border-right:0;background:var(--paper);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.mic svg{width:28px;height:28px}
+/* portada: hero oscuro con franja diagonal, dos bloques de accion (estilo PYP) */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,var(--brand) 0 2px,transparent 2px 46px);opacity:.4;pointer-events:none}
+.herogrid{position:relative;display:grid;grid-template-columns:1fr;gap:34px;padding-block:40px}
+@media (min-width:900px){
+  .herogrid{grid-template-columns:1fr 1fr;gap:0}
+  .panel-find{padding-right:38px;border-right:2px solid rgba(255,255,255,.22)}
+  .panel-sell{padding-left:38px}
+}
+.panel{min-width:0}
+.hero h1{margin:0 0 14px;font:800 clamp(34px,5.6vw,58px)/1.0 var(--f-sten);letter-spacing:.01em;text-transform:uppercase;max-width:14ch;text-wrap:balance}
+.hero p.lead{margin:0 0 22px;font-size:17px;color:#d4dadd;max-width:50ch}
+.find{display:flex;gap:0;max-width:600px}
+.find input{flex:1;min-width:0;height:60px;padding:0 16px;border:3px solid #fff;border-right:0;background:#fff;color:var(--ink);font-size:17px;border-radius:0}
+.find input::placeholder{color:#5b666d}
+.find .btn{height:60px;padding-inline:24px;font-size:16px;border-width:3px;border-color:#fff;background:var(--lit);color:var(--ink);font-weight:800}
+.find .btn:hover{background:#fff}
+.mic{flex:none;width:54px;height:60px;border:3px solid #fff;border-right:0;background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mic svg{width:26px;height:26px}
 .mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:micpulse 1.2s ease-in-out infinite}
 @keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(138,28,36,.45)}50%{box-shadow:0 0 0 7px rgba(138,28,36,0)}}
-.guided{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:820px;margin-top:16px}
-.guided label{display:block;font-size:14px;font-weight:600;color:var(--steel);margin-bottom:4px}
-.guided select{width:100%;height:46px;padding:0 10px;border:2px solid var(--ink);background:var(--paper);border-radius:0}
-.guided select:disabled{background:#d9dcdc;color:#7a868d}
+.orl{margin:18px 0 8px;font:800 14px/1 var(--f-disp);letter-spacing:.04em;color:#cfd6da;text-transform:uppercase}
+.guided{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:600px;margin-top:16px}
+.guided label{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#cfd6da;margin-bottom:4px}
+.guided select{width:100%;height:44px;padding:0 10px;border:2px solid #fff;background:#fff;color:var(--ink);border-radius:0}
+.guided select:disabled{background:#c7ccce;color:#6b7378}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:900px}
 .chip{min-height:38px;padding:4px 14px;border:2px solid var(--ink);background:var(--paper);font-weight:600;cursor:pointer;font-size:15px}
 .chip:hover{background:var(--tint)}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
 .chip small{font-weight:500;color:var(--steel);margin-left:4px}
 .chip[aria-pressed="true"] small{color:#cfd6da}
-.askline{margin-top:20px;font-size:16px;color:var(--steel)}
-.askline button{border:0;background:none;padding:0;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--brand);text-underline-offset:3px;cursor:pointer}
+.askline{margin-top:18px;font-size:15px;color:#cfd6da}
+.askline button{border:0;background:none;padding:0;font-weight:700;color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--lit);text-underline-offset:3px;cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;background:var(--lit);color:var(--ink);font:800 13.5px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:2px solid #fff;cursor:pointer}
+.pill:hover{background:#fff}
+.panel-sell h2{margin:0 0 10px;font:800 clamp(26px,4.2vw,40px)/1.05 var(--f-sten);text-transform:uppercase}
+.panel-sell>p{margin:0 0 16px;color:#d4dadd;max-width:46ch;font-size:16px}
+.sellreq{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sellreq li{border:2px solid rgba(255,255,255,.55);padding:5px 12px;font-weight:700;font-size:13px}
+.pill-cta{min-height:54px;padding:0 30px;font-size:15px}
 
 /* resultados */
 .bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 0;border-top:2px solid var(--ink)}
@@ -116,6 +138,8 @@ a{color:inherit}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{font-size:13px;font-weight:600;border:1.5px solid var(--ink);padding:1px 8px}
 .badge.fit{background:var(--tint)}
+.badge.yr{background:#fff;border-color:var(--rust);color:var(--rust)}
+.fbBanner{grid-column:1/-1;background:#fff;border:2px solid var(--rust);color:var(--ink);padding:12px 16px;font-size:15px;line-height:1.4}
 .actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .actions .btn{flex:1;padding-inline:8px}
 .more{display:flex;justify-content:center;padding:14px 0 36px}
@@ -204,14 +228,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 @media (max-width:420px){ .tag-top{font-size:13px;padding:5px 8px} .tag-body h3{font-size:14px} .tag-body .sub{font-size:12.5px} }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* barra superior */
-.util{background:var(--ink);color:#fff;font-size:14px}
-.util .wrap{display:flex;gap:6px 22px;align-items:center;justify-content:flex-end;padding-block:7px;flex-wrap:wrap}
-.util .ua{margin-right:auto}
-.util a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
-.util a.ualink{font-weight:400;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.util a:hover{text-decoration:underline}
-.orl{margin:22px 0 8px;font:800 18px/1 var(--f-disp);letter-spacing:.04em;color:var(--steel);text-transform:uppercase}
+.util a.ualink{font-weight:400;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.util a.ualink:hover{opacity:1}
 /* confianza */
 .trust{background:var(--paper);border-block:2px solid var(--ink)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -219,23 +237,27 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .trust .tb:last-child{border-right:0;margin-right:0}
 .trust b{display:block;font:900 32px/1 var(--f-disp);color:var(--brand)}
 .trust span{display:block;margin-top:4px;font-size:14px;color:var(--steel)}
+/* pagina de inventario (separada de la principal) */
+.invhead{background:var(--ink);color:#fff;padding-block:26px;border-bottom:4px solid var(--brand)}
+.invhead .back{display:inline-block;color:#cfd6da;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:8px}
+.invhead .back:hover{color:#fff;text-decoration:underline}
+.invhead .back::before{content:"← "}
+.invhead h1{margin:0;font:800 clamp(26px,4.4vw,42px)/1.05 var(--f-sten);text-transform:uppercase}
+
 /* categorias */
 .cats{padding:36px 0 8px}
 .cats h2,.makes h2,.faq h2,.comments h2{margin:0 0 16px;font:800 34px/1 var(--f-disp)}
-.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border:2px solid var(--ink);background:var(--paper);cursor:pointer;text-align:left;min-height:116px}
-.cat svg{width:44px;height:44px;color:var(--brand);flex:none}
-.cat b{font:800 20px/1.05 var(--f-disp)}
-.cat small{color:var(--steel);font-size:13px;margin-top:auto}
-.cat:hover{background:var(--tint)}
-.cat[aria-pressed="true"]{background:var(--ink);color:#fff}
-.cat[aria-pressed="true"] svg{color:var(--lit)} .cat[aria-pressed="true"] small{color:#b8c2c8}
+.catselectwrap{max-width:520px}
+.catselectwrap label{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--steel);margin-bottom:6px}
+.catselect{width:100%;padding:16px 18px;border:2px solid var(--ink);background:var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2315222e" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 16px center/18px 18px;appearance:none;-webkit-appearance:none;font:700 18px/1.2 inherit;color:var(--ink);cursor:pointer}
+.catselect:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* marcas */
 .makes{padding:34px 0 8px}
-.mlinks{display:flex;flex-wrap:wrap;gap:8px 8px}
-.mlinks button{border:0;background:none;padding:6px 12px;border:2px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
-.mlinks button:hover{border-color:var(--brand);background:var(--tint)}
-.mlinks small{color:var(--steel);margin-left:4px}
+.makeselects{display:flex;flex-wrap:wrap;gap:16px}
+.makeselects>div{flex:1 1 220px;max-width:320px}
+.makeselects label{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--steel);margin-bottom:6px}
+.makeselects select{width:100%;padding:16px 18px;border:2px solid var(--ink);background:var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2315222e" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 16px center/18px 18px;appearance:none;-webkit-appearance:none;font:700 18px/1.2 inherit;color:var(--ink);cursor:pointer}
+.makeselects select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* preguntas */
 .faq{padding:34px 0 40px}
 .faq details{background:var(--paper);border:2px solid var(--ink);margin-bottom:10px}
@@ -254,6 +276,10 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
   .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .cat{min-height:104px;padding:12px}
   .cats h2,.makes h2,.faq h2,.comments h2{font-size:28px} .faq summary{font-size:19px}
 }
+
+/* banda final del pie, tipo lema de PYP */
+.foottag{background:var(--brand);color:#fff;padding-block:14px;text-align:center}
+.foottag b{display:block;font:800 clamp(16px,2.6vw,24px)/1.15 var(--f-sten);text-transform:uppercase;letter-spacing:.03em}
 
 /* tarjeta de envios */
 .shipcard{padding-top:18px}
@@ -283,25 +309,23 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <div id="fb-root"></div>
 <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
 
-<div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><a id="uPhone" href="tel:+14146431189"></a></div></div>
+<div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><nav id="navLinks" aria-label="Accesos"></nav><a id="uPhone" href="tel:+14146431189"></a></div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><svg class="nm" viewBox="0 0 360 100" role="img" aria-label="A&amp;D Truck &amp; Auto Parts"><text x="0" y="44" textLength="360" lengthAdjust="spacingAndGlyphs" class="l1">A&amp;D TRUCK</text><text x="0" y="94" textLength="360" lengthAdjust="spacingAndGlyphs" class="l2">&amp; AUTO PARTS</text></svg></a>
+    <a class="brand" href="#" id="brandHome" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><svg class="nm" viewBox="0 0 360 100" role="img" aria-label="A&amp;D Truck &amp; Auto Parts"><text x="0" y="44" textLength="360" lengthAdjust="spacingAndGlyphs" class="l1">A&amp;D TRUCK</text><text x="0" y="94" textLength="360" lengthAdjust="spacingAndGlyphs" class="l2">&amp; AUTO PARTS</text></svg></a>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">Español</button>
       <button type="button" data-lang="en" aria-pressed="false">English</button>
     </div>
     <a class="btn" href="tel:+14146431189" id="callTop"></a>
   </div>
-  <div class="hazard" aria-hidden="true"></div>
 </header>
 
 <main>
-  <section class="shipcard"><div class="wrap"><div class="sc"><div class="sct"><b id="scT"></b><span id="scP"></span></div><a class="btn" id="scBtn" target="_blank" rel="noopener"></a></div></div></section>
-
-  <section class="hero">
-    <div class="wrap hgrid">
-     <div class="hmain">
+ <div id="pageHome">
+  <section class="hero" id="heroTop">
+    <div class="wrap herogrid">
+     <div class="panel panel-find">
       <h1 id="h1"></h1>
       <p class="lead" id="lead"></p>
       <form class="find" id="findForm" role="search">
@@ -318,14 +342,30 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
         <div><label for="fKind" id="lKind"></label><select id="fKind"></select></div>
       </div>
       <p class="askline" id="askline"></p>
+      <div class="pills" id="findPills"></div>
      </div>
-     <figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" fetchpriority="high"><figcaption><a href="https://maps.app.goo.gl/9pkkRK43weefEJS68" target="_blank" rel="noopener">450 S 11th St · Milwaukee</a></figcaption></figure>
+     <div class="panel panel-sell" id="sell">
+      <h2 id="sellT"></h2>
+      <p id="sellP"></p>
+      <ul class="sellreq" id="sellReq"></ul>
+      <a class="pill pill-cta" id="sellBtn" href="tel:+14146431189"></a>
+     </div>
     </div>
   </section>
 
-  <section class="trust" aria-label="A&D"><div class="wrap" id="trust"></div></section>
+  <section class="shipcard"><div class="wrap"><div class="sc"><div class="sct"><b id="scT"></b><span id="scP"></span></div><a class="btn" id="scBtn" target="_blank" rel="noopener"></a></div></div></section>
 
-  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catgrid" id="kinds" role="group"></div></div></section>
+  <section class="yardstrip"><div class="wrap"><figure class="yard"><img src="img/yonke.jpg" width="1000" height="596" alt="Vista aérea del yonke A&D / Aerial view of the A&D yard" loading="lazy"><figcaption><a href="https://maps.app.goo.gl/9pkkRK43weefEJS68" target="_blank" rel="noopener">450 S 11th St · Milwaukee</a></figcaption></figure></div></section>
+
+  <section class="trust" aria-label="A&D"><div class="wrap" id="trust"></div></section>
+ </div>
+
+ <div id="pageInv" hidden>
+  <section class="invhead"><div class="wrap"><a class="back" href="#" id="backHome"></a><h1 id="invT"></h1></div></section>
+
+  <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="makeselects"><div><label for="makesMake" id="lMakesMake"></label><select id="makesMake"></select></div><div><label for="makesModel" id="lMakesModel"></label><select id="makesModel" disabled></select></div><div><label for="makesYear" id="lMakesYear"></label><select id="makesYear"></select></div></div></div></section>
+
+  <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catselectwrap"><label for="kinds" id="lKinds"></label><select class="catselect" id="kinds"></select></div></div></section>
 
   <section id="resultados" aria-live="polite">
     <div class="wrap">
@@ -341,9 +381,9 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
       <div class="empty" id="empty" hidden></div>
     </div>
   </section>
+ </div>
 </main>
 
-<section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="mlinks" id="makeLinks"></div></div></section>
 <section class="faq"><div class="wrap"><h2 id="faqT"></h2><div id="faqList"></div></div></section>
 
 <section class="comments"><div class="wrap"><h2 id="comT"></h2><p id="comP"></p>
@@ -359,6 +399,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
     <img class="shelf" src="img/estantes.jpg" width="900" height="600" alt="Estantes con alternadores y piezas / Shelves of alternators and parts" loading="lazy">
   </div>
 </section>
+<div class="foottag"><div class="wrap"><b id="footTag"></b></div></div>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 
 <dialog id="det" aria-labelledby="detT"></dialog>
@@ -409,7 +450,7 @@ var T = {
   dontGet:'No entendí bien. Dime la pieza y el vehículo, por ejemplo: faro izquierdo Nissan Altima 2012.',
   yes:function(n,q){return (n===1?'Sí, tengo 1 opción':'Sí, tengo '+n+' opciones')+' para '+q+':'},
   stockFound:function(n,q){return (n===1?'Encontré esta pieza con el stock ':'Encontré '+n+' piezas con el stock ')+q+':'},
-  fitIntro:'Estas también le quedan (según la lista de compatibilidad):', otherYears:function(q){return 'No tengo '+q+' de ese año exacto, pero sí para otros años. Confirma que le queda antes de comprar:'},
+  fitIntro:'Estas también le quedan (según la lista de compatibilidad):', otherYears:function(q){return 'No tengo '+q+' de ese año exacto, pero sí para otros años. Confirma que le queda antes de comprar:'}, yrBadge:'Confirmar año',
   otherSide:function(q){return 'De ese lado no tengo, pero tengo del otro lado:'}, none:function(q){return 'Ahorita no veo '+q+' en el inventario. A veces entra mercancía el mismo día: llámanos o mándanos mensaje y lo buscamos.'},
   showAll:function(n){return 'Ver las '+n+' en la página'}, confirm:'Esto es lo que aparece hoy en el sistema. Llama para confirmar antes de venir.',
   hours_a:'Abrimos de lunes a viernes, de 8:30 am a 5:00 pm. No abrimos sábados ni domingos.', where_a:'Estamos en 450 S 11th St, Milwaukee, WI 53204. Teléfono: (414) 643-1189.',
@@ -436,7 +477,7 @@ var T = {
   dontGet:"I didn't quite get that. Tell me the part and the vehicle, for example: left headlight Nissan Altima 2012.",
   yes:function(n,q){return (n===1?'Yes, I have 1 option':'Yes, I have '+n+' options')+' for '+q+':'},
   stockFound:function(n,q){return (n===1?'Found this part with stock number ':'Found '+n+' parts with stock number ')+q+':'},
-  fitIntro:'These also fit (according to the compatibility list):', otherYears:function(q){return "I don't have "+q+' for that exact year, but I have it for other years. Please confirm it fits before buying:'},
+  fitIntro:'These also fit (according to the compatibility list):', otherYears:function(q){return "I don't have "+q+' for that exact year, but I have it for other years. Please confirm it fits before buying:'}, yrBadge:'Confirm year',
   otherSide:function(q){return "I don't have that side, but I do have the other side:"}, none:function(q){return "I don't see "+q+' in inventory right now. New parts sometimes come in the same day: call or text us and we will look for it.'},
   showAll:function(n){return 'See all '+n+' on the page'}, confirm:'This is what shows in our system today. Please call to confirm before you come.',
   hours_a:'We are open Monday to Friday, 8:30 am to 5:00 pm. Closed Saturday and Sunday.', where_a:'We are at 450 S 11th St, Milwaukee, WI 53204. Phone: (414) 643-1189.',
@@ -751,6 +792,7 @@ function card(r){
    '<button class="photo" type="button" data-open="'+esc(it.i)+'" aria-label="'+esc(t().see+' '+title(it))+'">'+imgTag(it)+'<span class="none">'+esc(t().nophoto)+'</span><span class="price">$'+it.p+'</span></button>'+
    '<div class="tag-body"><h3>'+esc(cardTitle(it))+'</h3><div class="sub">'+esc(sub(it))+'</div>'+
    (r.rank===2?'<div class="badges"><span class="badge fit">'+esc(t().fit)+'</span></div>':'')+
+   (r.yrFallback?'<div class="badges"><span class="badge yr">'+esc(t().yrBadge)+'</span></div>':'')+
    '<div class="actions"><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(t().see)+'</button>'+
    '<button class="btn ink small" type="button" data-ask="'+esc(it.i)+'">'+esc(t().ask1)+'</button></div></div></article>';
 }
@@ -761,23 +803,27 @@ function fillSelects(){
   var ty = t();
   $('#fYear').innerHTML = '<option value="">'+ty.any+'</option>' + (function(){var o='';for(var y=YMAX;y>=YMIN;y--) o+='<option value="'+y+'">'+y+'</option>';return o})();
   $('#fYear').value = state.year||'';
+  $('#makesYear').innerHTML = $('#fYear').innerHTML;
+  $('#makesYear').value = state.year||'';
   var mks = Object.keys(MAKES).sort(function(a,b){return MAKES[a].label.localeCompare(MAKES[b].label)});
   $('#fMake').innerHTML = '<option value="">'+ty.anyF+'</option>'+mks.map(function(k){return '<option value="'+k+'">'+esc(MAKES[k].label)+'</option>'}).join('');
   $('#fMake').value = state.make||'';
+  $('#makesMake').innerHTML = $('#fMake').innerHTML;
+  $('#makesMake').value = state.make||'';
   fillModels();
   var ks = Object.keys(KINDS).sort(function(a,b){return KINDS[b].n-KINDS[a].n});
   $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
   $('#fKind').value = state.kind||'';
-  $('#kinds').innerHTML = ks.map(function(k){return '<button type="button" class="cat" data-kind="'+k+'" aria-pressed="'+(state.kind===k)+'">'+icon(k)+'<b>'+esc(KINDS[k][lang])+'</b></button>'}).join('');
+  $('#kinds').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
+  $('#kinds').value = state.kind||'';
   if(typeof cbSync==='function') cbSync();
 }
 function fillModels(){
-  var sel = $('#fModel'), ty = t();
-  if(!state.make){ sel.innerHTML='<option value="">'+ty.pickMake+'</option>'; sel.disabled = true; return; }
-  sel.disabled = false;
+  var ty = t(), sels = [$('#fModel'), $('#makesModel')];
+  if(!state.make){ sels.forEach(function(sel){ sel.innerHTML='<option value="">'+ty.pickMake+'</option>'; sel.disabled = true; }); return; }
   var ms = MODELS[state.make]||{}, ks = Object.keys(ms).sort(function(a,b){return ms[a].label.localeCompare(ms[b].label,undefined,{numeric:true})});
-  sel.innerHTML = '<option value="">'+ty.any+'</option>'+ks.map(function(k){return '<option value="'+ms[k].vars[ms[k].vars.length-1]+'">'+esc(ms[k].label)+'</option>'}).join('');
-  sel.value = state.mf||'';
+  var html = '<option value="">'+ty.any+'</option>'+ks.map(function(k){return '<option value="'+ms[k].vars[ms[k].vars.length-1]+'">'+esc(ms[k].label)+'</option>'}).join('');
+  sels.forEach(function(sel){ sel.disabled = false; sel.innerHTML = html; sel.value = state.mf||''; });
 }
 
 /* ---- secciones nuevas ---- */
@@ -808,6 +854,10 @@ Object.assign(T.es,{
  linksT:'Compra en línea y síguenos', linksP:'Algunas piezas también están en eBay con envío.', ebayBtn:'Tienda en eBay (con envío)', fbBtn:'Facebook', igBtn:'Instagram', fbbizBtn:'Catálogo Facebook Business', carpartBtn:'Car-Part.com',
  uHours:'Lun–Vie 8:30 am – 5:00 pm', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'O elige tu vehículo', catsT:'Busca por pieza', makesT:'Piezas por marca', faqT:'Preguntas frecuentes', comT:'Lo que dicen nuestros clientes', comP:'Déjanos tu comentario con tu cuenta de Facebook.',
  trust:[['piezas','en inventario'],['OEM','originales, usadas, de carros y camionetas'],['Español e inglés','te atendemos en tu idioma'],['Milwaukee, WI','450 S 11th St · para recoger']],
+ sellT:'¿Tienes un carro viejo o chocado? Te lo compramos', sellP:'Compramos carros usados, viejos o chocados en Milwaukee. Trae tu carro y te pagamos el mismo día.', sellReq:['Título del carro a tu nombre','Identificación con foto'], sellBtn:'Llamar para cotizar',
+ navInv:'Ver inventario', navSell:'Vende tu carro', invT:'Inventario completo', backHome:'Volver al inicio',
+ pillInv:'Ver inventario',
+ footTag:'Piezas OEM usadas en Milwaukee · (414) 643-1189',
  faq:[['¿Cómo sé si la pieza le queda a mi carro?','Busca por marca, modelo y año. Las piezas que le quedan por compatibilidad aparecen como “También le queda”. Si tienes duda, dinos año, marca y modelo (o el VIN) en el chat o por teléfono y lo confirmamos antes de que vengas.'],
   ['¿Hacen envíos?','En el yonke las piezas son para recoger en Milwaukee. Algunas piezas también están en nuestra tienda de eBay con envío ({ebay}). Si no ves la que buscas, llámanos o pregunta en el chat.'],
   ['¿La pieza sigue disponible?','El inventario cambia a diario. Llama para confirmar antes de venir.'],
@@ -819,6 +869,10 @@ Object.assign(T.en,{
  linksT:'Shop online & follow us', linksP:'Some parts are also on eBay with shipping.', ebayBtn:'eBay store (ships)', fbBtn:'Facebook', igBtn:'Instagram', fbbizBtn:'Facebook Business catalog', carpartBtn:'Car-Part.com',
  uHours:'Mon–Fri 8:30 AM – 5:00 PM', uAddr:'450 S 11th St, Milwaukee, WI 53204', orl:'Or pick your vehicle', catsT:'Shop by part', makesT:'Parts by make', faqT:'Frequently asked questions', comT:'What our customers say', comP:'Leave us a comment with your Facebook account.',
  trust:[['parts','in stock'],['OEM','original used parts for cars and trucks'],['English & Spanish','we help you in your language'],['Milwaukee, WI','450 S 11th St · local pickup']],
+ sellT:'Have an old or wrecked car? We buy it', sellP:'We buy used, old or wrecked cars in Milwaukee. Bring your car and get paid the same day.', sellReq:['Car title in your name','Photo ID'], sellBtn:'Call for a quote',
+ navInv:'View inventory', navSell:'Sell your car', invT:'Full inventory', backHome:'Back to home',
+ pillInv:'View inventory',
+ footTag:'Used OEM parts in Milwaukee · (414) 643-1189',
  faq:[['How do I know the part fits my vehicle?','Search by make, model and year. Parts that fit through interchange show as “Also fits.” If you are unsure, tell us the year, make and model (or the VIN) in the chat or by phone and we will confirm before you come.'],
   ['Do you ship?','At the yard, parts are for pickup in Milwaukee. Some parts are also in our eBay store with shipping ({ebay}). If you do not see the one you need, call us or ask in the chat.'],
   ['Is the part still available?','Inventory changes every day. Call to confirm before you come.'],
@@ -832,16 +886,21 @@ function applyExtra(){
   $('#iLinks').innerHTML = '<a class="main" href="'+CFG.EBAY+'" target="_blank" rel="noopener">'+esc(ty.ebayBtn)+'</a><a href="'+CFG.FB+'" target="_blank" rel="noopener">'+esc(ty.fbBtn)+'</a><a href="'+CFG.IG+'" target="_blank" rel="noopener">'+esc(ty.igBtn)+'</a><a href="'+CFG.FBBIZ+'" target="_blank" rel="noopener">'+esc(ty.fbbizBtn)+'</a><a href="'+CFG.CARPART+'" target="_blank" rel="noopener">'+esc(ty.carpartBtn)+'</a>';
   $('#scT').textContent = ty.scT; $('#scP').textContent = ty.scP; $('#scBtn').textContent = ty.scBtn; $('#scBtn').href = CFG.EBAY;
   $('#orl').textContent = ty.orl; $('#catsT').textContent = ty.catsT; $('#makesT').textContent = ty.makesT; $('#faqT').textContent = ty.faqT;
+  $('#sellT').textContent = ty.sellT; $('#sellP').textContent = ty.sellP; $('#sellReq').innerHTML = ty.sellReq.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join(''); $('#sellBtn').textContent = ty.sellBtn;
+  $('#navLinks').innerHTML = '<a href="#inventario" data-nav="inv">'+esc(ty.navInv)+'</a><a href="#sell" data-nav="sell">'+esc(ty.navSell)+'</a>';
+  $('#findPills').innerHTML = '<a class="pill" href="#inventario" data-nav="inv">'+esc(ty.pillInv)+'</a>';
+  $('#footTag').textContent = ty.footTag;
+  $('#invT').textContent = ty.invT; $('#backHome').textContent = ty.backHome;
   $('#trust').innerHTML = ty.trust.map(function(x,i){ return '<div class="tb"><b>'+(i===0?(Math.floor(DATA.length/100)*100).toLocaleString('en-US')+'+ ':'')+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'; }).join('');
   $('#faqList').innerHTML = ty.faq.map(function(f){ return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1]).replace('{ebay}','<a href="'+CFG.EBAY+'" target="_blank" rel="noopener">eBay</a>')+'</p></details>'; }).join('');
-  var mk = Object.keys(MAKES).sort(function(a,b){return MAKES[b].n-MAKES[a].n}).slice(0,30);
-  $('#makeLinks').innerHTML = mk.map(function(k){ return '<button type="button" data-make="'+k+'">'+esc(MAKES[k].label)+'</button>'; }).join('');
 }
 
 function applyStatic(){
   var ty = t(); document.documentElement.lang = lang;
   $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
   $('#lYear').textContent = ty.year; $('#lMake').textContent = ty.make; $('#lModel').textContent = ty.model; $('#lKind').textContent = ty.kind;
+  $('#lMakesYear').textContent = ty.year; $('#lMakesMake').textContent = ty.make; $('#lMakesModel').textContent = ty.model;
+  $('#lKinds').textContent = ty.kind;
   $('#askline').innerHTML = esc(ty.ask)+'<button type="button" id="askBtn">'+esc(ty.askBtn)+'</button>';
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
@@ -856,18 +915,38 @@ function applyStatic(){
 }
 var SIDE_KINDS = {mirror:1,headlamp:1,tail:1,door:1,quarter:1,rocker:1};
 function render(){
-  state.res = search(filt());
+  var f = filt();
+  f.mkey = state.mkey || f.mf;
+  state.res = search(f);
   if(state.text){ var toks = norm(state.text).split(/\s+/).filter(Boolean); state.res = state.res.filter(function(r){return toks.every(function(w){return r.it._txt.indexOf(w)>-1 || r.it.i.toLowerCase().indexOf(w)>-1})}); }
   state.res.sort(SORTS[state.sort]);
   var ty = t(), n = state.res.length;
-  $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(n);
+  /* si buscan un año exacto de una marca/modelo y no hay nada, se muestran piezas
+     de otros años cercanos (+/-2) del mismo modelo, marcadas para confirmar */
+  var fb = null;
+  if(n===0 && f.year && (f.make||f.mf) && !state.text){
+    var g0 = Object.assign({}, f); delete g0.year;
+    var alt = search(g0).filter(function(r){ return r.it.y2>=f.year-2 && r.it.y1<=f.year+2; });
+    if(alt.length){
+      alt.forEach(function(r){ r.yrFallback = true; });
+      alt.sort(function(a,b){
+        var da = Math.min(Math.abs(a.it.y1-f.year), Math.abs(a.it.y2-f.year));
+        var db = Math.min(Math.abs(b.it.y1-f.year), Math.abs(b.it.y2-f.year));
+        return da-db || a.it.p-b.it.p;
+      });
+      fb = alt;
+    }
+  }
+  var shownList = fb || state.res, shownN = shownList.length;
+  $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(fb ? n : shownN);
   var sd = $('#sides'); sd.hidden = !SIDE_KINDS[state.kind];
   if(!sd.hidden) sd.innerHTML = ['','L','R'].map(function(s){ var lab = s? ty.sideShort[s] : ty.both; return '<button type="button" class="chip" data-side="'+s+'" aria-pressed="'+(state.side===s)+'">'+esc(lab)+'</button>'}).join('');
-  $('#clear').hidden = !hasFilter(); $$('#kinds .cat').forEach(function(c){ c.setAttribute('aria-pressed', state.kind===c.getAttribute('data-kind')) }); if(typeof cbSync==='function') cbSync();
-  var g = $('#grid'); g.innerHTML = state.res.slice(0,state.shown).map(card).join('');
-  var rest = n - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
-  var em = $('#empty'); em.hidden = n>0;
-  if(n===0) em.innerHTML = '<h3>'+esc(ty.emptyT)+'</h3><p>'+esc(ty.emptyP)+'</p><div class="row"><button class="btn ink" type="button" data-open-chat="1">'+esc(ty.askBtn)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>';
+  $('#clear').hidden = !hasFilter(); $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync();
+  var g = $('#grid'); var banner = fb ? '<div class="fbBanner">'+esc(ty.otherYears(qText(f)))+'</div>' : '';
+  g.innerHTML = banner + shownList.slice(0,state.shown).map(card).join('');
+  var rest = shownN - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
+  var em = $('#empty'); em.hidden = shownN>0;
+  if(shownN===0) em.innerHTML = '<h3>'+esc(ty.emptyT)+'</h3><p>'+esc(ty.emptyP)+'</p><div class="row"><button class="btn ink" type="button" data-open-chat="1">'+esc(ty.askBtn)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>';
 }
 function hasFilter(){ return state.size||state.year||state.make||state.mf||state.kind||state.side||state.heated||state.blind||state.text; }
 function resetShown(){ state.shown = 24; }
@@ -925,9 +1004,9 @@ function cbMake(selId, labId){
   CBS.push(c); return c;
 }
 function cbSync(){ CBS.forEach(function(c){ c.sync(); }); }
-function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbSync(); }
+function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMake('#fYear','#lYear'); cbMake('#fKind','#lKind'); cbMake('#makesYear','#lMakesYear'); cbMake('#makesMake','#lMakesMake'); cbMake('#makesModel','#lMakesModel'); cbMake('#kinds','#lKinds'); cbSync(); }
 
-function syncSelects(){ $('#fYear').value = state.year||''; $('#fMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
+function syncSelects(){ $('#fYear').value = state.year||''; $('#makesYear').value = state.year||''; $('#fMake').value = state.make||''; $('#makesMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
 /* detalle */
 function openDetail(id){
@@ -1042,34 +1121,61 @@ function renderGreeting(){ say(t().hello); var s = document.createElement('div')
 function openChat(){ $('#chat').classList.add('open'); $('#fab').hidden = true; if(!greeted){ greeted = true; renderGreeting(); } setTimeout(function(){ $('#chatIn').focus(); }, 50); }
 function closeChat(){ $('#chat').classList.remove('open'); $('#fab').hidden = false; }
 
+/* ---------- navegacion entre "paginas" (inicio / inventario) ---------- */
+function showPage(id){ $('#pageHome').hidden = (id!=='home'); $('#pageInv').hidden = (id!=='inv'); }
+function routeFromHash(){ showPage(location.hash==='#inventario' ? 'inv' : 'home'); }
+function goInventory(target){
+  showPage('inv');
+  if(location.hash !== '#inventario'){ try{ history.pushState(null,'','#inventario'); }catch(x){ location.hash='inventario'; } }
+  requestAnimationFrame(function(){ var el = document.querySelector(target==='results' ? '#resultados' : '.invhead'); if(el) el.scrollIntoView({behavior:'smooth'}); });
+}
+function goHome(target){
+  showPage('home');
+  if(location.hash){ try{ history.pushState(null,'', location.pathname+location.search); }catch(x){} }
+  requestAnimationFrame(function(){ var el = target ? document.querySelector(target) : null; if(el) el.scrollIntoView({behavior:'smooth'}); else window.scrollTo({top:0,behavior:'smooth'}); });
+}
+window.addEventListener('popstate', routeFromHash);
+
 /* ---------- eventos ---------- */
 document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat]'); if(!el) return;
+  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav]'); if(!el) return;
   if(el.hasAttribute('data-open')){ openDetail(el.getAttribute('data-open')); }
   else if(el.hasAttribute('data-ask')){ var it = byId(el.getAttribute('data-ask')); if(it){ var d=$('#det'); if(d.open) d.close(); ask((lang==='es'?'¿Todavía tienen ':'Do you still have ')+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+'?'); } }
-  else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
-  else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); }
+  else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); goInventory('results'); }
+  else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); goInventory('results'); }
   else if(el.hasAttribute('data-side')){ state.side = el.getAttribute('data-side'); resetShown(); render(); }
   else if(el.hasAttribute('data-close')){ $('#det').close(); }
   else if(el.hasAttribute('data-ph')){ var d2 = $('#det'), i = +el.getAttribute('data-ph'), it2 = byId(d2.dataset.id); if(it2){ $('#mainPh').innerHTML = '<img src="'+esc(it2.im[i])+'" alt="'+esc(it2.t+' – '+(lang==='en'?'photo ':'foto ')+(i+1))+'" onerror="this.remove()">'; $$('.thumbs button',d2).forEach(function(b,j){ b.setAttribute('aria-current', j===i) }); } }
   else if(el.hasAttribute('data-lang')){ lang = el.getAttribute('data-lang'); try{localStorage.setItem('ayd_lang',lang)}catch(x){} applyStatic(); fillSelects(); render(); if(greeted && hist.length===0){ $('#msgs').innerHTML=''; renderGreeting(); } }
   else if(el.hasAttribute('data-open-chat')){ openChat(); }
+  else if(el.hasAttribute('data-nav')){
+    e.preventDefault();
+    var nv = el.getAttribute('data-nav');
+    if(nv==='sell'){ goHome('#sell'); }
+    else { goInventory('top'); }
+  }
 });
+$('#backHome').addEventListener('click', function(e){ e.preventDefault(); goHome(); });
+$('#brandHome').addEventListener('click', function(e){ e.preventDefault(); goHome(); });
 $('#det').addEventListener('click', function(e){ if(e.target===this) this.close(); });
-$('#fYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); render(); });
-$('#fMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); render(); });
-$('#fModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); render(); });
-$('#fKind').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); });
+$('#fYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); render(); goInventory('results'); });
+$('#fMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); render(); goInventory('results'); });
+$('#makesYear').addEventListener('change', function(){ state.year = +this.value||0; resetShown(); syncSelects(); render(); });
+$('#makesMake').addEventListener('change', function(){ state.make = this.value; state.mf=''; state.mkey=''; fillModels(); resetShown(); syncSelects(); render(); });
+$('#fModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); render(); goInventory('results'); });
+$('#makesModel').addEventListener('change', function(){ state.mf = this.value; resetShown(); syncSelects(); render(); });
+$('#fKind').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); goInventory('results'); });
+$('#kinds').addEventListener('change', function(){ state.kind = this.value; state.side=''; resetShown(); render(); });
 $('#sort').addEventListener('change', function(){ state.sort = +this.value; render(); });
 $('#clear').addEventListener('click', function(){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); });
 $('#moreBtn').addEventListener('click', function(){ state.shown += 24; render(); });
 $('#findForm').addEventListener('submit', function(e){
   e.preventDefault(); var q = $('#q').value.trim(); if(!q) return;
-  if(findByStock(q).length){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=q; resetShown(); syncSelects(); render(); $('#resultados').scrollIntoView({behavior:'smooth'}); return; }
+  if(findByStock(q).length){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=q; resetShown(); syncSelects(); render(); goInventory('results'); return; }
   var f = interpret(q);
   if(f.kind||f.make||f.mf||f.year){ applyFilters(f); }
   else { state.year=0; state.make=''; state.mf=''; state.kind=''; state.side=''; state.text=q; resetShown(); syncSelects(); render(); }
-  $('#resultados').scrollIntoView({behavior:'smooth'});
+  goInventory('results');
 });
 $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v = $('#chatIn').value; $('#chatIn').value=''; ask(v); });
 
@@ -1113,7 +1219,7 @@ $('#fab').addEventListener('click', openChat); $('#chatX').addEventListener('cli
 document.addEventListener('click', function(e){ if(e.target && e.target.id==='askBtn') openChat(); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('#chat').classList.contains('open') && !$('#det').open) closeChat(); });
 
-applyStatic(); fillSelects(); cbInit(); render();
+applyStatic(); fillSelects(); cbInit(); render(); routeFromHash();
 })();
 </script>
 </body>
