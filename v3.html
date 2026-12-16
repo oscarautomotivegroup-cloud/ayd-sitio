@@ -291,7 +291,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 
 /* listas que se filtran al escribir */
 .guided>div{position:relative}
-.cbsel{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.cbsel{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}
 .cb{position:relative}
 .cb input{width:100%;height:46px;padding:0 34px 0 10px;border:2px solid var(--ink);background:var(--paper);border-radius:0;font-size:16px}
 .cb input::placeholder{color:var(--ink);opacity:1}
