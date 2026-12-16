@@ -138,6 +138,8 @@ a{color:inherit}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{font-size:13px;font-weight:600;border:1.5px solid var(--ink);padding:1px 8px}
 .badge.fit{background:var(--tint)}
+.badge.yr{background:#fff;border-color:var(--rust);color:var(--rust)}
+.fbBanner{grid-column:1/-1;background:#fff;border:2px solid var(--rust);color:var(--ink);padding:12px 16px;font-size:15px;line-height:1.4}
 .actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
 .actions .btn{flex:1;padding-inline:8px}
 .more{display:flex;justify-content:center;padding:14px 0 36px}
@@ -448,7 +450,7 @@ var T = {
   dontGet:'No entendí bien. Dime la pieza y el vehículo, por ejemplo: faro izquierdo Nissan Altima 2012.',
   yes:function(n,q){return (n===1?'Sí, tengo 1 opción':'Sí, tengo '+n+' opciones')+' para '+q+':'},
   stockFound:function(n,q){return (n===1?'Encontré esta pieza con el stock ':'Encontré '+n+' piezas con el stock ')+q+':'},
-  fitIntro:'Estas también le quedan (según la lista de compatibilidad):', otherYears:function(q){return 'No tengo '+q+' de ese año exacto, pero sí para otros años. Confirma que le queda antes de comprar:'},
+  fitIntro:'Estas también le quedan (según la lista de compatibilidad):', otherYears:function(q){return 'No tengo '+q+' de ese año exacto, pero sí para otros años. Confirma que le queda antes de comprar:'}, yrBadge:'Confirmar año',
   otherSide:function(q){return 'De ese lado no tengo, pero tengo del otro lado:'}, none:function(q){return 'Ahorita no veo '+q+' en el inventario. A veces entra mercancía el mismo día: llámanos o mándanos mensaje y lo buscamos.'},
   showAll:function(n){return 'Ver las '+n+' en la página'}, confirm:'Esto es lo que aparece hoy en el sistema. Llama para confirmar antes de venir.',
   hours_a:'Abrimos de lunes a viernes, de 8:30 am a 5:00 pm. No abrimos sábados ni domingos.', where_a:'Estamos en 450 S 11th St, Milwaukee, WI 53204. Teléfono: (414) 643-1189.',
@@ -475,7 +477,7 @@ var T = {
   dontGet:"I didn't quite get that. Tell me the part and the vehicle, for example: left headlight Nissan Altima 2012.",
   yes:function(n,q){return (n===1?'Yes, I have 1 option':'Yes, I have '+n+' options')+' for '+q+':'},
   stockFound:function(n,q){return (n===1?'Found this part with stock number ':'Found '+n+' parts with stock number ')+q+':'},
-  fitIntro:'These also fit (according to the compatibility list):', otherYears:function(q){return "I don't have "+q+' for that exact year, but I have it for other years. Please confirm it fits before buying:'},
+  fitIntro:'These also fit (according to the compatibility list):', otherYears:function(q){return "I don't have "+q+' for that exact year, but I have it for other years. Please confirm it fits before buying:'}, yrBadge:'Confirm year',
   otherSide:function(q){return "I don't have that side, but I do have the other side:"}, none:function(q){return "I don't see "+q+' in inventory right now. New parts sometimes come in the same day: call or text us and we will look for it.'},
   showAll:function(n){return 'See all '+n+' on the page'}, confirm:'This is what shows in our system today. Please call to confirm before you come.',
   hours_a:'We are open Monday to Friday, 8:30 am to 5:00 pm. Closed Saturday and Sunday.', where_a:'We are at 450 S 11th St, Milwaukee, WI 53204. Phone: (414) 643-1189.',
@@ -790,6 +792,7 @@ function card(r){
    '<button class="photo" type="button" data-open="'+esc(it.i)+'" aria-label="'+esc(t().see+' '+title(it))+'">'+imgTag(it)+'<span class="none">'+esc(t().nophoto)+'</span><span class="price">$'+it.p+'</span></button>'+
    '<div class="tag-body"><h3>'+esc(cardTitle(it))+'</h3><div class="sub">'+esc(sub(it))+'</div>'+
    (r.rank===2?'<div class="badges"><span class="badge fit">'+esc(t().fit)+'</span></div>':'')+
+   (r.yrFallback?'<div class="badges"><span class="badge yr">'+esc(t().yrBadge)+'</span></div>':'')+
    '<div class="actions"><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(t().see)+'</button>'+
    '<button class="btn ink small" type="button" data-ask="'+esc(it.i)+'">'+esc(t().ask1)+'</button></div></div></article>';
 }
@@ -912,18 +915,38 @@ function applyStatic(){
 }
 var SIDE_KINDS = {mirror:1,headlamp:1,tail:1,door:1,quarter:1,rocker:1};
 function render(){
-  state.res = search(filt());
+  var f = filt();
+  f.mkey = state.mkey || f.mf;
+  state.res = search(f);
   if(state.text){ var toks = norm(state.text).split(/\s+/).filter(Boolean); state.res = state.res.filter(function(r){return toks.every(function(w){return r.it._txt.indexOf(w)>-1 || r.it.i.toLowerCase().indexOf(w)>-1})}); }
   state.res.sort(SORTS[state.sort]);
   var ty = t(), n = state.res.length;
-  $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(n);
+  /* si buscan un año exacto de una marca/modelo y no hay nada, se muestran piezas
+     de otros años cercanos (+/-2) del mismo modelo, marcadas para confirmar */
+  var fb = null;
+  if(n===0 && f.year && (f.make||f.mf) && !state.text){
+    var g0 = Object.assign({}, f); delete g0.year;
+    var alt = search(g0).filter(function(r){ return r.it.y2>=f.year-2 && r.it.y1<=f.year+2; });
+    if(alt.length){
+      alt.forEach(function(r){ r.yrFallback = true; });
+      alt.sort(function(a,b){
+        var da = Math.min(Math.abs(a.it.y1-f.year), Math.abs(a.it.y2-f.year));
+        var db = Math.min(Math.abs(b.it.y1-f.year), Math.abs(b.it.y2-f.year));
+        return da-db || a.it.p-b.it.p;
+      });
+      fb = alt;
+    }
+  }
+  var shownList = fb || state.res, shownN = shownList.length;
+  $('#count').textContent = (hasFilter()? '' : ty.all+': ') + ty.results(fb ? n : shownN);
   var sd = $('#sides'); sd.hidden = !SIDE_KINDS[state.kind];
   if(!sd.hidden) sd.innerHTML = ['','L','R'].map(function(s){ var lab = s? ty.sideShort[s] : ty.both; return '<button type="button" class="chip" data-side="'+s+'" aria-pressed="'+(state.side===s)+'">'+esc(lab)+'</button>'}).join('');
   $('#clear').hidden = !hasFilter(); $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync();
-  var g = $('#grid'); g.innerHTML = state.res.slice(0,state.shown).map(card).join('');
-  var rest = n - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
-  var em = $('#empty'); em.hidden = n>0;
-  if(n===0) em.innerHTML = '<h3>'+esc(ty.emptyT)+'</h3><p>'+esc(ty.emptyP)+'</p><div class="row"><button class="btn ink" type="button" data-open-chat="1">'+esc(ty.askBtn)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>';
+  var g = $('#grid'); var banner = fb ? '<div class="fbBanner">'+esc(ty.otherYears(qText(f)))+'</div>' : '';
+  g.innerHTML = banner + shownList.slice(0,state.shown).map(card).join('');
+  var rest = shownN - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
+  var em = $('#empty'); em.hidden = shownN>0;
+  if(shownN===0) em.innerHTML = '<h3>'+esc(ty.emptyT)+'</h3><p>'+esc(ty.emptyP)+'</p><div class="row"><button class="btn ink" type="button" data-open-chat="1">'+esc(ty.askBtn)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>';
 }
 function hasFilter(){ return state.size||state.year||state.make||state.mf||state.kind||state.side||state.heated||state.blind||state.text; }
 function resetShown(){ state.shown = 24; }
