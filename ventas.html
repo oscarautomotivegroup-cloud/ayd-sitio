@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué se vende más | A&D Truck &amp; Auto Parts</title>
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#E7E9E8; --paper:#FFFFFF; --ink:#15222E; --steel:#4F5B63; --line:#BCC3C6;
+  --brand:#1C6A88; --brand-d:#14536B; --lit:#8AD0EA; --tint:#D6ECF5; --red:#8A1C24; --gold:#C98A1A;
+  --f-disp:'Big Shoulders Display','Arial Narrow','Roboto Condensed',Impact,sans-serif;
+  --f-body:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 16px/1.5 var(--f-body)}
+img{max-width:100%}
+a{color:var(--brand-d)}
+.top{background:var(--ink);border-bottom:4px solid var(--brand)}
+.topwrap{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.topwrap img{width:46px;height:46px}
+.topwrap .nm{color:#fff;font:800 20px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.02em}
+.topwrap .nm span{display:block;font-size:13px;color:var(--lit);font-family:var(--f-body);font-weight:600;letter-spacing:0;text-transform:none}
+.topwrap a.back{margin-left:auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.4);padding:8px 14px}
+.topwrap a.back:hover{border-color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 56px}
+.head h1{font:900 34px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px}
+.head p{margin:0;color:var(--steel);font-size:15px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:26px 0}
+.kpi{background:var(--paper);border:2px solid var(--ink);padding:16px 18px}
+.kpi .lbl{font-size:12px;color:var(--steel);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:700}
+.kpi .val{font:900 28px/1.1 var(--f-disp)}
+.kpi .sub{font-size:12px;color:var(--steel);margin-top:4px}
+.card{background:var(--paper);border:2px solid var(--ink);padding:20px 20px 12px;margin-bottom:22px}
+.card h2{font:800 20px/1.2 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 2px}
+.card .desc{font-size:13px;color:var(--steel);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13.5px}
+.row .nm{width:150px;flex:0 0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .track{flex:1;min-width:0;background:var(--concrete);border:1px solid var(--line);height:17px;position:relative}
+.row .fill{height:100%}
+.row .n{flex:0 0 auto;width:56px;text-align:right;font-variant-numeric:tabular-nums;color:var(--steel);font-size:12px}
+.chart{width:100%;overflow:visible}
+.chart text{fill:var(--steel);font-size:11px;font-family:var(--f-body)}
+.chart .gridline{stroke:var(--line);stroke-width:1}
+.chart .area{fill:var(--gold);fill-opacity:.18}
+.chart .line{fill:none;stroke:var(--gold);stroke-width:2.4}
+.chart .dot{fill:var(--gold)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;opacity:0;transition:opacity .1s;z-index:50;white-space:nowrap}
+.foot{font-size:12px;color:var(--steel);margin-top:4px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="top"><div class="topwrap">
+  <img src="img/logo.png" alt="">
+  <div class="nm">A&amp;D Truck &amp; Auto Parts<span>Qué se vende más</span></div>
+  <a class="back" href="index.html">&larr; Volver al inventario</a>
+</div></div>
+
+<div class="wrap">
+  <div class="head">
+    <h1>Qué se vende más</h1>
+    <p>Historial real de ventas (Pinnacle) de A&amp;D Truck &amp; Auto Parts: modelos y piezas más vendidos, e ingreso por mes.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Piezas vendidas</div><div class="val" id="k-piezas">—</div></div>
+    <div class="kpi"><div class="lbl">Ingreso total</div><div class="val" id="k-ingreso">—</div></div>
+    <div class="kpi"><div class="lbl">Ticket promedio</div><div class="val" id="k-ticket">—</div></div>
+    <div class="kpi"><div class="lbl">Periodo</div><div class="val" style="font-size:16px">Histórico completo</div><div class="sub" id="k-rango">—</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Piezas vendidas por mes</h2>
+    <div class="desc">Últimos 15 meses con datos.</div>
+    <div class="chart" id="chart-tendencia"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Top 15 modelos</h2>
+      <div class="desc">Cuántas piezas se han vendido de cada modelo.</div>
+      <div id="list-modelos"></div>
+    </div>
+    <div class="card">
+      <h2>Top 15 tipos de pieza</h2>
+      <div class="desc">Qué pieza se vende más, de cualquier carro.</div>
+      <div id="list-partes"></div>
+    </div>
+  </div>
+
+  <div class="foot">Fuente: historial de ventas de Pinnacle (facturas reales), filtrado a líneas de pieza. Actualizado 16 dic 2026. Los modelos sin marca asignada en el sistema ("UNKNOWN", sobre todo llantas sueltas) se excluyeron del conteo por modelo.</div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const RESUMEN = {"total_piezas":74641,"total_ingreso":7161677.34,"rango_inicio":"2009-09-24","rango_fin":"2026-12-15","ticket_promedio":95.95};
+const MODELOS = [{"modelo":"Civic","piezas":1281,"ingreso":110723.3},{"modelo":"Silverado 1500 Pickup","piezas":1174,"ingreso":159121.34},{"modelo":"Camry","piezas":1152,"ingreso":116118.6},{"modelo":"Explorer","piezas":1122,"ingreso":120108.49},{"modelo":"Tahoe","piezas":1039,"ingreso":104090.81},{"modelo":"Corolla","piezas":981,"ingreso":93812.63},{"modelo":"Caravan","piezas":974,"ingreso":101993.5},{"modelo":"Impala","piezas":941,"ingreso":74699.36},{"modelo":"Malibu","piezas":927,"ingreso":90339.82},{"modelo":"Accord","piezas":825,"ingreso":95197.48},{"modelo":"Trailblazer","piezas":817,"ingreso":72307.37},{"modelo":"Ford F150 Pickup","piezas":749,"ingreso":80671.93},{"modelo":"Altima","piezas":694,"ingreso":69193.3},{"modelo":"Sentra","piezas":689,"ingreso":81945.6},{"modelo":"Suburban 1500","piezas":689,"ingreso":78199.38}];
+const PARTES = [{"parte":"Wheel","piezas":4717,"ingreso":299369.47},{"parte":"Door Window","piezas":2509,"ingreso":127336.45},{"parte":"Lower Control Arm","piezas":2369,"ingreso":101988.39},{"parte":"Taillight","piezas":2083,"ingreso":122322.89},{"parte":"Strut","piezas":1913,"ingreso":90195.63},{"parte":"Door Mirror","piezas":1812,"ingreso":116649.31},{"parte":"Front Spindle","piezas":1709,"ingreso":83291.15},{"parte":"Front Door","piezas":1491,"ingreso":415350.7},{"parte":"Engine","piezas":1310,"ingreso":887520.37},{"parte":"Transmission","piezas":1268,"ingreso":474354.93},{"parte":"Rear Door","piezas":1196,"ingreso":296743.09},{"parte":"Alternator","piezas":1182,"ingreso":42079.88},{"parte":"Compressor","piezas":1172,"ingreso":65343.0},{"parte":"Axle Shaft","piezas":1088,"ingreso":46143.11},{"parte":"Window Regulator","piezas":1077,"ingreso":49112.58}];
+const TENDENCIA = [{"mes":"2025-10","piezas":181,"ingreso":21236.87},{"mes":"2025-11","piezas":68,"ingreso":10784.0},{"mes":"2025-12","piezas":142,"ingreso":22917.98},{"mes":"2026-01","piezas":121,"ingreso":18973.78},{"mes":"2026-02","piezas":116,"ingreso":17487.44},{"mes":"2026-03","piezas":142,"ingreso":12617.0},{"mes":"2026-04","piezas":128,"ingreso":14436.0},{"mes":"2026-05","piezas":152,"ingreso":13448.0},{"mes":"2026-06","piezas":167,"ingreso":14878.17},{"mes":"2026-07","piezas":170,"ingreso":18600.77},{"mes":"2026-08","piezas":179,"ingreso":16984.68},{"mes":"2026-09","piezas":200,"ingreso":21712.05},{"mes":"2026-10","piezas":204,"ingreso":20362.51},{"mes":"2026-11","piezas":146,"ingreso":10096.33},{"mes":"2026-12","piezas":91,"ingreso":9351.74}];
+
+const fmtMoney = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmtNum = n => Math.round(n).toLocaleString('en-US');
+const tip = document.getElementById('tip');
+function showTip(evt, html){ tip.innerHTML = html; tip.style.opacity = 1; moveTip(evt); }
+function moveTip(evt){ tip.style.left = (evt.clientX + 14) + 'px'; tip.style.top = (evt.clientY - 10) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+function fmtMes(m){
+  const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const [y,mm] = m.split('-');
+  return meses[parseInt(mm,10)-1] + " '" + y.slice(2);
+}
+
+document.getElementById('k-piezas').textContent = fmtNum(RESUMEN.total_piezas);
+document.getElementById('k-ingreso').textContent = fmtMoney(RESUMEN.total_ingreso);
+document.getElementById('k-ticket').textContent = '$' + RESUMEN.ticket_promedio.toFixed(0);
+document.getElementById('k-rango').textContent = RESUMEN.rango_inicio + ' a ' + RESUMEN.rango_fin;
+
+function renderBars(containerId, rows, labelField, valField, color){
+  const el = document.getElementById(containerId);
+  const max = Math.max(...rows.map(r => r[valField]));
+  el.innerHTML = '';
+  rows.forEach(row => {
+    const pct = Math.max(2, (row[valField] / max) * 100);
+    const wrap = document.createElement('div');
+    wrap.className = 'row';
+    wrap.innerHTML = `<div class="nm" title="${row[labelField]}">${row[labelField]}</div>
+      <div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="n">${fmtNum(row[valField])}</div>`;
+    wrap.addEventListener('mousemove', e => showTip(e, `<b>${row[labelField]}</b><br>${fmtNum(row.piezas)} piezas · ${fmtMoney(row.ingreso)}`));
+    wrap.addEventListener('mouseleave', hideTip);
+    el.appendChild(wrap);
+  });
+}
+renderBars('list-modelos', MODELOS, 'modelo', 'piezas', 'var(--brand)');
+renderBars('list-partes', PARTES, 'parte', 'piezas', 'var(--red)');
+
+function renderTendencia(){
+  const el = document.getElementById('chart-tendencia');
+  const rows = TENDENCIA;
+  const W = el.clientWidth || 600, H = 220, M = {top:14,right:14,bottom:26,left:46};
+  const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+  const maxY = Math.max(...rows.map(d=>d.piezas)) * 1.15;
+  const x = i => (iw * i) / (rows.length - 1);
+  const y = v => ih - (v / maxY) * ih;
+  const pathPts = rows.map((d,i) => `${x(i)},${y(d.piezas)}`).join(' L ');
+  const areaPts = `0,${ih} L ${pathPts} L ${iw},${ih} Z`;
+  const ticksCount = 4;
+  let ticksSvg = '';
+  for(let t=0;t<=ticksCount;t++){
+    const val = Math.round((maxY/ticksCount)*t);
+    const yy = y(val);
+    ticksSvg += `<line class="gridline" x1="0" x2="${iw}" y1="${yy}" y2="${yy}"/><text x="-8" y="${yy+3}" text-anchor="end">${fmtNum(val)}</text>`;
+  }
+  let labelsSvg = '';
+  rows.forEach((d,i) => { if (i % 2 === 0 || i === rows.length-1) labelsSvg += `<text x="${x(i)}" y="${ih+18}" text-anchor="middle">${fmtMes(d.mes)}</text>`; });
+  let dotsSvg = '';
+  rows.forEach((d,i) => { dotsSvg += `<circle class="dot" cx="${x(i)}" cy="${y(d.piezas)}" r="3.5" data-i="${i}"/>`; });
+  el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+    <g transform="translate(${M.left},${M.top})">
+      ${ticksSvg}
+      <path class="area" d="M ${areaPts}"/>
+      <path class="line" d="M ${pathPts}"/>
+      ${labelsSvg}
+      ${dotsSvg}
+    </g></svg>`;
+  el.querySelectorAll('circle.dot').forEach(c => {
+    const i = +c.getAttribute('data-i');
+    const row = rows[i];
+    c.addEventListener('mousemove', e => showTip(e, `<b>${fmtMes(row.mes)}</b><br>${fmtNum(row.piezas)} piezas · ${fmtMoney(row.ingreso)}`));
+    c.addEventListener('mouseleave', hideTip);
+  });
+}
+renderTendencia();
+window.addEventListener('resize', renderTendencia);
+</script>
+</body>
+</html>
