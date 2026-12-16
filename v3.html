@@ -455,6 +455,7 @@ var T = {
   showAll:function(n){return 'Ver las '+n+' en la página'}, confirm:'Esto es lo que aparece hoy en el sistema. Llama para confirmar antes de venir.',
   hours_a:'Abrimos de lunes a viernes, de 8:30 am a 5:00 pm. No abrimos sábados ni domingos.', where_a:'Estamos en 450 S 11th St, Milwaukee, WI 53204. Teléfono: (414) 643-1189.',
   ship_a:'Las piezas son para recoger en el yonke, en Milwaukee. Si necesitas envío, llámanos al (414) 643-1189 y lo vemos.', inst_a:'Vendemos la pieza; no la instalamos.',
+  contact_a:'Claro, con gusto te atiende alguien del negocio directamente. Llámanos o mándanos un mensaje de texto:',
   sms:'Mandar mensaje', callBtn:'Llamar', total:function(n,v){return 'Para '+v+' tengo '+n+' piezas:'}, vehTxt:'ese vehículo'
  },
  en:{
@@ -482,6 +483,7 @@ var T = {
   showAll:function(n){return 'See all '+n+' on the page'}, confirm:'This is what shows in our system today. Please call to confirm before you come.',
   hours_a:'We are open Monday to Friday, 8:30 am to 5:00 pm. Closed Saturday and Sunday.', where_a:'We are at 450 S 11th St, Milwaukee, WI 53204. Phone: (414) 643-1189.',
   ship_a:'Parts are for pickup at the yard in Milwaukee. If you need shipping, call us at (414) 643-1189 and we will work it out.', inst_a:'We sell the part; we do not install it.',
+  contact_a:'Of course, someone from the business can help you directly. Call us or send a text:',
   sms:'Text us', callBtn:'Call', total:function(n,v){return 'For '+v+' I have '+n+' parts:'}, vehTxt:'that vehicle'
  }
 };
@@ -1062,6 +1064,7 @@ function answer(msg){
     if(/\b(envio|envian|mandan|shipping|ship|deliver)\b/.test(n)) return {text:ty.ship_a, contact:true};
     if(/\b(instalan|instalacion|instalar|install|installation)\b/.test(n)) return {text:ty.inst_a};
     if(/\b(telefono|numero|llamar|phone|call)\b/.test(n) && !f.kind) return {text:ty.where_a, contact:true};
+    if(/\b(contactar|contactarme|conectar|conectarme|persona|humano|alguien|empleado|representante|agente|atienda|connect|human|person|someone|representative|agent|speak|talk)\b/.test(n) && !f.kind) return {text:ty.contact_a, contact:true};
     var hasVeh = f.make || f.mf || f.year; if(f.size && f.kind==='wheel') hasVeh = true;
     if(!f.kind && !hasVeh){ if(/\b(hola|buenas|buenos|hi|hello|hey)\b/.test(n)) return {text:ty.hello}; return {text:ty.dontGet, sugs:true}; }
     if(f.kind && !hasVeh){
