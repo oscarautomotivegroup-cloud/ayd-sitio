@@ -71,54 +71,54 @@ table.anios tr:hover{background:var(--tint)}
 <div class="wrap">
   <div class="head">
     <h1>Qué se vende más</h1>
-    <p>Historial real de ventas (Pinnacle) de A&amp;D Truck &amp; Auto Parts: modelos y piezas más vendidos, e ingreso por mes.</p>
+    <p>Esta página junta TODAS las ventas que se han hecho en el yonke desde 2009 hasta hoy, para contestar una pregunta sencilla: <strong>¿qué carros y qué piezas conviene más comprar?</strong> Todo lo de aquí abajo sale de las facturas reales, no son adivinanzas.</p>
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Piezas vendidas</div><div class="val" id="k-piezas">—</div></div>
-    <div class="kpi"><div class="lbl">Ingreso total</div><div class="val" id="k-ingreso">—</div></div>
-    <div class="kpi"><div class="lbl">Ticket promedio</div><div class="val" id="k-ticket">—</div></div>
-    <div class="kpi"><div class="lbl">Periodo</div><div class="val" style="font-size:16px">Histórico completo</div><div class="sub" id="k-rango">—</div></div>
+    <div class="kpi"><div class="lbl">Piezas que se han vendido</div><div class="val" id="k-piezas">—</div></div>
+    <div class="kpi"><div class="lbl">Dinero total de esas ventas</div><div class="val" id="k-ingreso">—</div></div>
+    <div class="kpi"><div class="lbl">En promedio, cada venta es de</div><div class="val" id="k-ticket">—</div></div>
+    <div class="kpi"><div class="lbl">Desde cuándo hay datos</div><div class="val" style="font-size:16px">Todo el historial</div><div class="sub" id="k-rango">—</div></div>
   </div>
 
   <div class="card">
-    <h2>Piezas vendidas por mes</h2>
-    <div class="desc">Últimos 15 meses con datos.</div>
+    <h2>¿Cómo han ido las ventas mes a mes?</h2>
+    <div class="desc">Los últimos 15 meses. La línea sube cuando se vende más y baja cuando se vende menos.</div>
     <div class="chart" id="chart-tendencia"></div>
   </div>
 
   <div class="grid2">
     <div class="card">
-      <h2>Top 15 modelos</h2>
-      <div class="desc">Cuántas piezas se han vendido de cada modelo.</div>
+      <h2>Los 15 carros que más se venden</h2>
+      <div class="desc">De estos modelos es de los que más piezas hemos vendido en total — son buena apuesta para comprar en subasta.</div>
       <div id="list-modelos"></div>
     </div>
     <div class="card">
-      <h2>Top 15 tipos de pieza</h2>
-      <div class="desc">Qué pieza se vende más, de cualquier carro (todas las marcas).</div>
+      <h2>Las 15 piezas que más se venden</h2>
+      <div class="desc">Sin importar la marca del carro, esto es lo que más se pide.</div>
       <div id="list-partes"></div>
     </div>
   </div>
 
   <div class="card">
-    <h2>Por año</h2>
-    <div class="desc">Sin impuestos (taxes) — son líneas de pieza real, los renglones de TAX y garantía ya están excluidos.</div>
+    <h2>Ventas por año</h2>
+    <div class="desc">Para ver si un año se vendió más o menos que otro. (Ya se quitaron los impuestos y las garantías, solo son ventas de piezas reales.)</div>
     <table class="anios">
-      <thead><tr><th>Año</th><th>Piezas vendidas</th><th>Ingreso</th></tr></thead>
+      <thead><tr><th>Año</th><th>Piezas vendidas</th><th>Dinero</th></tr></thead>
       <tbody id="tabla-anios"></tbody>
     </table>
   </div>
 
   <div class="card">
-    <h2>Qué pieza se vende más, por modelo</h2>
-    <div class="desc">Elige un modelo para ver sus piezas más vendidas (top 20 modelos con desglose disponible).</div>
+    <h2>Si compro este carro, ¿qué piezas se van a vender?</h2>
+    <div class="desc">Elige un modelo de carro aquí abajo y te decimos cuáles de sus piezas son las que más se venden.</div>
     <div class="sel-wrap">
       <select id="sel-modelo"></select>
     </div>
     <div id="list-modelo-partes"></div>
   </div>
 
-  <div class="foot">Fuente: historial de ventas de Pinnacle (facturas reales), filtrado a líneas de pieza (TipoLinea = INVENTORY_ITEM) — no incluye impuestos ni garantías. Actualizado 16 dic 2026. Los modelos sin marca asignada en el sistema ("UNKNOWN", sobre todo llantas sueltas) se excluyeron del conteo por modelo.</div>
+  <div class="foot">Estos números salen de las facturas reales del yonke, no son impuestos ni garantías, solo piezas vendidas. Actualizado el 16 de diciembre de 2026. (Las llantas o rines que se vendieron sin tener registrado a qué carro pertenecían no se cuentan en los rankings por modelo, pero sí en el total general.)</div>
 </div>
 
 <div class="tip" id="tip"></div>
