@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Inventario actual | A&D Truck &amp; Auto Parts</title>
+<title>Panel interno | A&D Truck &amp; Auto Parts</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,13 +24,14 @@ img{max-width:100%}
 .topwrap img{width:46px;height:46px}
 .topwrap .nm{color:#fff;font:800 20px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.02em}
 .topwrap .nm span{display:block;font-size:13px;color:var(--lit);font-family:var(--f-body);font-weight:600;letter-spacing:0;text-transform:none}
-.topwrap a.back{margin-left:auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.4);padding:8px 14px}
-.topwrap a.back:hover{border-color:#fff}
 .notice{background:#FFF3CD;border-bottom:2px solid #E0A800;color:#5c4400;font-size:13.5px;padding:10px max(16px,env(safe-area-inset-left,0px));text-align:center}
 .wrap{max-width:1180px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 56px}
 .head h1{font:900 34px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px}
 .head p{margin:0;color:var(--steel);font-size:15px;max-width:60ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:26px 0}
+.section-title{font:900 24px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin:40px 0 4px;padding-top:18px;border-top:4px solid var(--ink)}
+.section-title:first-of-type{margin-top:26px}
+.section-sub{color:var(--steel);font-size:14px;margin:0 0 18px;max-width:65ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 26px}
 .kpi{background:var(--paper);border:2px solid var(--ink);padding:16px 18px}
 .kpi .lbl{font-size:12px;color:var(--steel);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;font-weight:700}
 .kpi .val{font:900 28px/1.1 var(--f-disp)}
@@ -45,22 +46,38 @@ img{max-width:100%}
 .row .track{flex:1;min-width:0;background:var(--concrete);border:1px solid var(--line);height:17px;position:relative}
 .row .fill{height:100%}
 .row .n{flex:0 0 auto;width:56px;text-align:right;font-variant-numeric:tabular-nums;color:var(--steel);font-size:12px}
+.chart{width:100%;overflow:visible}
+.chart text{fill:var(--steel);font-size:11px;font-family:var(--f-body)}
+.chart .gridline{stroke:var(--line);stroke-width:1}
+.chart .area{fill:var(--gold);fill-opacity:.18}
+.chart .line{fill:none;stroke:var(--gold);stroke-width:2.4}
+.chart .dot{fill:var(--gold)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;opacity:0;transition:opacity .1s;z-index:50;white-space:nowrap}
 .foot{font-size:12px;color:var(--steel);margin-top:4px;line-height:1.5}
+table.anios{width:100%;border-collapse:collapse;font-size:13.5px}
+table.anios th,table.anios td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.anios th:first-child,table.anios td:first-child{text-align:left}
+table.anios th{font-size:11px;text-transform:uppercase;color:var(--steel);letter-spacing:.03em}
+table.anios tr:hover{background:var(--tint)}
+.sel-wrap{margin-bottom:14px}
+.sel-wrap select{font:700 15px var(--f-body);padding:9px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px}
 </style>
 </head>
 <body>
 <div class="top"><div class="topwrap">
   <img src="img/logo.png" alt="">
-  <div class="nm">A&amp;D Truck &amp; Auto Parts<span>Inventario actual</span></div>
-  <a class="back" href="index.html">&larr; Volver al inventario público</a>
+  <div class="nm">A&amp;D Truck &amp; Auto Parts<span>Panel interno — no es para clientes</span></div>
 </div></div>
-<div class="notice">Esta página es solo para uso interno. No está enlazada desde el sitio ni aparece en buscadores, pero cualquiera con el link la puede abrir.</div>
+<div class="notice">Esta página es solo para uso interno (inventario y ventas). No está enlazada desde el sitio ni aparece en buscadores, pero cualquiera con el link la puede abrir.</div>
 
 <div class="wrap">
   <div class="head">
-    <h1>Qué tenemos ahorita en el yonke</h1>
-    <p>Esto es lo que hay HOY en inventario (no son ventas, son piezas que todavía están aquí esperando venderse), sacado directo de Pinnacle.</p>
+    <h1>Panel interno</h1>
+    <p>Dos cosas aquí: qué tenemos AHORITA en el yonke, y qué se ha vendido desde 2009 hasta hoy. Todo sale directo de Pinnacle.</p>
   </div>
+
+  <div class="section-title">Qué tenemos ahorita en el yonke</div>
+  <div class="section-sub">Inventario actual — piezas que todavía están aquí, esperando venderse.</div>
 
   <div class="kpis">
     <div class="kpi"><div class="lbl">Piezas en inventario</div><div class="val">15,887</div></div>
@@ -73,12 +90,12 @@ img{max-width:100%}
     <div class="card">
       <h2>Los 15 modelos con más piezas en stock</h2>
       <div class="desc">De estos carros es de los que más piezas tenemos guardadas ahorita.</div>
-      <div id="list-modelos"></div>
+      <div id="list-inv-modelos"></div>
     </div>
     <div class="card">
       <h2>Las 15 piezas que más tenemos</h2>
       <div class="desc">Sin importar la marca del carro.</div>
-      <div id="list-partes"></div>
+      <div id="list-inv-partes"></div>
     </div>
   </div>
 
@@ -89,15 +106,86 @@ img{max-width:100%}
   </div>
 
   <div class="foot">Datos sacados directo de Pinnacle el 16 de diciembre de 2026. "Valor del inventario" es la suma de los precios de lista — no es ganancia, ni lo que costó comprar los carros. 605 piezas están en otro estado (por ejemplo, apartadas o en revisión) y no se cuentan como "listas" ni "en rack".</div>
+
+  <div class="section-title">Qué se ha vendido</div>
+  <div class="section-sub">Historial completo de ventas (desde 2009) — para decidir qué carros y qué piezas conviene más comprar.</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Piezas que se han vendido</div><div class="val" id="k-piezas">—</div></div>
+    <div class="kpi"><div class="lbl">Dinero total de esas ventas</div><div class="val" id="k-ingreso">—</div></div>
+    <div class="kpi"><div class="lbl">En promedio, cada venta es de</div><div class="val" id="k-ticket">—</div></div>
+    <div class="kpi"><div class="lbl">Desde cuándo hay datos</div><div class="val" style="font-size:16px">Todo el historial</div><div class="sub" id="k-rango">—</div></div>
+  </div>
+
+  <div class="card">
+    <h2>¿Cómo han ido las ventas mes a mes?</h2>
+    <div class="desc">Los últimos 15 meses. La línea sube cuando se vende más y baja cuando se vende menos.</div>
+    <div class="chart" id="chart-tendencia"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Los 15 carros que más se venden</h2>
+      <div class="desc">De estos modelos es de los que más piezas hemos vendido en total — son buena apuesta para comprar en subasta.</div>
+      <div id="list-modelos"></div>
+    </div>
+    <div class="card">
+      <h2>Las 15 piezas que más se venden</h2>
+      <div class="desc">Sin importar la marca del carro, esto es lo que más se pide.</div>
+      <div id="list-partes"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ventas por año</h2>
+    <div class="desc">Para ver si un año se vendió más o menos que otro. (Ya se quitaron los impuestos y las garantías, solo son ventas de piezas reales.)</div>
+    <table class="anios">
+      <thead><tr><th>Año</th><th>Piezas vendidas</th><th>Dinero</th></tr></thead>
+      <tbody id="tabla-anios"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Si compro este carro, ¿qué piezas se van a vender?</h2>
+    <div class="desc">Elige un modelo de carro aquí abajo y te decimos cuáles de sus piezas son las que más se venden.</div>
+    <div class="sel-wrap">
+      <select id="sel-modelo"></select>
+    </div>
+    <div id="list-modelo-partes"></div>
+  </div>
+
+  <div class="foot">Estos números de ventas salen de las facturas reales del yonke, no son impuestos ni garantías, solo piezas vendidas. Actualizado el 16 de diciembre de 2026. (Las llantas o rines que se vendieron sin tener registrado a qué carro pertenecían no se cuentan en los rankings por modelo, pero sí en el total general.)</div>
 </div>
 
+<div class="tip" id="tip"></div>
+
 <script>
-const MODELOS = [{"modelo":"Jeep Cherokee","piezas":483,"valor":46466.0},{"modelo":"Nissan Sentra","piezas":425,"valor":36748.0},{"modelo":"Nissan Altima","piezas":389,"valor":40105.0},{"modelo":"Ford F150","piezas":373,"valor":31998.0},{"modelo":"Acura Mdx","piezas":349,"valor":27831.0},{"modelo":"Ford Fusion","piezas":311,"valor":23482.0},{"modelo":"Chevrolet Equinox","piezas":305,"valor":23737.0},{"modelo":"Ford Escape","piezas":304,"valor":24997.0},{"modelo":"Ford Edge","piezas":299,"valor":27100.0},{"modelo":"Chevrolet Impala","piezas":298,"valor":22235.0},{"modelo":"Gmc Terrain","piezas":296,"valor":25768.0},{"modelo":"Cadillac Srx","piezas":294,"valor":24165.0},{"modelo":"Honda Civic","piezas":291,"valor":28335.0},{"modelo":"Honda Pilot","piezas":287,"valor":23827.0},{"modelo":"Chevrolet Cruze","piezas":270,"valor":18702.0}];
-const PARTES = [{"parte":"Chassis Brain Box","piezas":736,"valor":49278.0},{"parte":"Lower Control Arm","piezas":734,"valor":42202.0},{"parte":"Caliper","piezas":499,"valor":21108.0},{"parte":"Air Bag","piezas":459,"valor":34111.0},{"parte":"Wnd Regulator","piezas":393,"valor":24168.0},{"parte":"Wheel","piezas":355,"valor":25009.0},{"parte":"Door Window","piezas":355,"valor":22555.0},{"parte":"Coil/Coil Pack","piezas":329,"valor":8756.0},{"parte":"Console Front","piezas":303,"valor":22751.0},{"parte":"Axle Shaft","piezas":302,"valor":18319.0},{"parte":"Taillight","piezas":263,"valor":19773.0},{"parte":"A/V Equipment","piezas":259,"valor":21433.0},{"parte":"Seat Belt","piezas":245,"valor":14945.0},{"parte":"Sunvisor","piezas":237,"valor":10428.0},{"parte":"Rocker&Post","piezas":236,"valor":74470.0}];
+/* ===== Inventario actual ===== */
+const INV_MODELOS = [{"modelo":"Jeep Cherokee","piezas":483,"valor":46466.0},{"modelo":"Nissan Sentra","piezas":425,"valor":36748.0},{"modelo":"Nissan Altima","piezas":389,"valor":40105.0},{"modelo":"Ford F150","piezas":373,"valor":31998.0},{"modelo":"Acura Mdx","piezas":349,"valor":27831.0},{"modelo":"Ford Fusion","piezas":311,"valor":23482.0},{"modelo":"Chevrolet Equinox","piezas":305,"valor":23737.0},{"modelo":"Ford Escape","piezas":304,"valor":24997.0},{"modelo":"Ford Edge","piezas":299,"valor":27100.0},{"modelo":"Chevrolet Impala","piezas":298,"valor":22235.0},{"modelo":"Gmc Terrain","piezas":296,"valor":25768.0},{"modelo":"Cadillac Srx","piezas":294,"valor":24165.0},{"modelo":"Honda Civic","piezas":291,"valor":28335.0},{"modelo":"Honda Pilot","piezas":287,"valor":23827.0},{"modelo":"Chevrolet Cruze","piezas":270,"valor":18702.0}];
+const INV_PARTES = [{"parte":"Chassis Brain Box","piezas":736,"valor":49278.0},{"parte":"Lower Control Arm","piezas":734,"valor":42202.0},{"parte":"Caliper","piezas":499,"valor":21108.0},{"parte":"Air Bag","piezas":459,"valor":34111.0},{"parte":"Wnd Regulator","piezas":393,"valor":24168.0},{"parte":"Wheel","piezas":355,"valor":25009.0},{"parte":"Door Window","piezas":355,"valor":22555.0},{"parte":"Coil/Coil Pack","piezas":329,"valor":8756.0},{"parte":"Console Front","piezas":303,"valor":22751.0},{"parte":"Axle Shaft","piezas":302,"valor":18319.0},{"parte":"Taillight","piezas":263,"valor":19773.0},{"parte":"A/V Equipment","piezas":259,"valor":21433.0},{"parte":"Seat Belt","piezas":245,"valor":14945.0},{"parte":"Sunvisor","piezas":237,"valor":10428.0},{"parte":"Rocker&Post","piezas":236,"valor":74470.0}];
 const UBICACIONES = [{"ubicacion":"YARD N","piezas":5955},{"ubicacion":"RACK","piezas":2605},{"ubicacion":"YARD A","piezas":1505},{"ubicacion":"YARD 3","piezas":751},{"ubicacion":"YARD 4","piezas":675},{"ubicacion":"YARD 5","piezas":528},{"ubicacion":"YARD 7","piezas":467},{"ubicacion":"YARD 11","piezas":443},{"ubicacion":"YARD 9","piezas":432},{"ubicacion":"YARD 12","piezas":415},{"ubicacion":"YARD 2","piezas":398},{"ubicacion":"YARD 10","piezas":396},{"ubicacion":"YARD 6","piezas":362},{"ubicacion":"YARD 13","piezas":276},{"ubicacion":"YARD 8","piezas":248}];
 
+/* ===== Historial de ventas ===== */
+const RESUMEN = {"total_piezas":74641,"total_ingreso":7161677.34,"rango_inicio":"2009-09-24","rango_fin":"2026-12-15","ticket_promedio":95.95};
+const MODELOS = [{"modelo":"Civic","piezas":1281,"ingreso":110723.3},{"modelo":"Silverado 1500 Pickup","piezas":1174,"ingreso":159121.34},{"modelo":"Camry","piezas":1152,"ingreso":116118.6},{"modelo":"Explorer","piezas":1122,"ingreso":120108.49},{"modelo":"Tahoe","piezas":1039,"ingreso":104090.81},{"modelo":"Corolla","piezas":981,"ingreso":93812.63},{"modelo":"Caravan","piezas":974,"ingreso":101993.5},{"modelo":"Impala","piezas":941,"ingreso":74699.36},{"modelo":"Malibu","piezas":927,"ingreso":90339.82},{"modelo":"Accord","piezas":825,"ingreso":95197.48},{"modelo":"Trailblazer","piezas":817,"ingreso":72307.37},{"modelo":"Ford F150 Pickup","piezas":749,"ingreso":80671.93},{"modelo":"Altima","piezas":694,"ingreso":69193.3},{"modelo":"Sentra","piezas":689,"ingreso":81945.6},{"modelo":"Suburban 1500","piezas":689,"ingreso":78199.38}];
+const PARTES = [{"parte":"Wheel","piezas":4717,"ingreso":299369.47},{"parte":"Door Window","piezas":2509,"ingreso":127336.45},{"parte":"Lower Control Arm","piezas":2369,"ingreso":101988.39},{"parte":"Taillight","piezas":2083,"ingreso":122322.89},{"parte":"Strut","piezas":1913,"ingreso":90195.63},{"parte":"Door Mirror","piezas":1812,"ingreso":116649.31},{"parte":"Front Spindle","piezas":1709,"ingreso":83291.15},{"parte":"Front Door","piezas":1491,"ingreso":415350.7},{"parte":"Engine","piezas":1310,"ingreso":887520.37},{"parte":"Transmission","piezas":1268,"ingreso":474354.93},{"parte":"Rear Door","piezas":1196,"ingreso":296743.09},{"parte":"Alternator","piezas":1182,"ingreso":42079.88},{"parte":"Compressor","piezas":1172,"ingreso":65343.0},{"parte":"Axle Shaft","piezas":1088,"ingreso":46143.11},{"parte":"Window Regulator","piezas":1077,"ingreso":49112.58}];
+const TENDENCIA = [{"mes":"2025-10","piezas":181,"ingreso":21236.87},{"mes":"2025-11","piezas":68,"ingreso":10784.0},{"mes":"2025-12","piezas":142,"ingreso":22917.98},{"mes":"2026-01","piezas":121,"ingreso":18973.78},{"mes":"2026-02","piezas":116,"ingreso":17487.44},{"mes":"2026-03","piezas":142,"ingreso":12617.0},{"mes":"2026-04","piezas":128,"ingreso":14436.0},{"mes":"2026-05","piezas":152,"ingreso":13448.0},{"mes":"2026-06","piezas":167,"ingreso":14878.17},{"mes":"2026-07","piezas":170,"ingreso":18600.77},{"mes":"2026-08","piezas":179,"ingreso":16984.68},{"mes":"2026-09","piezas":200,"ingreso":21712.05},{"mes":"2026-10","piezas":204,"ingreso":20362.51},{"mes":"2026-11","piezas":146,"ingreso":10096.33},{"mes":"2026-12","piezas":91,"ingreso":9351.74}];
+const POR_ANIO = {"2009":{"piezas":1567,"ingreso":100966.6},"2010":{"piezas":6407,"ingreso":481765.04},"2011":{"piezas":6674,"ingreso":525113.09},"2012":{"piezas":5786,"ingreso":472370.18},"2013":{"piezas":5681,"ingreso":461705.98},"2014":{"piezas":4780,"ingreso":405313.39},"2015":{"piezas":4652,"ingreso":406764.6},"2016":{"piezas":4539,"ingreso":418086.41},"2017":{"piezas":4132,"ingreso":374736.61},"2018":{"piezas":4302,"ingreso":419548.07},"2019":{"piezas":4019,"ingreso":422002.27},"2020":{"piezas":3796,"ingreso":379872.52},"2021":{"piezas":4024,"ingreso":446258.7},"2022":{"piezas":3738,"ingreso":462736.83},"2023":{"piezas":3401,"ingreso":449945.02},"2024":{"piezas":2918,"ingreso":406000.46},"2025":{"piezas":2409,"ingreso":339543.1},"2026":{"piezas":1816,"ingreso":188948.47}};
+const PARTES_POR_MODELO = {"Civic":[{"parte":"Wheel","piezas":154,"ingreso":8501.0},{"parte":"Wheel Cover","piezas":87,"ingreso":1640.0},{"parte":"Engine","piezas":72,"ingreso":19143.0},{"parte":"Compressor","piezas":51,"ingreso":3196.0},{"parte":"Alternator","piezas":46,"ingreso":1725.0},{"parte":"Front Seat","piezas":43,"ingreso":3957.04},{"parte":"Lid/Gate","piezas":42,"ingreso":13195.0},{"parte":"Engine Cooling Motor","piezas":40,"ingreso":2472.79}],"Silverado 1500 Pickup":[{"parte":"Wheel","piezas":111,"ingreso":6932.05},{"parte":"Lid/Gate","piezas":88,"ingreso":32331.7},{"parte":"Speedometer","piezas":41,"ingreso":2417.95},{"parte":"Anti-Lock Brake Part","piezas":41,"ingreso":2633.0},{"parte":"Transfer Case","piezas":36,"ingreso":7558.0},{"parte":"Rear Axle Assembly","piezas":35,"ingreso":15528.0},{"parte":"Front Seat","piezas":33,"ingreso":2980.0},{"parte":"Transmission","piezas":33,"ingreso":13210.0}],"Camry":[{"parte":"Wheel","piezas":176,"ingreso":7747.94},{"parte":"Wheel Cover","piezas":77,"ingreso":1730.0},{"parte":"Door Handle","piezas":48,"ingreso":1356.0},{"parte":"Transmission","piezas":46,"ingreso":16557.0},{"parte":"Engine","piezas":41,"ingreso":37100.0},{"parte":"Alternator","piezas":39,"ingreso":1134.0},{"parte":"Back Window","piezas":29,"ingreso":2425.0},{"parte":"Compressor","piezas":28,"ingreso":2004.0}],"Explorer":[{"parte":"Wheel","piezas":127,"ingreso":8012.0},{"parte":"Transfer Case","piezas":56,"ingreso":7196.0},{"parte":"Transmission","piezas":49,"ingreso":18209.92},{"parte":"Hub","piezas":44,"ingreso":1716.0},{"parte":"Alternator","piezas":42,"ingreso":1605.0},{"parte":"Carrier Assembly","piezas":39,"ingreso":6867.0},{"parte":"Engine","piezas":38,"ingreso":21065.0},{"parte":"Chassis Brain Box","piezas":35,"ingreso":2020.74}],"Tahoe":[{"parte":"Wheel","piezas":62,"ingreso":3484.0},{"parte":"Heat/AC Controller","piezas":48,"ingreso":2270.0},{"parte":"Hub","piezas":41,"ingreso":1567.0},{"parte":"Speedometer","piezas":39,"ingreso":2896.0},{"parte":"Chassis Brain Box","piezas":33,"ingreso":1295.0},{"parte":"Transmission","piezas":31,"ingreso":12385.0},{"parte":"Transfer Case","piezas":29,"ingreso":8899.0},{"parte":"Alternator","piezas":28,"ingreso":1111.0}],"Corolla":[{"parte":"Wheel","piezas":172,"ingreso":11343.0},{"parte":"Wheel Cover","piezas":92,"ingreso":1875.0},{"parte":"Transmission","piezas":38,"ingreso":9652.0},{"parte":"Engine","piezas":36,"ingreso":21782.09},{"parte":"Lid/Gate","piezas":31,"ingreso":8086.0},{"parte":"Compressor","piezas":29,"ingreso":1382.0},{"parte":"Alternator","piezas":23,"ingreso":832.0},{"parte":"Rear Dead Axle (FWD)","piezas":23,"ingreso":8009.05}],"Caravan":[{"parte":"Wheel","piezas":123,"ingreso":7284.95},{"parte":"Engine","piezas":43,"ingreso":22294.18},{"parte":"Transmission","piezas":39,"ingreso":17189.0},{"parte":"Front Seat Belt","piezas":39,"ingreso":2425.0},{"parte":"Wheel Cover","piezas":36,"ingreso":594.0},{"parte":"Compressor","piezas":35,"ingreso":2493.0},{"parte":"Alternator","piezas":28,"ingreso":900.0},{"parte":"Starter Motor","piezas":25,"ingreso":687.0}],"Impala":[{"parte":"Wheel","piezas":127,"ingreso":8255.0},{"parte":"Hub","piezas":50,"ingreso":1624.49},{"parte":"Rocker Moulding","piezas":40,"ingreso":2012.0},{"parte":"Transmission","piezas":38,"ingreso":13584.0},{"parte":"Steering Gear/Box","piezas":34,"ingreso":1668.0},{"parte":"Engine","piezas":33,"ingreso":12264.0},{"parte":"Fuel Pump","piezas":28,"ingreso":949.0},{"parte":"Starter Motor","piezas":24,"ingreso":692.0}],"Malibu":[{"parte":"Wheel","piezas":168,"ingreso":12432.4},{"parte":"Engine","piezas":44,"ingreso":25088.0},{"parte":"Starter Motor","piezas":34,"ingreso":1161.0},{"parte":"Fuel Pump","piezas":33,"ingreso":1510.9},{"parte":"Compressor","piezas":29,"ingreso":1448.0},{"parte":"Transmission","piezas":28,"ingreso":9005.0},{"parte":"Alternator","piezas":25,"ingreso":937.0},{"parte":"Throttle Body","piezas":22,"ingreso":850.0}],"Accord":[{"parte":"Wheel","piezas":96,"ingreso":6197.0},{"parte":"Starter Motor","piezas":35,"ingreso":1244.0},{"parte":"Lid/Gate","piezas":33,"ingreso":13138.0},{"parte":"Engine","piezas":33,"ingreso":20642.18},{"parte":"Transmission","piezas":32,"ingreso":10780.0},{"parte":"Front Seat","piezas":30,"ingreso":3360.0},{"parte":"Engine Crossmember","piezas":30,"ingreso":3940.0},{"parte":"Compressor","piezas":30,"ingreso":1852.0}],"Trailblazer":[{"parte":"Wheel","piezas":65,"ingreso":3863.7},{"parte":"Carrier Assembly","piezas":44,"ingreso":6885.0},{"parte":"Transmission","piezas":31,"ingreso":8201.0},{"parte":"Rear Coil Spring","piezas":29,"ingreso":725.0},{"parte":"Chassis Brain Box","piezas":28,"ingreso":1215.0},{"parte":"Engine","piezas":26,"ingreso":13332.0},{"parte":"Steering Gear/Box","piezas":25,"ingreso":1530.0},{"parte":"Fan Clutch","piezas":25,"ingreso":1975.0}],"Ford F150 Pickup":[{"parte":"Wheel","piezas":71,"ingreso":4749.0},{"parte":"Alternator","piezas":27,"ingreso":725.0},{"parte":"Steering Gear/Box","piezas":27,"ingreso":2322.0},{"parte":"Transmission","piezas":26,"ingreso":8093.0},{"parte":"Compressor","piezas":25,"ingreso":1156.0},{"parte":"Starter Motor","piezas":25,"ingreso":577.0},{"parte":"Rear Axle Assembly","piezas":22,"ingreso":6510.0},{"parte":"Rear Drive Shaft","piezas":21,"ingreso":1895.0}],"Altima":[{"parte":"Wheel","piezas":90,"ingreso":5684.0},{"parte":"Compressor","piezas":33,"ingreso":1779.0},{"parte":"Wheel Cover","piezas":28,"ingreso":658.0},{"parte":"Alternator","piezas":26,"ingreso":1090.0},{"parte":"Transmission","piezas":26,"ingreso":11180.0},{"parte":"Engine","piezas":24,"ingreso":13203.0},{"parte":"Washer Bottle","piezas":23,"ingreso":870.0},{"parte":"Coil/Coil Pack","piezas":23,"ingreso":392.0}],"Sentra":[{"parte":"Wheel","piezas":132,"ingreso":11683.0},{"parte":"Wheel Cover","piezas":37,"ingreso":1150.0},{"parte":"Transmission","piezas":34,"ingreso":22982.0},{"parte":"Front Seat Belt","piezas":27,"ingreso":1705.0},{"parte":"Engine Crossmember","piezas":23,"ingreso":4565.0},{"parte":"Compressor","piezas":22,"ingreso":930.0},{"parte":"Lid/Gate","piezas":22,"ingreso":4330.0},{"parte":"Sun visor","piezas":21,"ingreso":873.4}],"Suburban 1500":[{"parte":"Wheel","piezas":49,"ingreso":2888.05},{"parte":"Transmission","piezas":24,"ingreso":11190.0},{"parte":"Chassis Brain Box","piezas":23,"ingreso":1265.0},{"parte":"Transfer Case","piezas":23,"ingreso":6415.0},{"parte":"Back Window","piezas":22,"ingreso":1755.0},{"parte":"Heat/AC Controller","piezas":22,"ingreso":1122.0},{"parte":"Anti-Lock Brake Part","piezas":21,"ingreso":1865.0},{"parte":"Steering Gear/Box","piezas":21,"ingreso":1007.0}],"Equinox":[{"parte":"Wheel","piezas":85,"ingreso":5885.0},{"parte":"Engine","piezas":37,"ingreso":45860.0},{"parte":"Starter Motor","piezas":29,"ingreso":521.0},{"parte":"Compressor","piezas":27,"ingreso":1350.0},{"parte":"Transmission","piezas":25,"ingreso":5314.0},{"parte":"Alternator","piezas":22,"ingreso":855.0},{"parte":"Chassis Brain Box","piezas":22,"ingreso":716.0},{"parte":"Wiper Trans.","piezas":22,"ingreso":927.0}],"Dodge 1500 Pickup":[{"parte":"Wheel","piezas":74,"ingreso":6286.0},{"parte":"Hub","piezas":24,"ingreso":1009.0},{"parte":"Front Seat","piezas":23,"ingreso":1855.0},{"parte":"Compressor","piezas":21,"ingreso":890.0},{"parte":"Rear Axle Assembly","piezas":18,"ingreso":8885.0},{"parte":"Engine","piezas":18,"ingreso":21976.5},{"parte":"Fuel Pump","piezas":17,"ingreso":795.0},{"parte":"Back Window","piezas":17,"ingreso":1815.0}],"Cruze":[{"parte":"Wheel","piezas":93,"ingreso":7024.85},{"parte":"Turbo-Supercharger","piezas":25,"ingreso":2595.0},{"parte":"Engine","piezas":24,"ingreso":14900.0},{"parte":"Compressor","piezas":22,"ingreso":855.0},{"parte":"Coil/Coil Pack","piezas":19,"ingreso":715.0},{"parte":"Front Seat Belt","piezas":18,"ingreso":1079.95},{"parte":"Rear Bumper","piezas":16,"ingreso":1995.0},{"parte":"Transmission","piezas":15,"ingreso":6030.0}],"Focus":[{"parte":"Wheel","piezas":77,"ingreso":4288.0},{"parte":"Starter Motor","piezas":30,"ingreso":931.0},{"parte":"Engine","piezas":24,"ingreso":8963.0},{"parte":"Chassis Brain Box","piezas":21,"ingreso":539.0},{"parte":"Alternator","piezas":18,"ingreso":604.0},{"parte":"Steering Gear/Box","piezas":17,"ingreso":880.0},{"parte":"Compressor","piezas":17,"ingreso":830.0},{"parte":"Transmission","piezas":16,"ingreso":7440.0}],"Odyssey":[{"parte":"Wheel","piezas":59,"ingreso":3720.29},{"parte":"Chassis Brain Box","piezas":22,"ingreso":730.0},{"parte":"Steering Pump","piezas":17,"ingreso":615.0},{"parte":"Compressor","piezas":17,"ingreso":890.0},{"parte":"Throttle Body","piezas":16,"ingreso":591.95},{"parte":"Coil/Coil Pack","piezas":16,"ingreso":251.0},{"parte":"Alternator","piezas":15,"ingreso":680.0},{"parte":"Transmission","piezas":15,"ingreso":9810.0}]};
+
+const fmtMoney = n => '$' + Math.round(n).toLocaleString('en-US');
 const fmtNum = n => Math.round(n).toLocaleString('en-US');
-function renderBars(containerId, rows, labelField, valField, color){
+const tip = document.getElementById('tip');
+function showTip(evt, html){ tip.innerHTML = html; tip.style.opacity = 1; moveTip(evt); }
+function moveTip(evt){ tip.style.left = (evt.clientX + 14) + 'px'; tip.style.top = (evt.clientY - 10) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+function fmtMes(m){
+  const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const [y,mm] = m.split('-');
+  return meses[parseInt(mm,10)-1] + " '" + y.slice(2);
+}
+
+function renderBars(containerId, rows, labelField, valField, color, withTip){
   const el = document.getElementById(containerId);
   const max = Math.max(...rows.map(r => r[valField]));
   el.innerHTML = '';
@@ -108,12 +196,86 @@ function renderBars(containerId, rows, labelField, valField, color){
     wrap.innerHTML = `<div class="nm" title="${row[labelField]}">${row[labelField]}</div>
       <div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
       <div class="n">${fmtNum(row[valField])}</div>`;
+    if (withTip) {
+      wrap.addEventListener('mousemove', e => showTip(e, `<b>${row[labelField]}</b><br>${fmtNum(row.piezas)} piezas · ${fmtMoney(row.ingreso !== undefined ? row.ingreso : row.valor)}`));
+      wrap.addEventListener('mouseleave', hideTip);
+    }
     el.appendChild(wrap);
   });
 }
-renderBars('list-modelos', MODELOS, 'modelo', 'piezas', 'var(--brand)');
-renderBars('list-partes', PARTES, 'parte', 'piezas', 'var(--red)');
-renderBars('list-ubicaciones', UBICACIONES, 'ubicacion', 'piezas', 'var(--gold)');
+
+/* Inventario */
+renderBars('list-inv-modelos', INV_MODELOS, 'modelo', 'piezas', 'var(--brand)', true);
+renderBars('list-inv-partes', INV_PARTES, 'parte', 'piezas', 'var(--red)', true);
+renderBars('list-ubicaciones', UBICACIONES, 'ubicacion', 'piezas', 'var(--gold)', false);
+
+/* Ventas */
+document.getElementById('k-piezas').textContent = fmtNum(RESUMEN.total_piezas);
+document.getElementById('k-ingreso').textContent = fmtMoney(RESUMEN.total_ingreso);
+document.getElementById('k-ticket').textContent = '$' + RESUMEN.ticket_promedio.toFixed(0);
+document.getElementById('k-rango').textContent = RESUMEN.rango_inicio + ' a ' + RESUMEN.rango_fin;
+
+renderBars('list-modelos', MODELOS, 'modelo', 'piezas', 'var(--brand)', true);
+renderBars('list-partes', PARTES, 'parte', 'piezas', 'var(--red)', true);
+
+const tbody = document.getElementById('tabla-anios');
+Object.keys(POR_ANIO).sort().reverse().forEach(a => {
+  const d = POR_ANIO[a];
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${a}</td><td>${fmtNum(d.piezas)}</td><td>${fmtMoney(d.ingreso)}</td>`;
+  tbody.appendChild(tr);
+});
+
+const sel = document.getElementById('sel-modelo');
+Object.keys(PARTES_POR_MODELO).forEach(m => {
+  const opt = document.createElement('option');
+  opt.value = m; opt.textContent = m;
+  sel.appendChild(opt);
+});
+function renderModeloPartes(){
+  renderBars('list-modelo-partes', PARTES_POR_MODELO[sel.value], 'parte', 'piezas', 'var(--gold)', true);
+}
+sel.addEventListener('change', renderModeloPartes);
+renderModeloPartes();
+
+function renderTendencia(){
+  const el = document.getElementById('chart-tendencia');
+  const rows = TENDENCIA;
+  const W = el.clientWidth || 600, H = 220, M = {top:14,right:14,bottom:26,left:46};
+  const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+  const maxY = Math.max(...rows.map(d=>d.piezas)) * 1.15;
+  const x = i => (iw * i) / (rows.length - 1);
+  const y = v => ih - (v / maxY) * ih;
+  const pathPts = rows.map((d,i) => `${x(i)},${y(d.piezas)}`).join(' L ');
+  const areaPts = `0,${ih} L ${pathPts} L ${iw},${ih} Z`;
+  const ticksCount = 4;
+  let ticksSvg = '';
+  for(let t=0;t<=ticksCount;t++){
+    const val = Math.round((maxY/ticksCount)*t);
+    const yy = y(val);
+    ticksSvg += `<line class="gridline" x1="0" x2="${iw}" y1="${yy}" y2="${yy}"/><text x="-8" y="${yy+3}" text-anchor="end">${fmtNum(val)}</text>`;
+  }
+  let labelsSvg = '';
+  rows.forEach((d,i) => { if (i % 2 === 0 || i === rows.length-1) labelsSvg += `<text x="${x(i)}" y="${ih+18}" text-anchor="middle">${fmtMes(d.mes)}</text>`; });
+  let dotsSvg = '';
+  rows.forEach((d,i) => { dotsSvg += `<circle class="dot" cx="${x(i)}" cy="${y(d.piezas)}" r="3.5" data-i="${i}"/>`; });
+  el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+    <g transform="translate(${M.left},${M.top})">
+      ${ticksSvg}
+      <path class="area" d="M ${areaPts}"/>
+      <path class="line" d="M ${pathPts}"/>
+      ${labelsSvg}
+      ${dotsSvg}
+    </g></svg>`;
+  el.querySelectorAll('circle.dot').forEach(c => {
+    const i = +c.getAttribute('data-i');
+    const row = rows[i];
+    c.addEventListener('mousemove', e => showTip(e, `<b>${fmtMes(row.mes)}</b><br>${fmtNum(row.piezas)} piezas · ${fmtMoney(row.ingreso)}`));
+    c.addEventListener('mouseleave', hideTip);
+  });
+}
+renderTendencia();
+window.addEventListener('resize', renderTendencia);
 </script>
 </body>
 </html>
