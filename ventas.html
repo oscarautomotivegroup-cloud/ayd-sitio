@@ -52,6 +52,13 @@ a{color:var(--brand-d)}
 .chart .dot{fill:var(--gold)}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;opacity:0;transition:opacity .1s;z-index:50;white-space:nowrap}
 .foot{font-size:12px;color:var(--steel);margin-top:4px;line-height:1.5}
+table.anios{width:100%;border-collapse:collapse;font-size:13.5px}
+table.anios th,table.anios td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.anios th:first-child,table.anios td:first-child{text-align:left}
+table.anios th{font-size:11px;text-transform:uppercase;color:var(--steel);letter-spacing:.03em}
+table.anios tr:hover{background:var(--tint)}
+.sel-wrap{margin-bottom:14px}
+.sel-wrap select{font:700 15px var(--f-body);padding:9px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px}
 </style>
 </head>
 <body>
@@ -88,12 +95,30 @@ a{color:var(--brand-d)}
     </div>
     <div class="card">
       <h2>Top 15 tipos de pieza</h2>
-      <div class="desc">Qué pieza se vende más, de cualquier carro.</div>
+      <div class="desc">Qué pieza se vende más, de cualquier carro (todas las marcas).</div>
       <div id="list-partes"></div>
     </div>
   </div>
 
-  <div class="foot">Fuente: historial de ventas de Pinnacle (facturas reales), filtrado a líneas de pieza. Actualizado 16 dic 2026. Los modelos sin marca asignada en el sistema ("UNKNOWN", sobre todo llantas sueltas) se excluyeron del conteo por modelo.</div>
+  <div class="card">
+    <h2>Por año</h2>
+    <div class="desc">Sin impuestos (taxes) — son líneas de pieza real, los renglones de TAX y garantía ya están excluidos.</div>
+    <table class="anios">
+      <thead><tr><th>Año</th><th>Piezas vendidas</th><th>Ingreso</th></tr></thead>
+      <tbody id="tabla-anios"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Qué pieza se vende más, por modelo</h2>
+    <div class="desc">Elige un modelo para ver sus piezas más vendidas (top 20 modelos con desglose disponible).</div>
+    <div class="sel-wrap">
+      <select id="sel-modelo"></select>
+    </div>
+    <div id="list-modelo-partes"></div>
+  </div>
+
+  <div class="foot">Fuente: historial de ventas de Pinnacle (facturas reales), filtrado a líneas de pieza (TipoLinea = INVENTORY_ITEM) — no incluye impuestos ni garantías. Actualizado 16 dic 2026. Los modelos sin marca asignada en el sistema ("UNKNOWN", sobre todo llantas sueltas) se excluyeron del conteo por modelo.</div>
 </div>
 
 <div class="tip" id="tip"></div>
@@ -103,6 +128,8 @@ const RESUMEN = {"total_piezas":74641,"total_ingreso":7161677.34,"rango_inicio":
 const MODELOS = [{"modelo":"Civic","piezas":1281,"ingreso":110723.3},{"modelo":"Silverado 1500 Pickup","piezas":1174,"ingreso":159121.34},{"modelo":"Camry","piezas":1152,"ingreso":116118.6},{"modelo":"Explorer","piezas":1122,"ingreso":120108.49},{"modelo":"Tahoe","piezas":1039,"ingreso":104090.81},{"modelo":"Corolla","piezas":981,"ingreso":93812.63},{"modelo":"Caravan","piezas":974,"ingreso":101993.5},{"modelo":"Impala","piezas":941,"ingreso":74699.36},{"modelo":"Malibu","piezas":927,"ingreso":90339.82},{"modelo":"Accord","piezas":825,"ingreso":95197.48},{"modelo":"Trailblazer","piezas":817,"ingreso":72307.37},{"modelo":"Ford F150 Pickup","piezas":749,"ingreso":80671.93},{"modelo":"Altima","piezas":694,"ingreso":69193.3},{"modelo":"Sentra","piezas":689,"ingreso":81945.6},{"modelo":"Suburban 1500","piezas":689,"ingreso":78199.38}];
 const PARTES = [{"parte":"Wheel","piezas":4717,"ingreso":299369.47},{"parte":"Door Window","piezas":2509,"ingreso":127336.45},{"parte":"Lower Control Arm","piezas":2369,"ingreso":101988.39},{"parte":"Taillight","piezas":2083,"ingreso":122322.89},{"parte":"Strut","piezas":1913,"ingreso":90195.63},{"parte":"Door Mirror","piezas":1812,"ingreso":116649.31},{"parte":"Front Spindle","piezas":1709,"ingreso":83291.15},{"parte":"Front Door","piezas":1491,"ingreso":415350.7},{"parte":"Engine","piezas":1310,"ingreso":887520.37},{"parte":"Transmission","piezas":1268,"ingreso":474354.93},{"parte":"Rear Door","piezas":1196,"ingreso":296743.09},{"parte":"Alternator","piezas":1182,"ingreso":42079.88},{"parte":"Compressor","piezas":1172,"ingreso":65343.0},{"parte":"Axle Shaft","piezas":1088,"ingreso":46143.11},{"parte":"Window Regulator","piezas":1077,"ingreso":49112.58}];
 const TENDENCIA = [{"mes":"2025-10","piezas":181,"ingreso":21236.87},{"mes":"2025-11","piezas":68,"ingreso":10784.0},{"mes":"2025-12","piezas":142,"ingreso":22917.98},{"mes":"2026-01","piezas":121,"ingreso":18973.78},{"mes":"2026-02","piezas":116,"ingreso":17487.44},{"mes":"2026-03","piezas":142,"ingreso":12617.0},{"mes":"2026-04","piezas":128,"ingreso":14436.0},{"mes":"2026-05","piezas":152,"ingreso":13448.0},{"mes":"2026-06","piezas":167,"ingreso":14878.17},{"mes":"2026-07","piezas":170,"ingreso":18600.77},{"mes":"2026-08","piezas":179,"ingreso":16984.68},{"mes":"2026-09","piezas":200,"ingreso":21712.05},{"mes":"2026-10","piezas":204,"ingreso":20362.51},{"mes":"2026-11","piezas":146,"ingreso":10096.33},{"mes":"2026-12","piezas":91,"ingreso":9351.74}];
+const POR_ANIO = {"2009":{"piezas":1567,"ingreso":100966.6},"2010":{"piezas":6407,"ingreso":481765.04},"2011":{"piezas":6674,"ingreso":525113.09},"2012":{"piezas":5786,"ingreso":472370.18},"2013":{"piezas":5681,"ingreso":461705.98},"2014":{"piezas":4780,"ingreso":405313.39},"2015":{"piezas":4652,"ingreso":406764.6},"2016":{"piezas":4539,"ingreso":418086.41},"2017":{"piezas":4132,"ingreso":374736.61},"2018":{"piezas":4302,"ingreso":419548.07},"2019":{"piezas":4019,"ingreso":422002.27},"2020":{"piezas":3796,"ingreso":379872.52},"2021":{"piezas":4024,"ingreso":446258.7},"2022":{"piezas":3738,"ingreso":462736.83},"2023":{"piezas":3401,"ingreso":449945.02},"2024":{"piezas":2918,"ingreso":406000.46},"2025":{"piezas":2409,"ingreso":339543.1},"2026":{"piezas":1816,"ingreso":188948.47}};
+const PARTES_POR_MODELO = {"Civic":[{"parte":"Wheel","piezas":154,"ingreso":8501.0},{"parte":"Wheel Cover","piezas":87,"ingreso":1640.0},{"parte":"Engine","piezas":72,"ingreso":19143.0},{"parte":"Compressor","piezas":51,"ingreso":3196.0},{"parte":"Alternator","piezas":46,"ingreso":1725.0},{"parte":"Front Seat","piezas":43,"ingreso":3957.04},{"parte":"Lid/Gate","piezas":42,"ingreso":13195.0},{"parte":"Engine Cooling Motor","piezas":40,"ingreso":2472.79}],"Silverado 1500 Pickup":[{"parte":"Wheel","piezas":111,"ingreso":6932.05},{"parte":"Lid/Gate","piezas":88,"ingreso":32331.7},{"parte":"Speedometer","piezas":41,"ingreso":2417.95},{"parte":"Anti-Lock Brake Part","piezas":41,"ingreso":2633.0},{"parte":"Transfer Case","piezas":36,"ingreso":7558.0},{"parte":"Rear Axle Assembly","piezas":35,"ingreso":15528.0},{"parte":"Front Seat","piezas":33,"ingreso":2980.0},{"parte":"Transmission","piezas":33,"ingreso":13210.0}],"Camry":[{"parte":"Wheel","piezas":176,"ingreso":7747.94},{"parte":"Wheel Cover","piezas":77,"ingreso":1730.0},{"parte":"Door Handle","piezas":48,"ingreso":1356.0},{"parte":"Transmission","piezas":46,"ingreso":16557.0},{"parte":"Engine","piezas":41,"ingreso":37100.0},{"parte":"Alternator","piezas":39,"ingreso":1134.0},{"parte":"Back Window","piezas":29,"ingreso":2425.0},{"parte":"Compressor","piezas":28,"ingreso":2004.0}],"Explorer":[{"parte":"Wheel","piezas":127,"ingreso":8012.0},{"parte":"Transfer Case","piezas":56,"ingreso":7196.0},{"parte":"Transmission","piezas":49,"ingreso":18209.92},{"parte":"Hub","piezas":44,"ingreso":1716.0},{"parte":"Alternator","piezas":42,"ingreso":1605.0},{"parte":"Carrier Assembly","piezas":39,"ingreso":6867.0},{"parte":"Engine","piezas":38,"ingreso":21065.0},{"parte":"Chassis Brain Box","piezas":35,"ingreso":2020.74}],"Tahoe":[{"parte":"Wheel","piezas":62,"ingreso":3484.0},{"parte":"Heat/AC Controller","piezas":48,"ingreso":2270.0},{"parte":"Hub","piezas":41,"ingreso":1567.0},{"parte":"Speedometer","piezas":39,"ingreso":2896.0},{"parte":"Chassis Brain Box","piezas":33,"ingreso":1295.0},{"parte":"Transmission","piezas":31,"ingreso":12385.0},{"parte":"Transfer Case","piezas":29,"ingreso":8899.0},{"parte":"Alternator","piezas":28,"ingreso":1111.0}],"Corolla":[{"parte":"Wheel","piezas":172,"ingreso":11343.0},{"parte":"Wheel Cover","piezas":92,"ingreso":1875.0},{"parte":"Transmission","piezas":38,"ingreso":9652.0},{"parte":"Engine","piezas":36,"ingreso":21782.09},{"parte":"Lid/Gate","piezas":31,"ingreso":8086.0},{"parte":"Compressor","piezas":29,"ingreso":1382.0},{"parte":"Alternator","piezas":23,"ingreso":832.0},{"parte":"Rear Dead Axle (FWD)","piezas":23,"ingreso":8009.05}],"Caravan":[{"parte":"Wheel","piezas":123,"ingreso":7284.95},{"parte":"Engine","piezas":43,"ingreso":22294.18},{"parte":"Transmission","piezas":39,"ingreso":17189.0},{"parte":"Front Seat Belt","piezas":39,"ingreso":2425.0},{"parte":"Wheel Cover","piezas":36,"ingreso":594.0},{"parte":"Compressor","piezas":35,"ingreso":2493.0},{"parte":"Alternator","piezas":28,"ingreso":900.0},{"parte":"Starter Motor","piezas":25,"ingreso":687.0}],"Impala":[{"parte":"Wheel","piezas":127,"ingreso":8255.0},{"parte":"Hub","piezas":50,"ingreso":1624.49},{"parte":"Rocker Moulding","piezas":40,"ingreso":2012.0},{"parte":"Transmission","piezas":38,"ingreso":13584.0},{"parte":"Steering Gear/Box","piezas":34,"ingreso":1668.0},{"parte":"Engine","piezas":33,"ingreso":12264.0},{"parte":"Fuel Pump","piezas":28,"ingreso":949.0},{"parte":"Starter Motor","piezas":24,"ingreso":692.0}],"Malibu":[{"parte":"Wheel","piezas":168,"ingreso":12432.4},{"parte":"Engine","piezas":44,"ingreso":25088.0},{"parte":"Starter Motor","piezas":34,"ingreso":1161.0},{"parte":"Fuel Pump","piezas":33,"ingreso":1510.9},{"parte":"Compressor","piezas":29,"ingreso":1448.0},{"parte":"Transmission","piezas":28,"ingreso":9005.0},{"parte":"Alternator","piezas":25,"ingreso":937.0},{"parte":"Throttle Body","piezas":22,"ingreso":850.0}],"Accord":[{"parte":"Wheel","piezas":96,"ingreso":6197.0},{"parte":"Starter Motor","piezas":35,"ingreso":1244.0},{"parte":"Lid/Gate","piezas":33,"ingreso":13138.0},{"parte":"Engine","piezas":33,"ingreso":20642.18},{"parte":"Transmission","piezas":32,"ingreso":10780.0},{"parte":"Front Seat","piezas":30,"ingreso":3360.0},{"parte":"Engine Crossmember","piezas":30,"ingreso":3940.0},{"parte":"Compressor","piezas":30,"ingreso":1852.0}],"Trailblazer":[{"parte":"Wheel","piezas":65,"ingreso":3863.7},{"parte":"Carrier Assembly","piezas":44,"ingreso":6885.0},{"parte":"Transmission","piezas":31,"ingreso":8201.0},{"parte":"Rear Coil Spring","piezas":29,"ingreso":725.0},{"parte":"Chassis Brain Box","piezas":28,"ingreso":1215.0},{"parte":"Engine","piezas":26,"ingreso":13332.0},{"parte":"Steering Gear/Box","piezas":25,"ingreso":1530.0},{"parte":"Fan Clutch","piezas":25,"ingreso":1975.0}],"Ford F150 Pickup":[{"parte":"Wheel","piezas":71,"ingreso":4749.0},{"parte":"Alternator","piezas":27,"ingreso":725.0},{"parte":"Steering Gear/Box","piezas":27,"ingreso":2322.0},{"parte":"Transmission","piezas":26,"ingreso":8093.0},{"parte":"Compressor","piezas":25,"ingreso":1156.0},{"parte":"Starter Motor","piezas":25,"ingreso":577.0},{"parte":"Rear Axle Assembly","piezas":22,"ingreso":6510.0},{"parte":"Rear Drive Shaft","piezas":21,"ingreso":1895.0}],"Altima":[{"parte":"Wheel","piezas":90,"ingreso":5684.0},{"parte":"Compressor","piezas":33,"ingreso":1779.0},{"parte":"Wheel Cover","piezas":28,"ingreso":658.0},{"parte":"Alternator","piezas":26,"ingreso":1090.0},{"parte":"Transmission","piezas":26,"ingreso":11180.0},{"parte":"Engine","piezas":24,"ingreso":13203.0},{"parte":"Washer Bottle","piezas":23,"ingreso":870.0},{"parte":"Coil/Coil Pack","piezas":23,"ingreso":392.0}],"Sentra":[{"parte":"Wheel","piezas":132,"ingreso":11683.0},{"parte":"Wheel Cover","piezas":37,"ingreso":1150.0},{"parte":"Transmission","piezas":34,"ingreso":22982.0},{"parte":"Front Seat Belt","piezas":27,"ingreso":1705.0},{"parte":"Engine Crossmember","piezas":23,"ingreso":4565.0},{"parte":"Compressor","piezas":22,"ingreso":930.0},{"parte":"Lid/Gate","piezas":22,"ingreso":4330.0},{"parte":"Sun visor","piezas":21,"ingreso":873.4}],"Suburban 1500":[{"parte":"Wheel","piezas":49,"ingreso":2888.05},{"parte":"Transmission","piezas":24,"ingreso":11190.0},{"parte":"Chassis Brain Box","piezas":23,"ingreso":1265.0},{"parte":"Transfer Case","piezas":23,"ingreso":6415.0},{"parte":"Back Window","piezas":22,"ingreso":1755.0},{"parte":"Heat/AC Controller","piezas":22,"ingreso":1122.0},{"parte":"Anti-Lock Brake Part","piezas":21,"ingreso":1865.0},{"parte":"Steering Gear/Box","piezas":21,"ingreso":1007.0}],"Equinox":[{"parte":"Wheel","piezas":85,"ingreso":5885.0},{"parte":"Engine","piezas":37,"ingreso":45860.0},{"parte":"Starter Motor","piezas":29,"ingreso":521.0},{"parte":"Compressor","piezas":27,"ingreso":1350.0},{"parte":"Transmission","piezas":25,"ingreso":5314.0},{"parte":"Alternator","piezas":22,"ingreso":855.0},{"parte":"Chassis Brain Box","piezas":22,"ingreso":716.0},{"parte":"Wiper Trans.","piezas":22,"ingreso":927.0}],"Dodge 1500 Pickup":[{"parte":"Wheel","piezas":74,"ingreso":6286.0},{"parte":"Hub","piezas":24,"ingreso":1009.0},{"parte":"Front Seat","piezas":23,"ingreso":1855.0},{"parte":"Compressor","piezas":21,"ingreso":890.0},{"parte":"Rear Axle Assembly","piezas":18,"ingreso":8885.0},{"parte":"Engine","piezas":18,"ingreso":21976.5},{"parte":"Fuel Pump","piezas":17,"ingreso":795.0},{"parte":"Back Window","piezas":17,"ingreso":1815.0}],"Cruze":[{"parte":"Wheel","piezas":93,"ingreso":7024.85},{"parte":"Turbo-Supercharger","piezas":25,"ingreso":2595.0},{"parte":"Engine","piezas":24,"ingreso":14900.0},{"parte":"Compressor","piezas":22,"ingreso":855.0},{"parte":"Coil/Coil Pack","piezas":19,"ingreso":715.0},{"parte":"Front Seat Belt","piezas":18,"ingreso":1079.95},{"parte":"Rear Bumper","piezas":16,"ingreso":1995.0},{"parte":"Transmission","piezas":15,"ingreso":6030.0}],"Focus":[{"parte":"Wheel","piezas":77,"ingreso":4288.0},{"parte":"Starter Motor","piezas":30,"ingreso":931.0},{"parte":"Engine","piezas":24,"ingreso":8963.0},{"parte":"Chassis Brain Box","piezas":21,"ingreso":539.0},{"parte":"Alternator","piezas":18,"ingreso":604.0},{"parte":"Steering Gear/Box","piezas":17,"ingreso":880.0},{"parte":"Compressor","piezas":17,"ingreso":830.0},{"parte":"Transmission","piezas":16,"ingreso":7440.0}],"Odyssey":[{"parte":"Wheel","piezas":59,"ingreso":3720.29},{"parte":"Chassis Brain Box","piezas":22,"ingreso":730.0},{"parte":"Steering Pump","piezas":17,"ingreso":615.0},{"parte":"Compressor","piezas":17,"ingreso":890.0},{"parte":"Throttle Body","piezas":16,"ingreso":591.95},{"parte":"Coil/Coil Pack","piezas":16,"ingreso":251.0},{"parte":"Alternator","piezas":15,"ingreso":680.0},{"parte":"Transmission","piezas":15,"ingreso":9810.0}]};
 
 const fmtMoney = n => '$' + Math.round(n).toLocaleString('en-US');
 const fmtNum = n => Math.round(n).toLocaleString('en-US');
@@ -139,6 +166,28 @@ function renderBars(containerId, rows, labelField, valField, color){
 }
 renderBars('list-modelos', MODELOS, 'modelo', 'piezas', 'var(--brand)');
 renderBars('list-partes', PARTES, 'parte', 'piezas', 'var(--red)');
+
+// Tabla por año
+const tbody = document.getElementById('tabla-anios');
+Object.keys(POR_ANIO).sort().reverse().forEach(a => {
+  const d = POR_ANIO[a];
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${a}</td><td>${fmtNum(d.piezas)}</td><td>${fmtMoney(d.ingreso)}</td>`;
+  tbody.appendChild(tr);
+});
+
+// Selector de modelo
+const sel = document.getElementById('sel-modelo');
+Object.keys(PARTES_POR_MODELO).forEach(m => {
+  const opt = document.createElement('option');
+  opt.value = m; opt.textContent = m;
+  sel.appendChild(opt);
+});
+function renderModeloPartes(){
+  renderBars('list-modelo-partes', PARTES_POR_MODELO[sel.value], 'parte', 'piezas', 'var(--gold)');
+}
+sel.addEventListener('change', renderModeloPartes);
+renderModeloPartes();
 
 function renderTendencia(){
   const el = document.getElementById('chart-tendencia');
