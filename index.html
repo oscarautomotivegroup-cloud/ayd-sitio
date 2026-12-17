@@ -1284,13 +1284,36 @@ document.addEventListener('click', function(e){ if(e.target && e.target.id==='as
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('#chat').classList.contains('open') && !$('#det').open) closeChat(); });
 
 applyStatic(); fillSelects(); cbInit(); render(); routeFromHash();
-/* Tienda de Meta (Facebook/Instagram): el boton de comprar manda ?products=SKU:cantidad -> se abre esa pieza */
+/* Tienda de Meta (Facebook/Instagram): el boton de comprar manda ?products=SKU:cantidad,SKU:cantidad -> se muestra el pedido */
+function openOrder(entries){
+  var es = lang==='es', rows = [], total = 0, lines = [];
+  entries.forEach(function(e){
+    var it = byId(e.id); if(!it) return;
+    var sub = it.p*e.q; total += sub; lines.push(e.q+' x '+title(it)+' ('+kindName(it.k)+') - '+it.i+' - $'+it.p);
+    rows.push('<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(kindName(it.k))+
+      '<span class="meta">'+(es?'Stock: ':'Stock #: ')+esc(it.i)+' · '+(es?'Cantidad: ':'Qty: ')+e.q+'</span></div><div class="pr">$'+sub+'</div>'+
+      '<button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+(es?'Ver pieza':'View part')+'</button></div>');
+  });
+  if(!rows.length) return false;
+  var msg = (es?'Hola, quiero estas piezas:\n':'Hi, I want these parts:\n')+lines.join('\n')+'\n'+(es?'Total: $':'Total: $')+total+'\n'+(es?'¿Todavía las tienen?':'Are they still available?');
+  var dlg = $('#det');
+  dlg.innerHTML = '<div class="dl"><div class="txt"><button class="x" type="button" data-close aria-label="'+(es?'Cerrar':'Close')+'">×</button>'+
+    '<h2 id="detT">'+(es?'Tu pedido':'Your order')+'</h2><div class="stack">'+rows.join('')+'</div>'+
+    '<div class="big">'+(es?'Total: $':'Total: $')+total+'</div>'+
+    '<p class="note">'+(es?'Para comprar: llámanos o escríbenos y pasas a recoger en Milwaukee. Te confirmamos que la pieza sigue disponible.':'To buy: call or message us and pick up in Milwaukee. We will confirm the part is still available.')+'</p>'+
+    '<div class="go"><a class="btn ink" href="tel:'+CFG.TEL+'">'+(es?'Llamar ':'Call ')+CFG.TEL_TXT+'</a>'+
+    '<a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a></div></div></div>';
+  dlg.dataset.id = '';
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  return true;
+}
 (function(){
   try{
     var p = new URLSearchParams(location.search).get('products'); if(!p) return;
-    var id = decodeURIComponent(p).split(',')[0].split(':')[0].trim(); if(!id) return;
-    if(byId(id)){ goInventory('results'); openDetail(id); }
-    else { $('#q').value = id; $('#findForm').requestSubmit(); }
+    var entries = p.split(',').map(function(x){ var a = x.split(':'); return {id:(a[0]||'').trim(), q:Math.max(1, parseInt(a[1],10)||1)}; }).filter(function(e){ return e.id; });
+    if(!entries.length) return;
+    goInventory('results');
+    if(!openOrder(entries)){ $('#q').value = entries[0].id; $('#findForm').requestSubmit(); }
   }catch(e){}
 })();
 })();
