@@ -46,7 +46,7 @@
   // ---------------- datos ----------------
   AYD.items = [];
   AYD.load = function () {
-    return fetch('inventario.json').then(function (r) { return r.json(); }).then(function (d) {
+    return fetch('inventario.json?v=2').then(function (r) { return r.json(); }).then(function (d) {
       AYD.makes = d.makes; AYD.kinds = d.kinds; AYD.vins = d.vins || {}; AYD.wmi = d.wmi || {}; AYD.foto = d.foto; AYD.fecha = d.fecha;
       AYD.fitsRaw = d.fits;
       // compatibilidad por intercambio: "2014-2016 Honda Civic" -> {a,b,mk,md}
