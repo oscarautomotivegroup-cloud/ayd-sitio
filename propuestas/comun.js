@@ -47,7 +47,7 @@
   AYD.items = [];
   AYD.load = function () {
     return fetch('inventario.json').then(function (r) { return r.json(); }).then(function (d) {
-      AYD.makes = d.makes; AYD.kinds = d.kinds; AYD.foto = d.foto; AYD.fecha = d.fecha;
+      AYD.makes = d.makes; AYD.kinds = d.kinds; AYD.vins = d.vins || {}; AYD.wmi = d.wmi || {}; AYD.foto = d.foto; AYD.fecha = d.fecha;
       AYD.fitsRaw = d.fits;
       // compatibilidad por intercambio: "2014-2016 Honda Civic" -> {a,b,mk,md}
       AYD.fits = {};
@@ -140,7 +140,14 @@
         if (mk) AYD.modelsOf(mk).forEach(function (m) { if (!md && sameModel(m, r.Model)) md = m; });
         return { year: +r.ModelYear || y, make: mk, model: md, txt: [r.ModelYear || y, r.Make, r.Model, r.Trim].filter(Boolean).join(' ') };
       })
-      .catch(function () { return { year: y, make: '', model: '', txt: String(y) }; });
+      .then(function (r) { return r.make ? r : local(); }, local);
+    // Respaldo sin internet externo: carros que han pasado por el yonke (mismo VIN sin el digito 9) y fabricante por las 3 primeras letras.
+    function local() {
+      var k = vin.slice(0, 8) + vin.charAt(9), v = AYD.vins[k];
+      if (v) { var mk0 = AYD.makes[v[1]]; return { year: v[0], make: mk0, model: v[2], txt: v[0] + ' ' + mk0 + ' ' + v[2] }; }
+      var w = AYD.wmi[vin.slice(0, 3)], mk1 = w != null ? AYD.makes[w] : '';
+      return { year: y, make: mk1, model: '', txt: (y + ' ' + mk1).trim() };
+    }
   };
 
   // ---------------- mensajes ----------------
