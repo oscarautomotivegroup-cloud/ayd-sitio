@@ -150,6 +150,7 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
   <div class="card">
     <h2>¿Cómo han ido las ventas mes a mes?</h2>
     <div class="desc" id="chart-desc">Los últimos 15 meses. La línea sube cuando se vende más y baja cuando se vende menos.</div>
+    <div class="anio-btns" id="metrica-btns" style="margin-bottom:10px"></div>
     <div class="chart" id="chart-tendencia"></div>
   </div>
 
@@ -475,26 +476,29 @@ function renderPayback(){
 }
 renderPayback();
 
+let metricaTendencia = 'piezas';
 function renderTendencia(rows){
   const el = document.getElementById('chart-tendencia');
-  const W = el.clientWidth || 600, H = 220, M = {top:14,right:14,bottom:26,left:46};
+  const campo = metricaTendencia; // 'piezas' o 'ingreso'
+  const W = el.clientWidth || 600, H = 220, M = {top:14,right:14,bottom:26,left:54};
   const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
-  const maxY = Math.max(...rows.map(d=>d.piezas)) * 1.15;
+  const maxY = Math.max(...rows.map(d=>d[campo])) * 1.15;
   const x = i => (iw * i) / (rows.length - 1);
   const y = v => ih - (v / maxY) * ih;
-  const pathPts = rows.map((d,i) => `${x(i)},${y(d.piezas)}`).join(' L ');
+  const pathPts = rows.map((d,i) => `${x(i)},${y(d[campo])}`).join(' L ');
   const areaPts = `0,${ih} L ${pathPts} L ${iw},${ih} Z`;
   const ticksCount = 4;
   let ticksSvg = '';
   for(let t=0;t<=ticksCount;t++){
     const val = Math.round((maxY/ticksCount)*t);
     const yy = y(val);
-    ticksSvg += `<line class="gridline" x1="0" x2="${iw}" y1="${yy}" y2="${yy}"/><text x="-8" y="${yy+3}" text-anchor="end">${fmtNum(val)}</text>`;
+    const txt = campo === 'ingreso' ? fmtMoney(val) : fmtNum(val);
+    ticksSvg += `<line class="gridline" x1="0" x2="${iw}" y1="${yy}" y2="${yy}"/><text x="-8" y="${yy+3}" text-anchor="end">${txt}</text>`;
   }
   let labelsSvg = '';
   rows.forEach((d,i) => { if (i % 2 === 0 || i === rows.length-1) labelsSvg += `<text x="${x(i)}" y="${ih+18}" text-anchor="middle">${fmtMes(d.mes)}</text>`; });
   let dotsSvg = '';
-  rows.forEach((d,i) => { dotsSvg += `<circle class="dot" cx="${x(i)}" cy="${y(d.piezas)}" r="3.5" data-i="${i}"/>`; });
+  rows.forEach((d,i) => { dotsSvg += `<circle class="dot" cx="${x(i)}" cy="${y(d[campo])}" r="3.5" data-i="${i}"/>`; });
   el.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
     <g transform="translate(${M.left},${M.top})">
       ${ticksSvg}
@@ -510,6 +514,25 @@ function renderTendencia(rows){
     c.addEventListener('mouseleave', hideTip);
   });
 }
+
+// Botones para elegir si la grafica de tendencia muestra piezas o dinero
+const metricaBtnWrap = document.getElementById('metrica-btns');
+const OPCIONES_METRICA = [
+  {val:'piezas', label:'Por piezas vendidas'},
+  {val:'ingreso', label:'Por dinero ($)'}
+];
+OPCIONES_METRICA.forEach(o => {
+  const b = document.createElement('button');
+  b.textContent = o.label;
+  b.setAttribute('aria-pressed', o.val === metricaTendencia ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    metricaTendencia = o.val;
+    [...metricaBtnWrap.children].forEach((btn,i) => btn.setAttribute('aria-pressed', OPCIONES_METRICA[i].val === metricaTendencia ? 'true' : 'false'));
+    renderTendencia(datosVista().meses);
+  });
+  metricaBtnWrap.appendChild(b);
+});
+
 renderVista();
 const OPCIONES_VENTANA = [
   {val:'1', label:'Último 1 año', warn:'Ventana justa: todos los años de carro tuvieron la misma oportunidad (1 año) de venderse. Lo que ves aquí SÍ sirve para decidir qué comprar.'},
