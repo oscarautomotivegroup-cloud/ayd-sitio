@@ -133,12 +133,6 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
     </div>
   </div>
 
-  <div class="card">
-    <h2>Dónde está guardado</h2>
-    <div class="desc">Cuántas piezas hay en cada yarda o rack.</div>
-    <div id="list-ubicaciones"></div>
-  </div>
-
   <div class="foot">Datos sacados directo de Pinnacle el 16 de diciembre de 2026. "Valor del inventario" es la suma de los precios de lista — no es ganancia, ni lo que costó comprar los carros. 605 piezas están en otro estado (por ejemplo, apartadas o en revisión) y no se cuentan como "listas" ni "en rack".</div>
 
   <div class="section-title">Qué se ha vendido</div>
@@ -330,8 +324,6 @@ function renderBars(containerId, rows, labelField, valField, color, withTip){
 /* Inventario */
 renderBars('list-inv-modelos', INV_MODELOS, 'modelo', 'piezas', 'var(--brand)', true);
 renderBars('list-inv-partes', INV_PARTES, 'parte', 'piezas', 'var(--red)', true);
-renderBars('list-ubicaciones', UBICACIONES, 'ubicacion', 'piezas', 'var(--gold)', false);
-
 /* Ventas */
 let anioActivo = null; // null = historico completo
 
