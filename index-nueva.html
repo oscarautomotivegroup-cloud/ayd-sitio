@@ -313,7 +313,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .go.cts{margin-top:8px}
 .go .wa{background:#1f7a3d;border-color:var(--ink);color:#fff}
 .go .wa:hover{background:#17602f}
-.vinNote{margin:10px 0 0;padding:8px 12px;background:var(--tint);border-left:5px solid var(--brand);color:var(--ink);font-weight:600}
+.vinModels{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vinNote{margin:10px 0 0;padding:8px 12px;background:var(--tint);border-left:5px solid var(--brand);color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -1212,8 +1212,24 @@ function vinToQuery(q){
   if(exact) year = exact[0];
   if(!make){ note.hidden=false; note.textContent = es?'Del VIN sale el año '+year+', pero no pude saber la marca. Escribe marca y modelo, o pregúntale al asistente.':'The VIN says year '+year+', but I could not tell the make. Type make and model, or ask the assistant.'; return String(year); }
   var out = year+' '+make+(model?' '+model:'');
-  note.hidden=false; note.textContent = (es?'Tu vehículo (por el VIN): ':'Your vehicle (from the VIN): ')+out+(model?'':(es?'. Escribe el modelo para afinar la búsqueda.':'. Type the model to narrow the search.'));
-  $('#q').value = out; return out;
+  note.hidden=false; note.textContent = (es?'Tu vehículo (por el VIN): ':'Your vehicle (from the VIN): ')+out;
+  if(model){ $('#q').value = out; return out; }
+  /* solo año y marca: se ofrecen los modelos que hay en el yonke de ese año, para que el cliente escoja el suyo */
+  var cnt = {}; DATA.forEach(function(it){ if(it.mk===make && it.y1<=year && year<=(it.y2||it.y1) && it.md) cnt[it.md]=(cnt[it.md]||0)+1; });
+  var names = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; });
+  if(!names.length){
+    note.appendChild(document.createTextNode(es?'. Ahora no tenemos piezas de ese año. Pregúntanos, a veces las conseguimos.':'. We have no parts for that year right now. Ask us, we can often find them.'));
+    return '';
+  }
+  note.appendChild(document.createTextNode(es?'. ¿Cuál es tu modelo?':'. Which model is yours?'));
+  var row = document.createElement('div'); row.className='vinModels';
+  names.forEach(function(n){
+    var b = document.createElement('button'); b.type='button'; b.className='btn'; b.textContent = n+' ('+cnt[n]+')';
+    b.addEventListener('click', function(){ $('#q').value = year+' '+make+' '+n; $('#findForm').requestSubmit(); });
+    row.appendChild(b);
+  });
+  note.appendChild(row);
+  return '';
 }
 $('#findForm').addEventListener('submit', function(e){
   e.preventDefault(); var q = $('#q').value.trim(); if(!q) return;
