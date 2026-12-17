@@ -1284,6 +1284,15 @@ document.addEventListener('click', function(e){ if(e.target && e.target.id==='as
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && $('#chat').classList.contains('open') && !$('#det').open) closeChat(); });
 
 applyStatic(); fillSelects(); cbInit(); render(); routeFromHash();
+/* Tienda de Meta (Facebook/Instagram): el boton de comprar manda ?products=SKU:cantidad -> se abre esa pieza */
+(function(){
+  try{
+    var p = new URLSearchParams(location.search).get('products'); if(!p) return;
+    var id = decodeURIComponent(p).split(',')[0].split(':')[0].trim(); if(!id) return;
+    if(byId(id)){ goInventory('results'); openDetail(id); }
+    else { $('#q').value = id; $('#findForm').requestSubmit(); }
+  }catch(e){}
+})();
 })();
 </script>
 </body>
