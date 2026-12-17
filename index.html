@@ -308,6 +308,11 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .cb li.on,.cb li:hover{background:var(--tint)}
 .cb li.none{color:var(--steel);cursor:default}
 .cb li b{background:#fff3b0;font-weight:700}
+
+.go.cts{margin-top:8px}
+.go .wa{background:#1f7a3d;border-color:var(--ink);color:#fff}
+.go .wa:hover{background:#17602f}
+.vinModels{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.vinNote{margin:10px 0 0;padding:8px 12px;background:var(--tint);border-left:5px solid var(--brand);color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -424,11 +429,12 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 </section>
 
 <script src="config.js"></script>
+<script src="vin.js"></script>
 <script src="data.js"></script>
 <script>
 (function(){
 'use strict';
-var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/'}, window.AYD_CONFIG||{});
+var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/', WA:'14146431189', MSGR:'61597367429633'}, window.AYD_CONFIG||{});
 var DATA = window.INVENTARIO || [];
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -1018,6 +1024,12 @@ function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMak
 
 function syncSelects(){ $('#fYear').value = state.year||''; $('#makesYear').value = state.year||''; $('#fMake').value = state.make||''; $('#makesMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
+/* mensaje listo para WhatsApp / Messenger */
+function contactMsg(it){
+  var es = lang==='es', ic = (it.f||'').trim(), ok = /^[A-Z0-9]{3,8}$/i.test(ic);
+  return (es?'Hola, me interesa esta pieza: ':"Hi, I'm interested in this part: ")+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+
+    '\n'+(es?'Stock: ':'Stock #: ')+it.i+(ok?'\n'+(es?'Intercambio: ':'Interchange: ')+ic:'')+'\n'+(es?'Precio: ':'Price: ')+'$'+it.p+'\n'+(es?'¿Todavía la tienen?':'Is it still available?');
+}
 /* detalle */
 function openDetail(id){
   var it = byId(id); if(!it) return; var ty = t(), dlg = $('#det'), ph = it.im||[];
@@ -1028,7 +1040,8 @@ function openDetail(id){
     (detailTxt(it)?'<dt>'+esc(ty.det)+'</dt><dd>'+esc(detailTxt(it))+'</dd>':'')+
     (specsTxt(it)?'<dt>'+esc(ty.specs)+'</dt><dd>'+esc(specsTxt(it))+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
-    '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div></div></div>';
+    '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>'+
+    '<div class="go cts"><a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a><button class="btn msg" type="button" data-msgr="'+esc(it.i)+'">Messenger</button></div><p class="note" id="msgrNote" hidden></p></div></div>';
   dlg.dataset.id = it.i;
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 }
@@ -1149,8 +1162,12 @@ window.addEventListener('popstate', routeFromHash);
 
 /* ---------- eventos ---------- */
 document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav]'); if(!el) return;
-  if(el.hasAttribute('data-open')){ openDetail(el.getAttribute('data-open')); }
+  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav],[data-msgr]'); if(!el) return;
+  if(el.hasAttribute('data-msgr')){ var mi = byId(el.getAttribute('data-msgr')); if(mi){ var mt = contactMsg(mi), nt = $('#msgrNote');
+      try{ navigator.clipboard.writeText(mt).catch(function(){}); }catch(x){}
+      if(nt){ nt.hidden=false; nt.textContent = lang==='es' ? 'Mensaje copiado. Pégalo en Messenger.' : 'Message copied. Paste it in Messenger.'; }
+      window.open('https://m.me/'+CFG.MSGR,'_blank','noopener'); } }
+  else if(el.hasAttribute('data-open')){ openDetail(el.getAttribute('data-open')); }
   else if(el.hasAttribute('data-ask')){ var it = byId(el.getAttribute('data-ask')); if(it){ var d=$('#det'); if(d.open) d.close(); ask((lang==='es'?'¿Todavía tienen ':'Do you still have ')+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+'?'); } }
   else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); goInventory('results'); }
   else if(el.hasAttribute('data-make')){ state.make = el.getAttribute('data-make'); state.mf=''; state.mkey=''; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); goInventory('results'); }
@@ -1180,8 +1197,42 @@ $('#kinds').addEventListener('change', function(){ state.kind = this.value; stat
 $('#sort').addEventListener('change', function(){ state.sort = +this.value; render(); });
 $('#clear').addEventListener('click', function(){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=''; $('#q').value=''; resetShown(); syncSelects(); render(); });
 $('#moreBtn').addEventListener('click', function(){ state.shown += 24; render(); });
+/* VIN: si escriben 17 letras y numeros se lee el año y la marca (y el modelo si el carro ya paso por el yonke) */
+function vinToQuery(q){
+  var note = $('#vinNote'); if(!note){ note = document.createElement('p'); note.id='vinNote'; note.className='vinNote'; note.setAttribute('role','status'); $('#findForm').insertAdjacentElement('afterend', note); }
+  note.hidden = true;
+  var v = q.replace(/[\s-]/g,'').toUpperCase();
+  if(!/^[A-Z0-9]{17}$/.test(v) || !/\d/.test(v) || !/[A-Z]/.test(v)) return q;
+  var es = lang==='es';
+  if(/[IOQ]/.test(v)){ note.hidden=false; note.textContent = es?'Ese VIN no es válido (los VIN no llevan I, O ni Q). Revísalo.':"That VIN isn't valid (VINs have no I, O or Q). Check it."; return ''; }
+  var V = window.AYD_VIN || {wmi:{},vins:{}}, code = 'ABCDEFGHJKLMNPRSTVWXY123456789', i = code.indexOf(v.charAt(9));
+  if(i<0){ note.hidden=false; note.textContent = es?'Ese VIN no es válido. Revísalo.':"That VIN isn't valid. Check it."; return ''; }
+  var year = (/[A-Z]/.test(v.charAt(6)) ? 2010 : 1980) + i, exact = V.vins[v.slice(0,8)+v.charAt(9)], make = exact ? exact[1] : (V.wmi[v.slice(0,3)] || ''), model = exact ? exact[2] : '';
+  if(exact) year = exact[0];
+  if(!make){ note.hidden=false; note.textContent = es?'Del VIN sale el año '+year+', pero no pude saber la marca. Escribe marca y modelo, o pregúntale al asistente.':'The VIN says year '+year+', but I could not tell the make. Type make and model, or ask the assistant.'; return String(year); }
+  var out = year+' '+make+(model?' '+model:'');
+  note.hidden=false; note.textContent = (es?'Tu vehículo (por el VIN): ':'Your vehicle (from the VIN): ')+out;
+  if(model){ $('#q').value = out; return out; }
+  /* solo año y marca: se ofrecen los modelos que hay en el yonke de ese año, para que el cliente escoja el suyo */
+  var cnt = {}; DATA.forEach(function(it){ if(it.mk===make && it.y1<=year && year<=(it.y2||it.y1) && it.md) cnt[it.md]=(cnt[it.md]||0)+1; });
+  var names = Object.keys(cnt).sort(function(a,b){ return cnt[b]-cnt[a]; });
+  if(!names.length){
+    note.appendChild(document.createTextNode(es?'. Ahora no tenemos piezas de ese año. Pregúntanos, a veces las conseguimos.':'. We have no parts for that year right now. Ask us, we can often find them.'));
+    return '';
+  }
+  note.appendChild(document.createTextNode(es?'. ¿Cuál es tu modelo?':'. Which model is yours?'));
+  var row = document.createElement('div'); row.className='vinModels';
+  names.forEach(function(n){
+    var b = document.createElement('button'); b.type='button'; b.className='btn'; b.textContent = n+' ('+cnt[n]+')';
+    b.addEventListener('click', function(){ $('#q').value = year+' '+make+' '+n; $('#findForm').requestSubmit(); });
+    row.appendChild(b);
+  });
+  note.appendChild(row);
+  return '';
+}
 $('#findForm').addEventListener('submit', function(e){
   e.preventDefault(); var q = $('#q').value.trim(); if(!q) return;
+  q = vinToQuery(q); if(!q) return;
   if(findByStock(q).length){ state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=q; resetShown(); syncSelects(); render(); goInventory('results'); return; }
   var f = interpret(q);
   if(f.kind||f.make||f.mf||f.year){ applyFilters(f); }
