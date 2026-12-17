@@ -926,6 +926,7 @@ function applyStatic(){
   $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
   $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
   $('#foot').textContent = ty.foot;
+  (function(){ var a = document.createElement('a'); a.href = 'devoluciones.html'; a.textContent = lang==='es' ? 'Política de devoluciones' : 'Return policy'; a.style.cssText = 'color:#fff;margin-left:14px;text-decoration:underline'; $('#foot').appendChild(a); })();
   $('#chatT').textContent = ty.chatT; $('#chatIn').placeholder = ty.chatPh; $('#chatSend').textContent = ty.chatSend; $('#chatLbl').textContent = ty.chatLbl; $('#micChat').title = $('#micChat').setAttribute('aria-label', ty.micChat) || ty.micChat;
   $$('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang')===lang) });
   applyExtra();
