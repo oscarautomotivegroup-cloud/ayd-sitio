@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" class="notranslate" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
+<title>Propuesta A: Mostrador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="a.css">
+<style>
+  [hidden]{display:none!important}
+  body{font-family:Barlow,Arial,sans-serif;background:#E4E5E0;color:#1A1D1F}
+  .gutter{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  select{appearance:none;-webkit-appearance:none;background:#FAFAF7 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%231A1D1F" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 10px center/16px}
+  select:disabled{opacity:.5}
+  :focus-visible{outline:3px solid #1A1D1F;outline-offset:2px}
+  .sheet{transform:translateY(100%);transition:transform .22s ease-out}
+  .sheet.on{transform:none}
+  @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+  .snap{scroll-snap-type:x mandatory}.snap>*{scroll-snap-align:start}
+</style>
+</head>
+<body class="min-h-screen">
+
+<header class="bg-tinta text-papel">
+  <div class="gutter max-w-3xl mx-auto flex items-center gap-3 py-2">
+    <img src="../img/logo.png" alt="" class="w-9 h-9 rounded-full bg-white">
+    <div class="font-cond font-bold text-lg leading-none tracking-wide">A&amp;D TRUCK &amp; AUTO PARTS</div>
+    <div class="ml-auto flex items-center gap-2">
+      <button id="lang" class="font-cond font-bold text-sm border border-acero px-2 py-1">EN</button>
+      <a id="tel" class="font-cond font-bold text-sm bg-seguridad text-tinta px-3 py-1" href="tel:+14146431189">Llamar</a>
+    </div>
+  </div>
+</header>
+
+<section class="bg-seguridad border-b-4 border-tinta">
+  <div class="gutter max-w-3xl mx-auto py-4">
+    <h1 id="h1" class="font-cond font-extrabold text-[34px] leading-none uppercase mb-3">¿Qué pieza necesitas?</h1>
+    <form id="f" class="flex" role="search">
+      <label for="q" class="sr-only">Buscar</label>
+      <input id="q" class="flex-1 min-w-0 h-14 px-4 text-[17px] bg-papel border-2 border-tinta border-r-0" autocomplete="off" enterkeyhint="search">
+      <button class="h-14 px-5 bg-tinta text-seguridad font-cond font-bold text-xl uppercase" id="bq">Buscar</button>
+    </form>
+    <p id="ayuda" class="text-sm mt-2">También puedes pegar tu <b>VIN</b> o un <b>número de intercambio</b> en la misma caja.</p>
+  </div>
+</section>
+
+<main class="gutter max-w-3xl mx-auto pb-28">
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">
+    <select id="fy" class="h-12 px-3 pr-8 border-2 border-tinta text-[16px]"></select>
+    <select id="fm" class="h-12 px-3 pr-8 border-2 border-tinta text-[16px]"></select>
+    <select id="fd" class="h-12 px-3 pr-8 border-2 border-tinta text-[16px]"></select>
+    <select id="fk" class="h-12 px-3 pr-8 border-2 border-tinta text-[16px]"></select>
+  </div>
+  <div id="chips" class="flex flex-wrap gap-2 mt-3"></div>
+  <div class="flex items-baseline justify-between mt-4 mb-2">
+    <p id="cuenta" class="font-cond font-bold text-xl uppercase"></p>
+    <button id="limpiar" class="text-sm underline" hidden>Quitar filtros</button>
+  </div>
+  <ol id="lista" class="divide-y-2 divide-linea bg-papel border-2 border-tinta"></ol>
+  <button id="mas" class="w-full h-12 mt-3 border-2 border-tinta font-cond font-bold text-lg uppercase bg-papel" hidden>Ver más</button>
+
+  <footer class="mt-10 text-sm text-acero leading-relaxed">
+    <p class="font-cond font-bold text-tinta text-lg uppercase">A&amp;D Truck &amp; Auto Parts</p>
+    <p>450 S 11th St, Milwaukee, WI 53204</p>
+    <p id="horario">Lun a Vie 8:30 a 5:00</p>
+    <p>(414) 643-1189</p>
+  </footer>
+</main>
+
+<div id="velo" class="fixed inset-0 bg-tinta/60 z-30" hidden></div>
+<section id="sheet" class="sheet fixed inset-x-0 bottom-0 z-40 bg-papel border-t-4 border-tinta max-h-[92vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dt" hidden></section>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 bg-tinta text-papel px-4 py-3 text-sm" hidden></div>
+
+<script src="comun.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)}, t=AYD.t, esc=AYD.esc;
+  var st={q:'',year:0,make:'',model:'',kind:'',inter:'',vin:''}, res=[], shown=0;
+
+  function toast(m){var e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(function(){e.hidden=true},2600)}
+  function opts(sel,first,list,val){sel.innerHTML='<option value="">'+esc(first)+'</option>'+list.map(function(x){var v=x.v!=null?x.v:x;var l=x.l!=null?x.l:x;return '<option value="'+esc(v)+'"'+(String(v)===String(val)?' selected':'')+'>'+esc(l)+'</option>'}).join('')}
+  function filtros(){
+    opts($('#fy'),t('anio'),AYD.years(),st.year||'');
+    opts($('#fm'),t('marca'),AYD.makes,st.make);
+    opts($('#fd'),t('modelo'),st.make?AYD.modelsOf(st.make):[],st.model); $('#fd').disabled=!st.make;
+    opts($('#fk'),t('pieza'),AYD.kindList().map(function(k){return{v:k.k,l:k.name}}),st.kind);
+  }
+  function textos(){
+    document.documentElement.lang=AYD.lang;
+    $('#h1').textContent=AYD.lang==='en'?'What part do you need?':'¿Qué pieza necesitas?';
+    $('#q').placeholder=t('ph'); $('#bq').textContent=t('buscar'); $('#tel').textContent=t('tel');
+    $('#ayuda').innerHTML=AYD.lang==='en'?'You can also paste your <b>VIN</b> or an <b>interchange number</b> in the same box.':'También puedes pegar tu <b>VIN</b> o un <b>número de intercambio</b> en la misma caja.';
+    $('#lang').textContent=AYD.lang==='en'?'ES':'EN'; $('#limpiar').textContent=t('limpiar'); $('#mas').textContent=t('mas'); $('#horario').textContent=t('horario');
+  }
+  function chips(){
+    var c=[];
+    if(st.vin) c.push(['vin','VIN '+st.vin]);
+    if(st.inter) c.push(['inter',t('inter')+': '+st.inter]);
+    $('#chips').innerHTML=c.map(function(x){return '<button data-x="'+x[0]+'" class="font-cond font-bold uppercase text-sm bg-tinta text-seguridad px-3 py-1">'+esc(x[1])+' &times;</button>'}).join('');
+    $('#limpiar').hidden=!(st.q||st.year||st.make||st.kind||st.inter);
+  }
+  function lado(it){return it.s==='L'?t('izq'):it.s==='R'?t('der'):''}
+  function fila(it){
+    var img=AYD.img(it,1), f=AYD.fitsOf(it).length;
+    return '<li class="flex gap-3 p-3">'+
+      '<button data-ver="'+esc(it.i)+'" class="shrink-0 w-24 h-24 bg-concreto overflow-hidden" aria-label="'+t('verPieza')+'">'+(img?'<img loading="lazy" src="'+img+'" alt="" class="w-full h-full object-cover">':'')+'</button>'+
+      '<div class="min-w-0 flex-1">'+
+        '<button data-ver="'+esc(it.i)+'" class="text-left font-semibold leading-snug">'+esc(it.t)+'</button>'+
+        '<p class="text-xs text-acero mt-1">'+[lado(it), it.mi?'Interchange '+esc(it.mi):'', f?f+' '+t('compatibles'):''].filter(Boolean).join(' &nbsp;/&nbsp; ')+'</p>'+
+        '<div class="font-cond font-extrabold text-[28px] leading-none mt-2">'+AYD.money(it.p)+'</div>'+
+        '<div class="grid grid-cols-2 gap-2 mt-2">'+
+          '<a href="'+AYD.linkWA(it)+'" target="_blank" rel="noopener" class="h-10 grid place-items-center bg-[#1F8A4C] text-white font-cond font-bold uppercase">'+t('wa')+'</a>'+
+          '<button data-ms="'+esc(it.i)+'" class="h-10 bg-tinta text-papel font-cond font-bold uppercase">'+t('ms')+'</button>'+
+        '</div>'+
+      '</div></li>';
+  }
+  function pintar(){
+    var n=res.length;
+    $('#cuenta').textContent=n.toLocaleString('en-US')+' '+t('res');
+    if(!n){$('#lista').innerHTML='<li class="p-6 text-center">'+t('sin')+'<div class="mt-3"><a class="underline font-semibold" href="https://wa.me/'+AYD.WHATSAPP+'">'+t('wa')+'</a> &nbsp; <a class="underline font-semibold" href="tel:'+AYD.TEL+'">'+AYD.TEL_TXT+'</a></div></li>';$('#mas').hidden=true;return}
+    $('#lista').innerHTML=res.slice(0,shown).map(fila).join('');
+    $('#mas').hidden=shown>=n;
+  }
+  function correr(){res=AYD.buscar(st);shown=30;chips();pintar()}
+  function porId(id){return AYD.items.find(function(x){return x.i===id})}
+
+  function abrir(it){
+    var imgs=AYD.imgs(it), f=AYD.fitsOf(it);
+    $('#sheet').innerHTML='<div class="gutter max-w-3xl mx-auto py-4">'+
+      '<div class="flex items-start gap-3"><h2 id="dt" class="font-cond font-bold text-2xl leading-tight uppercase flex-1">'+esc(it.t)+'</h2><button id="x" class="font-cond font-bold uppercase border-2 border-tinta px-3 py-1">'+t('cerrar')+'</button></div>'+
+      (imgs.length?'<div class="snap flex overflow-x-auto gap-2 mt-3 -mx-1 px-1">'+imgs.map(function(s){return '<img loading="lazy" src="'+s+'" alt="" class="h-56 w-auto max-w-none bg-concreto">'}).join('')+'</div>'+(AYD.esFotoCarro(it)?'<p class="text-xs text-acero mt-1">'+t('fotoCarro')+'</p>':''):'')+
+      '<div class="flex items-end justify-between mt-3"><span class="font-cond font-extrabold text-5xl leading-none">'+AYD.money(it.p)+'</span><span class="text-sm text-acero text-right">'+t('parte')+'<br><b class="text-tinta">'+esc(it.i)+'</b></span></div>'+
+      (it.rc?'<p class="text-sm mt-2">'+t('millas')+': '+esc(it.rc)+'</p>':'')+
+      (it.mi?'<p class="text-sm mt-1">Interchange: <b>'+esc(it.mi)+'</b></p>':'')+
+      (f.length?'<h3 class="font-cond font-bold uppercase mt-4">'+t('le')+'</h3><ul class="text-sm mt-1 columns-2 gap-4">'+f.map(function(x){return '<li>'+esc(x.txt)+'</li>'}).join('')+'</ul>':'')+
+      '<div class="grid grid-cols-2 gap-2 mt-5 pb-[max(12px,env(safe-area-inset-bottom))]">'+
+        '<a href="'+AYD.linkWA(it)+'" target="_blank" rel="noopener" class="h-14 grid place-items-center bg-[#1F8A4C] text-white font-cond font-bold text-xl uppercase">'+t('wa')+'</a>'+
+        '<button data-ms="'+esc(it.i)+'" class="h-14 bg-tinta text-papel font-cond font-bold text-xl uppercase">'+t('ms')+'</button>'+
+        '<a href="tel:'+AYD.TEL+'" class="col-span-2 h-12 grid place-items-center border-2 border-tinta font-cond font-bold text-lg uppercase">'+t('tel')+' '+AYD.TEL_TXT+'</a>'+
+      '</div></div>';
+    $('#velo').hidden=false; var s=$('#sheet'); s.hidden=false; requestAnimationFrame(function(){s.classList.add('on')}); $('#x').focus();
+  }
+  function cerrar(){var s=$('#sheet');s.classList.remove('on');$('#velo').hidden=true;setTimeout(function(){s.hidden=true},230)}
+
+  document.addEventListener('click',function(e){
+    var v=e.target.closest('[data-ver]'); if(v){abrir(porId(v.getAttribute('data-ver')));return}
+    var m=e.target.closest('[data-ms]'); if(m){AYD.abrirMessenger(porId(m.getAttribute('data-ms')),toast);return}
+    var c=e.target.closest('[data-x]'); if(c){var k=c.getAttribute('data-x'); if(k==='vin'){st.vin='';st.year=0;st.make='';st.model=''} else st.inter=''; filtros();correr();return}
+    if(e.target.id==='x'||e.target.id==='velo') cerrar();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+  $('#f').addEventListener('submit',function(e){
+    e.preventDefault(); var q=$('#q').value.trim(), tipo=AYD.tipoTexto(q);
+    if(tipo==='vin'){ $('#cuenta').textContent=t('decod'); AYD.vin(q).then(function(v){st.vin=v.txt;st.year=v.year;st.make=v.make;st.model=v.model;st.q='';$('#q').value='';filtros();correr()}); return }
+    if(tipo==='inter'){ st.inter=q.toUpperCase(); st.q=''; $('#q').value=''; }
+    else st.q=q;
+    correr();
+  });
+  $('#fy').onchange=function(){st.year=+this.value||0;correr()};
+  $('#fm').onchange=function(){st.make=this.value;st.model='';filtros();correr()};
+  $('#fd').onchange=function(){st.model=this.value;correr()};
+  $('#fk').onchange=function(){st.kind=this.value;correr()};
+  $('#mas').onclick=function(){shown+=30;pintar()};
+  $('#limpiar').onclick=function(){st={q:'',year:0,make:'',model:'',kind:'',inter:'',vin:''};$('#q').value='';filtros();correr()};
+  $('#lang').onclick=function(){AYD.setLang(AYD.lang==='en'?'es':'en');textos();filtros();pintar()};
+
+  textos(); $('#cuenta').textContent=t('cargando');
+  AYD.load().then(function(){filtros();correr()});
+})();
+</script>
+</body>
+</html>
