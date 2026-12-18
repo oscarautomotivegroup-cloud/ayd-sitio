@@ -1289,8 +1289,8 @@ function openOrder(entries){
   var es = lang==='es', rows = [], total = 0, lines = [];
   entries.forEach(function(e){
     var it = byId(e.id); if(!it) return;
-    var sub = it.p*e.q; total += sub; lines.push(e.q+' x '+title(it)+' ('+kindName(it.k)+') - '+it.i+' - $'+it.p);
-    rows.push('<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(kindName(it.k))+
+    var sub = it.p*e.q; total += sub; lines.push(e.q+' x '+it.t+' - '+it.i+' - $'+it.p);
+    rows.push('<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(it.t)+'</b>'+
       '<span class="meta">'+(es?'Stock: ':'Stock #: ')+esc(it.i)+' · $'+it.p+(es?' c/u × ':' each × ')+e.q+'</span></div><div class="pr">$'+sub+'</div>'+
       '<button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+(es?'Ver pieza':'View part')+'</button></div>');
   });
