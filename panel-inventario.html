@@ -91,7 +91,7 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
   <div class="head">
     <h1>Panel interno</h1>
     <p>Tres cosas aquí: qué tenemos AHORITA en el yonke, qué se ha vendido desde 2009 hasta hoy, y recomendaciones de qué conviene comprar. Todo sale directo de Pinnacle.</p>
-    <div class="leyenda" id="leyenda"><span class="dot"></span><span id="leyenda-texto">Actualizado el 17 de diciembre de 2026</span></div>
+    <div class="leyenda" id="leyenda"><span class="dot"></span><span id="leyenda-texto">Actualizado el 18 de diciembre de 2026</span></div>
   </div>
 
   <div class="section-title">Recomendaciones</div>
@@ -114,10 +114,10 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
   <div class="section-sub">Inventario actual — piezas que todavía están aquí, esperando venderse.</div>
 
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Piezas en inventario</div><div class="val">15,887</div></div>
-    <div class="kpi"><div class="lbl">Valor del inventario</div><div class="val">$1,434,951</div><div class="sub">suma de los precios de lista</div></div>
-    <div class="kpi"><div class="lbl">Listas para vender (en Yarda)</div><div class="val">12,305</div><div class="sub">77% del inventario — entre más alto, más vendemos</div></div>
-    <div class="kpi"><div class="lbl">En rack / preparación</div><div class="val">2,977</div></div>
+    <div class="kpi"><div class="lbl">Piezas en inventario</div><div class="val">15,231</div></div>
+    <div class="kpi"><div class="lbl">Valor del inventario</div><div class="val">$1,428,386</div><div class="sub">suma de los precios de lista</div></div>
+    <div class="kpi"><div class="lbl">Listas para vender (en Yarda)</div><div class="val">11,698</div><div class="sub">77% del inventario — entre más alto, más vendemos</div></div>
+    <div class="kpi"><div class="lbl">En rack / preparación</div><div class="val">2,937</div></div>
   </div>
 
   <div class="grid2">
@@ -133,7 +133,7 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
     </div>
   </div>
 
-  <div class="foot">Datos sacados directo de Pinnacle el 17 de diciembre de 2026. "Valor del inventario" es la suma de los precios de lista — no es ganancia, ni lo que costó comprar los carros. 605 piezas están en otro estado (por ejemplo, apartadas o en revisión) y no se cuentan como "listas" ni "en rack".</div>
+  <div class="foot">Datos sacados directo de Pinnacle el 18 de diciembre de 2026. "Valor del inventario" es la suma de los precios de lista — no es ganancia, ni lo que costó comprar los carros. 596 piezas están en otro estado (por ejemplo, apartadas o en revisión) y no se cuentan como "listas" ni "en rack".</div>
 
   <div class="section-title">Qué se ha vendido</div>
   <div class="section-sub">Elige un año para ver ese año solo (mes por mes), o deja "Todo" para ver el historial completo desde 2009.</div>
@@ -202,7 +202,7 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
     <div id="list-anio-vehiculo"></div>
   </div>
 
-  <div class="foot">Estos números de ventas salen de las facturas reales del yonke, no son impuestos ni garantías, solo piezas vendidas. Actualizado el 17 de diciembre de 2026. (Las llantas o rines que se vendieron sin tener registrado a qué carro pertenecían no se cuentan en los rankings por modelo, pero sí en el total general.)</div>
+  <div class="foot">Estos números de ventas salen de las facturas reales del yonke, no son impuestos ni garantías, solo piezas vendidas. Actualizado el 18 de diciembre de 2026. (Las llantas o rines que se vendieron sin tener registrado a qué carro pertenecían no se cuentan en los rankings por modelo, pero sí en el total general.)</div>
 
   <div class="section-title">Ganancia real por carro</div>
   <div class="section-sub">Esto es distinto a todo lo de arriba: ahí veíamos cuánto se VENDIÓ en piezas. Aquí además restamos cuánto COSTÓ comprar el carro (precio de subasta + grúa + comisión + otros gastos), para ver si de verdad dejó ganancia o no.</div>
@@ -268,9 +268,9 @@ table.ganancia td.pos{color:var(--brand-d);font-weight:700}
 
 <script>
 /* ===== Inventario actual ===== */
-const INV_MODELOS = [{"modelo":"Jeep Cherokee","piezas":483,"valor":46466.0},{"modelo":"Nissan Sentra","piezas":425,"valor":36748.0},{"modelo":"Nissan Altima","piezas":389,"valor":40105.0},{"modelo":"Ford F150","piezas":373,"valor":31998.0},{"modelo":"Acura Mdx","piezas":349,"valor":27831.0},{"modelo":"Ford Fusion","piezas":311,"valor":23482.0},{"modelo":"Chevrolet Equinox","piezas":305,"valor":23737.0},{"modelo":"Ford Escape","piezas":304,"valor":24997.0},{"modelo":"Ford Edge","piezas":299,"valor":27100.0},{"modelo":"Chevrolet Impala","piezas":298,"valor":22235.0},{"modelo":"Gmc Terrain","piezas":296,"valor":25768.0},{"modelo":"Cadillac Srx","piezas":294,"valor":24165.0},{"modelo":"Honda Civic","piezas":291,"valor":28335.0},{"modelo":"Honda Pilot","piezas":287,"valor":23827.0},{"modelo":"Chevrolet Cruze","piezas":270,"valor":18702.0}];
-const INV_PARTES = [{"parte":"Chassis Brain Box","piezas":736,"valor":49278.0},{"parte":"Lower Control Arm","piezas":734,"valor":42202.0},{"parte":"Caliper","piezas":499,"valor":21108.0},{"parte":"Air Bag","piezas":459,"valor":34111.0},{"parte":"Wnd Regulator","piezas":393,"valor":24168.0},{"parte":"Wheel","piezas":355,"valor":25009.0},{"parte":"Door Window","piezas":355,"valor":22555.0},{"parte":"Coil/Coil Pack","piezas":329,"valor":8756.0},{"parte":"Console Front","piezas":303,"valor":22751.0},{"parte":"Axle Shaft","piezas":302,"valor":18319.0},{"parte":"Taillight","piezas":263,"valor":19773.0},{"parte":"A/V Equipment","piezas":259,"valor":21433.0},{"parte":"Seat Belt","piezas":245,"valor":14945.0},{"parte":"Sunvisor","piezas":237,"valor":10428.0},{"parte":"Rocker&Post","piezas":236,"valor":74470.0}];
-const UBICACIONES = [{"ubicacion":"YARD N","piezas":5955},{"ubicacion":"RACK","piezas":2605},{"ubicacion":"YARD A","piezas":1505},{"ubicacion":"YARD 3","piezas":751},{"ubicacion":"YARD 4","piezas":675},{"ubicacion":"YARD 5","piezas":528},{"ubicacion":"YARD 7","piezas":467},{"ubicacion":"YARD 11","piezas":443},{"ubicacion":"YARD 9","piezas":432},{"ubicacion":"YARD 12","piezas":415},{"ubicacion":"YARD 2","piezas":398},{"ubicacion":"YARD 10","piezas":396},{"ubicacion":"YARD 6","piezas":362},{"ubicacion":"YARD 13","piezas":276},{"ubicacion":"YARD 8","piezas":248}];
+const INV_MODELOS = [{"modelo":"Jeep Cherokee","piezas":465,"valor":46371.0},{"modelo":"Nissan Sentra","piezas":409,"valor":36745.0},{"modelo":"Nissan Altima","piezas":373,"valor":40101.0},{"modelo":"Ford F150","piezas":354,"valor":31987.0},{"modelo":"Acura Mdx","piezas":335,"valor":27824.0},{"modelo":"Ford Fusion","piezas":305,"valor":23482.0},{"modelo":"Chevrolet Equinox","piezas":296,"valor":23647.0},{"modelo":"Ford Escape","piezas":291,"valor":24944.0},{"modelo":"Ford Edge","piezas":289,"valor":27088.0},{"modelo":"Gmc Terrain","piezas":288,"valor":25741.0},{"modelo":"Chevrolet Impala","piezas":287,"valor":22216.0},{"modelo":"Cadillac Srx","piezas":286,"valor":24162.0},{"modelo":"Honda Civic","piezas":280,"valor":28318.0},{"modelo":"Honda Pilot","piezas":277,"valor":23822.0},{"modelo":"Chevrolet Cruze","piezas":263,"valor":18701.0}];
+const INV_PARTES = [{"parte":"Chassis Brain Box","piezas":733,"valor":49114.0},{"parte":"Lower Control Arm","piezas":732,"valor":42102.0},{"parte":"Caliper","piezas":495,"valor":20968.0},{"parte":"Air Bag","piezas":456,"valor":34011.0},{"parte":"Wnd Regulator","piezas":388,"valor":23973.0},{"parte":"Door Window","piezas":350,"valor":22330.0},{"parte":"Wheel","piezas":349,"valor":24849.0},{"parte":"Coil/Coil Pack","piezas":325,"valor":8656.0},{"parte":"Axle Shaft","piezas":301,"valor":18259.0},{"parte":"Console Front","piezas":299,"valor":22686.0},{"parte":"Taillight","piezas":262,"valor":19758.0},{"parte":"A/V Equipment","piezas":256,"valor":21323.0},{"parte":"Seat Belt","piezas":241,"valor":14725.0},{"parte":"Rocker&Post","piezas":236,"valor":74470.0},{"parte":"Sunvisor","piezas":235,"valor":10358.0}];
+const UBICACIONES = [{"ubicacion":"YARD N","piezas":5656},{"ubicacion":"RACK","piezas":2574},{"ubicacion":"YARD A","piezas":1431},{"ubicacion":"YARD 3","piezas":727},{"ubicacion":"YARD 4","piezas":642},{"ubicacion":"YARD 5","piezas":509},{"ubicacion":"YARD 7","piezas":441},{"ubicacion":"YARD 11","piezas":431},{"ubicacion":"YARD 9","piezas":409},{"ubicacion":"YARD 12","piezas":398},{"ubicacion":"YARD 2","piezas":382},{"ubicacion":"YARD 10","piezas":373},{"ubicacion":"YARD 6","piezas":346},{"ubicacion":"YARD 13","piezas":256},{"ubicacion":"YARD 8","piezas":236}];
 
 /* ===== Historial de ventas ===== */
 const RESUMEN = {"total_piezas":74641,"total_ingreso":7161677.34,"rango_inicio":"2009-09-24","rango_fin":"2026-12-15","ticket_promedio":95.95};
