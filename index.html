@@ -208,6 +208,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .m.me{background:var(--tint);align-self:flex-end}
 .m.typing{color:var(--steel)}
 .mini{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);padding:6px;max-width:100%}
+.cline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.cline .clab{font-weight:700;flex-basis:100%}.foot .cline .clab{color:#fff}.foot .cline{padding-top:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(96px,env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 14px;z-index:70;max-width:90vw;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .mini .acts{display:flex;flex-direction:column;gap:4px;flex:none}
 .carmore{margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
 .carmore h3{margin:0 0 8px;font-size:15px}
@@ -358,12 +360,14 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
       </div>
       <p class="askline" id="askline"></p>
       <div class="pills" id="findPills"></div>
+      <div class="cline" id="cHero"></div>
      </div>
      <div class="panel panel-sell" id="sell">
       <h2 id="sellT"></h2>
       <p id="sellP"></p>
       <ul class="sellreq" id="sellReq"></ul>
       <a class="pill pill-cta" id="sellBtn" href="tel:+14146431189"></a>
+      <div class="cline" id="cSell"></div>
      </div>
     </div>
   </section>
@@ -417,7 +421,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
   </div>
 </section>
 <div class="foottag"><div class="wrap"><b id="footTag"></b></div></div>
-<footer class="foot"><div class="wrap" id="foot"></div></footer>
+<footer class="foot"><div class="wrap"><div id="foot"></div><div class="cline" id="cFoot"></div></div></footer>
 
 <dialog id="det" aria-labelledby="detT"></dialog>
 
@@ -440,7 +444,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <script>
 (function(){
 'use strict';
-var CFG = Object.assign({CHAT_URL:'', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/', WA:'14143964982', MSGR:'61597367429633'}, window.AYD_CONFIG||{});
+var CFG = Object.assign({CHAT_URL:'', SMS:'+14143964982', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/', WA:'14143964982', MSGR:'61597367429633'}, window.AYD_CONFIG||{});
 var DATA = window.INVENTARIO || [];
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -919,7 +923,7 @@ function applyExtra(){
 function applyStatic(){
   var ty = t(); document.documentElement.lang = lang;
   $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
-  $('#comeT').textContent = ty.comeT;
+  $('#comeT').textContent = ty.comeT; renderContacts();
   $('#lYear').textContent = ty.year; $('#lMake').textContent = ty.make; $('#lModel').textContent = ty.model; $('#lKind').textContent = ty.kind;
   $('#lMakesYear').textContent = ty.year; $('#lMakesMake').textContent = ty.make; $('#lMakesModel').textContent = ty.model;
   $('#lKinds').textContent = ty.kind;
@@ -969,7 +973,7 @@ function render(){
   g.innerHTML = banner + shownList.slice(0,state.shown).map(card).join('');
   var rest = shownN - state.shown; $('#moreBtn').hidden = rest<=0; $('#moreBtn').textContent = ty.more(Math.max(rest,0));
   var em = $('#empty'); em.hidden = shownN>0;
-  if(shownN===0) em.innerHTML = '<h3>'+esc(ty.emptyT)+'</h3><p>'+esc(ty.emptyP)+'</p><div class="row"><button class="btn ink" type="button" data-open-chat="1">'+esc(ty.askBtn)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>';
+  if(shownN===0) em.innerHTML = '<h3>'+esc(ty.emptyT)+'</h3><p>'+esc(ty.emptyP)+'</p><div class="row"><button class="btn ink" type="button" data-open-chat="1">'+esc(ty.askBtn)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div><div class="cline">'+cButtons(genMsg(qText(filt())),true)+'</div>';
 }
 function hasFilter(){ return state.size||state.year||state.make||state.mf||state.kind||state.side||state.heated||state.blind||state.text; }
 function resetShown(){ state.shown = 24; }
@@ -1031,6 +1035,19 @@ function cbInit(){ cbMake('#fMake','#lMake'); cbMake('#fModel','#lModel'); cbMak
 
 function syncSelects(){ $('#fYear').value = state.year||''; $('#makesYear').value = state.year||''; $('#fMake').value = state.make||''; $('#makesMake').value = state.make||''; fillModels(); $('#fKind').value = state.kind||''; $('#kinds').value = state.kind||''; if(typeof cbSync==='function') cbSync(); }
 
+/* botones de contacto: WhatsApp, Messenger, SMS */
+function genMsg(topic){ var es = lang==='es'; return topic ? (es?'Hola, busco: ':'Hi, I am looking for: ')+topic : (es?'Hola, quiero información sobre una pieza.':'Hi, I would like information about a part.'); }
+function cButtons(msg, small){ var m = encodeURIComponent(msg), sm = small?' small':'';
+  return '<a class="btn wa'+sm+'" href="https://wa.me/'+CFG.WA+'?text='+m+'" target="_blank" rel="noopener">WhatsApp</a>'+
+    '<button class="btn msg'+sm+'" type="button" data-msgrm="'+esc(msg)+'">Messenger</button>'+
+    '<a class="btn line'+sm+'" href="sms:'+CFG.SMS+'?&body='+m+'">SMS</a>'; }
+function renderContacts(){
+  var es = lang==='es';
+  var h = $('#cHero'); if(h) h.innerHTML = '<span class="clab">'+(es?'¿Prefieres escribirnos?':'Prefer to message us?')+'</span>'+cButtons(genMsg(''),true)+'<a class="btn small" href="tel:'+CFG.TEL+'">'+(es?'Llamar':'Call')+'</a>';
+  var sl = $('#cSell'); if(sl) sl.innerHTML = '<span class="clab">'+(es?'Mándanos los datos de tu carro:':'Send us your vehicle details:')+'</span>'+cButtons(es?'Hola, quiero vender mi carro. Es un (año, marca, modelo):':'Hi, I want to sell my car. It is a (year, make, model):',true);
+  var f = $('#cFoot'); if(f) f.innerHTML = '<span class="clab">'+(es?'Escríbenos:':'Message us:')+'</span>'+cButtons(genMsg(''),true)+'<a class="btn small" href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
+}
+function toast(txt){ var d = document.createElement('div'); d.className = 'toast'; d.textContent = txt; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 4500); }
 /* mensaje listo para WhatsApp / Messenger */
 function contactMsg(it){
   var es = lang==='es', ic = (it.f||'').trim(), ok = /^[A-Z0-9]{3,8}$/i.test(ic) && !/^\d+$/.test(ic);
@@ -1054,7 +1071,7 @@ function openDetail(id){
     (specsTxt(it)?'<dt>'+esc(ty.specs)+'</dt><dd>'+esc(specsTxt(it))+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>'+
-    '<div class="go cts"><a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a><button class="btn msg" type="button" data-msgr="'+esc(it.i)+'">Messenger</button></div><p class="note" id="msgrNote" hidden></p>'+relatedBlock(it)+'</div></div>';
+    '<div class="go cts"><a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a><button class="btn msg" type="button" data-msgr="'+esc(it.i)+'">Messenger</button><a class="btn line" href="sms:'+CFG.SMS+'?&body='+encodeURIComponent(contactMsg(it))+'">SMS</a></div><p class="note" id="msgrNote" hidden></p>'+relatedBlock(it)+'</div></div>';
   dlg.dataset.id = it.i;
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 }
@@ -1075,7 +1092,7 @@ function miniCards(list){
 }
 function contactRow(msg){
   var body = encodeURIComponent(msg||'');
-  return '<div class="sugs"><a class="btn small" href="tel:'+CFG.TEL+'">'+esc(t().callBtn)+'</a><a class="btn line small" href="sms:'+CFG.TEL+'?&body='+body+'">'+esc(t().sms)+'</a></div>';
+  return '<div class="sugs">'+cButtons(msg||genMsg(''),true)+'<a class="btn ink small" href="tel:'+CFG.TEL+'">'+esc(t().callBtn)+'</a></div>';
 }
 function replyLang(msg){
   var n = norm(msg);
@@ -1164,6 +1181,7 @@ function botSay(ans, msg){
     if(ans.fitsNote){ say(ty.fitIntro); say(miniCards(ans.fitsNote)); }
     if(ans.more>3 && ans.f){ var b = document.createElement('div'); b.className='sugs'; b.innerHTML='<button class="btn ink small" type="button">'+esc(ty.showAll(ans.more))+'</button>'; b.firstChild.addEventListener('click',function(){ applyFilters(ans.f); closeChat(); $('#resultados').scrollIntoView({behavior:'smooth'}); }); var wrap = document.createElement('div'); wrap.className='m bot'; wrap.style.cssText='border:0;padding:0;background:none'; wrap.appendChild(b); $('#msgs').appendChild(wrap); }
     if(ans.confirm) say(ty.confirm);
+    if(ans.list && !ans.contact){ say(contactRow(genMsg(String(msg).trim().slice(0,80)))); }
     if(ans.kindChips){ var s = document.createElement('div'); s.className='sugs'; ans.kindChips.forEach(function(k){ var bt=document.createElement('button'); bt.type='button'; bt.className='chip'; bt.textContent=kindName(k); bt.addEventListener('click',function(){ ask(kindName(k)+' '+ans.vehicle, true); }); s.appendChild(bt); }); var w2=document.createElement('div'); w2.className='m bot'; w2.style.cssText='border:0;padding:0;background:none'; w2.appendChild(s); $('#msgs').appendChild(w2); }
     if(ans.sugs){ var s2 = document.createElement('div'); s2.className='sugs'; SUGS[lang].forEach(function(x){ var bt=document.createElement('button'); bt.type='button'; bt.className='chip'; bt.textContent=x; bt.addEventListener('click',function(){ ask(x,true); }); s2.appendChild(bt); }); var w3=document.createElement('div'); w3.className='m bot'; w3.style.cssText='border:0;padding:0;background:none'; w3.appendChild(s2); $('#msgs').appendChild(w3); }
     if(ans.contact){ say(contactRow(ans.ask? (rl==='es'?'Hola, busco: ':'Hi, I am looking for: ')+ans.ask : '')); }
@@ -1205,8 +1223,10 @@ window.addEventListener('popstate', routeFromHash);
 
 /* ---------- eventos ---------- */
 document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav],[data-msgr],[data-car],[data-carchat]'); if(!el) return;
-  if(el.hasAttribute('data-msgr')){ var mi = byId(el.getAttribute('data-msgr')); if(mi){ var mt = contactMsg(mi), nt = $('#msgrNote');
+  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav],[data-msgr],[data-msgrm],[data-car],[data-carchat]'); if(!el) return;
+  if(el.hasAttribute('data-msgrm')){ try{ navigator.clipboard.writeText(el.getAttribute('data-msgrm')).catch(function(){}); }catch(x){}
+      toast(lang==='es' ? 'Mensaje copiado. Pégalo en Messenger.' : 'Message copied. Paste it in Messenger.'); window.open('https://m.me/'+CFG.MSGR,'_blank','noopener'); }
+  else if(el.hasAttribute('data-msgr')){ var mi = byId(el.getAttribute('data-msgr')); if(mi){ var mt = contactMsg(mi), nt = $('#msgrNote');
       try{ navigator.clipboard.writeText(mt).catch(function(){}); }catch(x){}
       if(nt){ nt.hidden=false; nt.textContent = lang==='es' ? 'Mensaje copiado. Pégalo en Messenger.' : 'Message copied. Paste it in Messenger.'; }
       window.open('https://m.me/'+CFG.MSGR,'_blank','noopener'); } }
@@ -1347,7 +1367,7 @@ function openOrder(entries){
     '<div class="big">'+(es?'Total: $':'Total: $')+total+'</div>'+
     '<p class="note">'+(es?'Para comprar: llámanos o escríbenos y pasas a recoger en Milwaukee. Te confirmamos que la pieza sigue disponible.':'To buy: call or message us and pick up in Milwaukee. We will confirm the part is still available.')+'</p>'+
     '<div class="go"><a class="btn ink" href="tel:'+CFG.TEL+'">'+(es?'Llamar ':'Call ')+CFG.TEL_TXT+'</a>'+
-    '<a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a></div></div></div>';
+    cButtons(msg,false)+'</div></div></div>';
   dlg.dataset.id = '';
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
   return true;
