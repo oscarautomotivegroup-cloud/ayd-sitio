@@ -166,6 +166,7 @@ a{color:inherit}
 .empty .row{display:flex;gap:10px;flex-wrap:wrap}
 
 /* datos del yonke */
+.mini .ptype{display:block;font-weight:800;color:var(--brand)}
 .btn.mail{background:var(--lit);color:var(--ink);border-color:var(--ink)}
 .util a#uMail{color:var(--lit);font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .btn.mailtop{flex-direction:column;gap:2px;background:var(--lit);color:var(--ink);border:3px solid var(--ink);text-align:center;white-space:nowrap}
@@ -832,11 +833,23 @@ function specsTxt(it){
   return p.join(' · ');
 }
 function detailTxt(it){ return it.rc || it.r || ''; }
+function friendly(r){
+  /* abreviaturas del yonke a palabras que entiende el cliente */
+  var es = lang==='es';
+  var M = es ? [[/\bHTB\b/gi,'hatchback'],[/\bRH\b/gi,'lado derecho'],[/\bLH\b/gi,'lado izquierdo'],[/\bCENTER\b/gi,'central'],[/\bTIE BAR\b/gi,'barra'],[/\bRAIL\/APRON\b/gi,'riel y faldón'],[/\bRAIL\b/gi,'riel'],[/\bAPRON\b/gi,'faldón'],[/\bONLY\b/gi,'solo'],[/\bASSY\b/gi,'completo'],[/\bUPPER\b/gi,'superior'],[/\bLOWER\b/gi,'inferior'],[/\bFRT\b/gi,'delantero'],[/\bFRONT\b/gi,'delantero'],[/\bREAR\b/gi,'trasero'],[/\bW\/O\b/gi,'sin'],[/\bW\//gi,'con ']]
+    : [[/\bHTB\b/gi,'hatchback'],[/\bRH\b/gi,'right side'],[/\bLH\b/gi,'left side'],[/\bASSY\b/gi,'assembly'],[/\bFRT\b/gi,'front'],[/\bW\/O\b/gi,'without'],[/\bW\//gi,'with ']];
+  var x = String(r||''); M.forEach(function(m){ x = x.replace(m[0], m[1]); });
+  x = x.toLowerCase(); return x.charAt(0).toUpperCase()+x.slice(1);
+}
+function partLabel(it){
+  if(/radiator support|core support/i.test(it.t||'')) return lang==='es' ? 'Soporte de radiador (marco frontal, no es el radiador)' : 'Radiator support (front frame, not the radiator)';
+  return kindName(it.k)+(it.s && t().sideShort[it.s] ? ' '+t().sideShort[it.s] : '');
+}
 function sub(it){
   var repetido = it.mk && it.mk!=='Unknown';
   var s = repetido ? [] : [kindName(it.k)]; if(!repetido && it.s) s.push(t().sideShort[it.s]);
   var r = detailTxt(it).replace(/^(Left|Right)\s+(Driver|Passenger)(\s+Side)?\s*/i,'').replace(/^(Door Mirror|Headlamp|Headlight Assembly)\s*-?\s*/i,'');
-  if(r && r.length>2 && norm(r)!==norm(KINDS[it.k][lang])) s.push(r.length>60?r.slice(0,58)+'…':r);
+  if(r && r.length>2 && norm(r)!==norm(KINDS[it.k][lang])){ r = friendly(r); s.push(r.length>60?r.slice(0,58)+'…':r); }
   return s.join(' · ');
 }
 function shortId(it){ return it.i; }
@@ -1136,7 +1149,7 @@ function carName(it){ return [it.y1&&it.mk!=='Unknown'?it.y1:'', it.mk&&it.mk!==
 function miniCards(list){
   var ty = t();
   return '<div class="stack">'+list.map(function(r){ var it=r.it, dm=donorMilesTxt(it);
-    return '<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(sub(it))+(r.rank===2?' · '+esc(ty.fit):'')+(r.qty>1?' · ×'+r.qty:'')+
+    return '<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b><span class="ptype">'+esc(partLabel(it))+'</span>'+esc(sub(it))+(r.rank===2?' · '+esc(ty.fit):'')+(r.qty>1?' · ×'+r.qty:'')+
       '<span class="meta">'+esc(ty.stock)+': '+esc(it.i)+(dm?' · '+esc(ty.donor)+': '+esc(dm):'')+(it.cf?' · '+esc(ty.cfBadge):'')+'</span>'+
       '</div><div class="pr">$'+it.p+'</div><div class="acts"><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(ty.see)+'</button><a class="btn wa small" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'; }).join('')+'</div>';
 }
@@ -1227,6 +1240,7 @@ function botSay(ans, msg){
     var ty = t();
     say(ans.text);
     if(ans.fitsNote){ /* se mencionan junto con la lista */ }
+    if(ans.list && ans.list.length && ans.list.every(function(r){ return /radiator support|core support/i.test(r.it.t||''); }) && /radiad|radiator/i.test(String(msg)) && !/soporte|support/i.test(String(msg))){ say(rl==='es' ? 'Ojo: no veo el radiador en sí. Estas son piezas del soporte del radiador (el marco donde va montado). Si buscas el radiador, llámanos o escríbenos y lo buscamos.' : 'Heads up: I do not see the radiator itself. These are radiator support pieces (the frame it mounts on). If you need the radiator, call or message us and we will look for it.'); }
     if(ans.list) say(miniCards(ans.list));
     if(ans.list && ans.list.length){ var c0 = ans.list[0].it, n0 = sameCar(c0).length, esb = rl==='es';
       if(n0){ say(esb?'¿Quieres ver otras piezas de este carro'+(carName(c0)?' ('+carName(c0)+')':'')+'? Tenemos '+n0+' más.':'Want to see other parts from this vehicle'+(carName(c0)?' ('+carName(c0)+')':'')+'? We have '+n0+' more.');
