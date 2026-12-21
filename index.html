@@ -3,6 +3,8 @@
 <head>
 <meta name="facebook-domain-verification" content="8exx1tlv4ciesxm2fn9v9f330hpqmn" />
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://oscarautomotivegroup-cloud.github.io; media-src 'self'; connect-src 'self' https://chat.aanddtruckautoparts.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A&D Truck & Auto Parts | Milwaukee</title>
@@ -317,8 +319,6 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 </style>
 </head>
 <body>
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
 
 <div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><nav id="navLinks" aria-label="Accesos"></nav><a id="uPhone" href="tel:+14146431189"></a></div></div>
 <header class="top">
@@ -400,7 +400,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <section class="faq"><div class="wrap"><h2 id="faqT"></h2><div id="faqList"></div></div></section>
 
 <section class="comments"><div class="wrap"><h2 id="comT"></h2><p id="comP"></p>
-  <div class="fb-comments" data-href="https://oscarautomotivegroup-cloud.github.io/ayd-sitio/" data-width="100%" data-numposts="6" data-order-by="social"></div>
+  <p><a class="btn ink" id="comFb" target="_blank" rel="noopener noreferrer">Facebook</a></p>
 </div></section>
 
 <section class="info" id="info">
@@ -823,15 +823,15 @@ function fillSelects(){
   $('#makesYear').innerHTML = $('#fYear').innerHTML;
   $('#makesYear').value = state.year||'';
   var mks = Object.keys(MAKES).sort(function(a,b){return MAKES[a].label.localeCompare(MAKES[b].label)});
-  $('#fMake').innerHTML = '<option value="">'+ty.anyF+'</option>'+mks.map(function(k){return '<option value="'+k+'">'+esc(MAKES[k].label)+'</option>'}).join('');
+  $('#fMake').innerHTML = '<option value="">'+ty.anyF+'</option>'+mks.map(function(k){return '<option value="'+esc(k)+'">'+esc(MAKES[k].label)+'</option>'}).join('');
   $('#fMake').value = state.make||'';
   $('#makesMake').innerHTML = $('#fMake').innerHTML;
   $('#makesMake').value = state.make||'';
   fillModels();
   var ks = Object.keys(KINDS).sort(function(a,b){return KINDS[b].n-KINDS[a].n});
-  $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
+  $('#fKind').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+esc(k)+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
   $('#fKind').value = state.kind||'';
-  $('#kinds').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+k+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
+  $('#kinds').innerHTML = '<option value="">'+ty.anyF+'</option>'+ks.map(function(k){return '<option value="'+esc(k)+'">'+esc(KINDS[k][lang])+'</option>'}).join('');
   $('#kinds').value = state.kind||'';
   if(typeof cbSync==='function') cbSync();
 }
@@ -923,7 +923,7 @@ function applyStatic(){
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
   $('#callTop').innerHTML = esc(ty.callNum)+'<b>'+CFG.TEL_TXT+'</b>';
-  $('#comT').textContent = ty.comT; $('#comP').textContent = ty.comP; $('#iHoursT').textContent = ty.hoursT; $('#iHours').textContent = ty.hours; $('#iWhereT').textContent = ty.whereT;
+  var cf0=$('#comFb'); if(cf0) cf0.href=CFG.FB; $('#comT').textContent = ty.comT; $('#comP').textContent = ty.comP; $('#iHoursT').textContent = ty.hoursT; $('#iHours').textContent = ty.hours; $('#iWhereT').textContent = ty.whereT;
   $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
   $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
   $('#foot').textContent = ty.foot;
@@ -1139,7 +1139,7 @@ function ask(msg, fromChip){
     var cand = (ans.list||[]).map(function(r){return {id:r.it.i,titulo:r.it.t,precio:r.it.p,lado:r.it.s,compatible:r.rank===2}});
     fetch(CFG.CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({mensaje:msg,idioma:rl,historial:hist.slice(-6),candidatos:cand,hayResultados:cand.length>0,respuestaBase:ans.text})})
      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-     .then(function(j){ clearTimeout(to); tp.remove(); if(j && j.respuesta){ ans.text = String(j.respuesta).slice(0,900); } botSay(ans,msg); hist.push({r:'bot',c:ans.text}); })
+     .then(function(j){ clearTimeout(to); tp.remove(); if(j && j.respuesta){ ans.text = String(j.respuesta).replace(/[<>]/g,'').slice(0,900); } botSay(ans,msg); hist.push({r:'bot',c:ans.text}); })
      .catch(function(){ clearTimeout(to); tp.remove(); botSay(ans,msg); hist.push({r:'bot',c:ans.text}); });
   } else { botSay(ans,msg); hist.push({r:'bot',c:ans.text}); }
 }
