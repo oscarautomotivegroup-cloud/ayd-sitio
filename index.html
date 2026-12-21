@@ -551,7 +551,7 @@ var KW = {
  quarter:['quarter','quarter panel','costado','salpicadera trasera','lateral trasero'],
  fuelpump:['bomba de gasolina','bomba de combustible','bomba gasolina','fuel pump','bomba'],
  fuse:['caja de fusibles','fusibles','fusible','fuse box','fuse','fusilera','caja de fusible'],
- headlamp:['faro','faros','farol','faroles','headlight','headlights','headlamp','luz delantera','luces delanteras'],
+ headlamp:['faro','faros','farol','faroles','headlight','headlights','headlamp','luz delantera','luces delanteras','luz','luces'],
  throttle:['cuerpo de aceleracion','aceleracion','throttle body','throttle','cuerpo de aceleracion'],
  rocker:['rocker','estribo','faldon','faldones','rocker panel'],
  tail:['calavera','calaveras','luz trasera','luces traseras','tail light','taillight','stop trasero'],
@@ -1033,7 +1033,7 @@ function syncSelects(){ $('#fYear').value = state.year||''; $('#makesYear').valu
 
 /* mensaje listo para WhatsApp / Messenger */
 function contactMsg(it){
-  var es = lang==='es', ic = (it.f||'').trim(), ok = /^[A-Z0-9]{3,8}$/i.test(ic);
+  var es = lang==='es', ic = (it.f||'').trim(), ok = /^[A-Z0-9]{3,8}$/i.test(ic) && !/^\d+$/.test(ic);
   return (es?'Hola, me interesa esta pieza: ':"Hi, I'm interested in this part: ")+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+
     '\n'+(es?'Stock: ':'Stock #: ')+it.i+(ok?'\n'+(es?'Intercambio: ':'Interchange: ')+ic:'')+'\n'+(es?'Precio: ':'Price: ')+'$'+it.p+'\n'+(es?'¿Todavía la tienen?':'Is it still available?');
 }
@@ -1060,7 +1060,7 @@ function openDetail(id){
 }
 
 /* ---------- asistente ---------- */
-var hist = [];
+var hist = [], LAST = null;
 function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(cls!=='me' && typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
 function grouped(list){ var seen = {}, out = []; list.forEach(function(r){ var k = r.it.t+'|'+r.it.p+'|'+r.rank; if(seen[k]){ seen[k].qty++; } else { r.qty = 1; seen[k] = r; out.push(r); } }); return out; }
 function carId(it){ return String(it.i||'').split('-')[0]; }
@@ -1079,7 +1079,7 @@ function contactRow(msg){
 }
 function replyLang(msg){
   var n = norm(msg);
-  if(/[¿¡ñ]/.test(msg) || /\b(el|la|de|para|tienen|tiene|hay|busco|necesito|cuanto|precio|espejo|puerta|faro|rin|rines|derecho|izquierdo|hola|buenas|gracias|que|un|una)\b/.test(n)) return 'es';
+  if(/[¿¡ñ]/.test(msg) || /\b(el|la|los|las|del|al|y|luz|luces|de|para|tienen|tiene|hay|busco|necesito|cuanto|precio|espejo|puerta|faro|rin|rines|derecho|izquierdo|hola|buenas|gracias|que|un|una)\b/.test(n)) return 'es';
   if(/\b(the|for|do|you|have|need|how|much|price|mirror|headlight|door|wheel|right|left|hi|hello|please|looking)\b/.test(n)) return 'en';
   return lang;
 }
@@ -1095,13 +1095,22 @@ function answer(msg){
   return withLang(rl, function(){
     var stockHits = findByStock(msg);
     if(stockHits.length){ var ty0 = t(); return {text: ty0.stockFound(stockHits.length, msg.trim()), list: grouped(stockHits.map(function(it){return {it:it, rank:1};})).slice(0,6), more: stockHits.length, confirm:true}; }
-    var ty = t(), n = norm(msg), f = interpret(msg), q = qText(f);
+    var ty = t(), n = norm(msg);
+    if(/^\s*(hola|holaa+|buenas|buenos dias|buenas tardes|buenas noches|hi|hello|hey|good morning|good afternoon)\W*$/.test(n)) return {text:ty.hello};
+    var f = interpret(msg), q = qText(f);
     if(/\b(horario|hora|horas|abren|abierto|cierran|open|hours|close|closing)\b/.test(n)) return {text:ty.hours_a};
     if(/\b(direccion|donde|ubicacion|address|where|location|mapa|map)\b/.test(n) && !f.kind) return {text:ty.where_a};
     if(/\b(envio|envian|mandan|shipping|ship|deliver)\b/.test(n)) return {text:ty.ship_a, contact:true};
     if(/\b(instalan|instalacion|instalar|install|installation)\b/.test(n)) return {text:ty.inst_a};
     if(/\b(telefono|numero|llamar|phone|call)\b/.test(n) && !f.kind) return {text:ty.where_a, contact:true};
     if(/\b(contactar|contactarme|conectar|conectarme|persona|humano|alguien|empleado|representante|agente|atienda|connect|human|person|someone|representative|agent|speak|talk)\b/.test(n) && !f.kind) return {text:ty.contact_a, contact:true};
+    /* contexto: "del 2018", "y la luz?", "izquierdo" completan lo que se pidio antes */
+    if(LAST){
+      var nov = !f.make && !f.mf && !f.year, nok = !f.kind;
+      if(nok && !f.make && !f.mf && (f.year||f.side||f.heated||f.blind||f.size)){ ['make','mf','mkey','mtxt','fitOnly','kind','side'].forEach(function(k){ if(LAST[k] && !f[k]) f[k]=LAST[k]; }); q = qText(f); }
+      else if(f.kind && nov && (LAST.make||LAST.mf)){ ['make','mf','mkey','mtxt','fitOnly','year'].forEach(function(k){ if(LAST[k] && !f[k]) f[k]=LAST[k]; }); q = qText(f); }
+    }
+    if(f.kind || f.make || f.mf || f.year) LAST = Object.assign({}, f);
     var hasVeh = f.make || f.mf || f.year; if(f.size && f.kind==='wheel') hasVeh = true;
     if(!f.kind && !hasVeh){ if(/\b(hola|buenas|buenos|hi|hello|hey)\b/.test(n)) return {text:ty.hello}; return {text:ty.dontGet, sugs:true}; }
     if(f.kind && !hasVeh){
