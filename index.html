@@ -208,6 +208,10 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 .m.me{background:var(--tint);align-self:flex-end}
 .m.typing{color:var(--steel)}
 .mini{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--ink);padding:6px;max-width:100%}
+.mini .acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.carmore{margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
+.carmore h3{margin:0 0 8px;font-size:15px}
+.carmore .btn{margin-top:8px}
 .mini .im{width:70px;height:52px;flex:none;background:var(--photo);overflow:hidden}
 .mini .im img{width:100%;height:100%;object-fit:cover}
 .mini .tx{min-width:0;flex:1;font-size:13px;line-height:1.3}
@@ -1033,6 +1037,12 @@ function contactMsg(it){
   return (es?'Hola, me interesa esta pieza: ':"Hi, I'm interested in this part: ")+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+
     '\n'+(es?'Stock: ':'Stock #: ')+it.i+(ok?'\n'+(es?'Intercambio: ':'Interchange: ')+ic:'')+'\n'+(es?'Precio: ':'Price: ')+'$'+it.p+'\n'+(es?'¿Todavía la tienen?':'Is it still available?');
 }
+function relatedBlock(it){
+  var rel = sameCar(it), es = lang==='es'; if(!rel.length) return '';
+  return '<div class="carmore"><h3>'+(es?'Otras piezas de este carro':'More parts from this vehicle')+(carName(it)?' · '+esc(carName(it)):'')+'</h3>'+
+    miniCards(rel.slice(0,4).map(function(x){return {it:x,rank:1};}))+
+    (rel.length>4?'<button class="btn ink small" type="button" data-car="'+esc(carId(it))+'">'+(es?'Ver todo lo de este carro ('+rel.length+' más)':'See everything from this vehicle ('+rel.length+' more)')+'</button>':'')+'</div>';
+}
 /* detalle */
 function openDetail(id){
   var it = byId(id); if(!it) return; var ty = t(), dlg = $('#det'), ph = it.im||[];
@@ -1044,7 +1054,7 @@ function openDetail(id){
     (specsTxt(it)?'<dt>'+esc(ty.specs)+'</dt><dd>'+esc(specsTxt(it))+'</dd>':'')+
     (donorMilesTxt(it)?'<dt>'+esc(ty.donor)+'</dt><dd>'+esc(donorMilesTxt(it))+'</dd>':'')+'<dt>'+esc(ty.stock)+'</dt><dd>'+esc(it.i)+'</dd></dl>'+
     '<p class="note">'+esc(ty.pickup)+'</p><div class="go"><button class="btn ink" type="button" data-ask="'+esc(it.i)+'">'+esc(ty.askThis)+'</button><a class="btn" href="tel:'+CFG.TEL+'">'+esc(ty.callNum)+CFG.TEL_TXT+'</a></div>'+
-    '<div class="go cts"><a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a><button class="btn msg" type="button" data-msgr="'+esc(it.i)+'">Messenger</button></div><p class="note" id="msgrNote" hidden></p></div></div>';
+    '<div class="go cts"><a class="btn wa" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a><button class="btn msg" type="button" data-msgr="'+esc(it.i)+'">Messenger</button></div><p class="note" id="msgrNote" hidden></p>'+relatedBlock(it)+'</div></div>';
   dlg.dataset.id = it.i;
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 }
@@ -1053,12 +1063,15 @@ function openDetail(id){
 var hist = [];
 function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(cls!=='me' && typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
 function grouped(list){ var seen = {}, out = []; list.forEach(function(r){ var k = r.it.t+'|'+r.it.p+'|'+r.rank; if(seen[k]){ seen[k].qty++; } else { r.qty = 1; seen[k] = r; out.push(r); } }); return out; }
+function carId(it){ return String(it.i||'').split('-')[0]; }
+function sameCar(it, max){ var c = carId(it); return DATA.filter(function(x){ return x.i!==it.i && carId(x)===c && x.p>1; }).sort(function(a,b){ return b.p-a.p; }).slice(0,max||99); }
+function carName(it){ return [it.y1&&it.mk!=='Unknown'?it.y1:'', it.mk&&it.mk!=='Unknown'?it.mk:'', it.md||''].join(' ').replace(/\s+/g,' ').trim(); }
 function miniCards(list){
   var ty = t();
   return '<div class="stack">'+list.map(function(r){ var it=r.it, dm=donorMilesTxt(it);
     return '<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(title(it))+'</b>'+esc(sub(it))+(r.rank===2?' · '+esc(ty.fit):'')+(r.qty>1?' · ×'+r.qty:'')+
       '<span class="meta">'+esc(ty.stock)+': '+esc(it.i)+(dm?' · '+esc(ty.donor)+': '+esc(dm):'')+(it.cf?' · '+esc(ty.cfBadge):'')+'</span>'+
-      '</div><div class="pr">$'+it.p+'</div><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(ty.see)+'</button></div>'; }).join('')+'</div>';
+      '</div><div class="pr">$'+it.p+'</div><div class="acts"><button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+esc(ty.see)+'</button><a class="btn wa small" href="https://wa.me/'+CFG.WA+'?text='+encodeURIComponent(contactMsg(it))+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'; }).join('')+'</div>';
 }
 function contactRow(msg){
   var body = encodeURIComponent(msg||'');
@@ -1122,6 +1135,9 @@ function botSay(ans, msg){
     say(ans.text);
     if(ans.fitsNote){ /* se mencionan junto con la lista */ }
     if(ans.list) say(miniCards(ans.list));
+    if(ans.list && ans.list.length){ var c0 = ans.list[0].it, n0 = sameCar(c0).length, esb = rl==='es';
+      if(n0){ say(esb?'¿Quieres ver otras piezas de este carro'+(carName(c0)?' ('+carName(c0)+')':'')+'? Tenemos '+n0+' más.':'Want to see other parts from this vehicle'+(carName(c0)?' ('+carName(c0)+')':'')+'? We have '+n0+' more.');
+        say('<div class="sugs"><button class="btn ink small" type="button" data-carchat="'+esc(c0.i)+'">'+(esb?'Sí, enséñame':'Yes, show me')+'</button></div>'); } }
     if(ans.fitsNote){ say(ty.fitIntro); say(miniCards(ans.fitsNote)); }
     if(ans.more>3 && ans.f){ var b = document.createElement('div'); b.className='sugs'; b.innerHTML='<button class="btn ink small" type="button">'+esc(ty.showAll(ans.more))+'</button>'; b.firstChild.addEventListener('click',function(){ applyFilters(ans.f); closeChat(); $('#resultados').scrollIntoView({behavior:'smooth'}); }); var wrap = document.createElement('div'); wrap.className='m bot'; wrap.style.cssText='border:0;padding:0;background:none'; wrap.appendChild(b); $('#msgs').appendChild(wrap); }
     if(ans.confirm) say(ty.confirm);
@@ -1166,11 +1182,15 @@ window.addEventListener('popstate', routeFromHash);
 
 /* ---------- eventos ---------- */
 document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav],[data-msgr]'); if(!el) return;
+  var el = e.target.closest('[data-open],[data-ask],[data-kind],[data-make],[data-side],[data-close],[data-ph],[data-lang],[data-open-chat],[data-nav],[data-msgr],[data-car],[data-carchat]'); if(!el) return;
   if(el.hasAttribute('data-msgr')){ var mi = byId(el.getAttribute('data-msgr')); if(mi){ var mt = contactMsg(mi), nt = $('#msgrNote');
       try{ navigator.clipboard.writeText(mt).catch(function(){}); }catch(x){}
       if(nt){ nt.hidden=false; nt.textContent = lang==='es' ? 'Mensaje copiado. Pégalo en Messenger.' : 'Message copied. Paste it in Messenger.'; }
       window.open('https://m.me/'+CFG.MSGR,'_blank','noopener'); } }
+  else if(el.hasAttribute('data-carchat')){ var cit = byId(el.getAttribute('data-carchat')); if(cit){ var rl2 = sameCar(cit), esc2 = lang==='es'; say(miniCards(rl2.slice(0,4).map(function(x){return {it:x,rank:1};})));
+      if(rl2.length>4){ say('<div class="sugs"><button class="btn line small" type="button" data-car="'+esc(carId(cit))+'">'+(esc2?'Ver todo lo de este carro ('+rl2.length+')':'See everything from this vehicle ('+rl2.length+')')+'</button></div>'); } } }
+  else if(el.hasAttribute('data-car')){ var cq = el.getAttribute('data-car'); var dd = $('#det'); if(dd.open) dd.close(); closeChat();
+      state.size=''; state.year=0; state.make=''; state.mf=''; state.mkey=''; state.kind=''; state.side=''; state.heated=0; state.blind=0; state.text=cq; $('#q').value=cq; resetShown(); syncSelects(); render(); goInventory('results'); }
   else if(el.hasAttribute('data-open')){ openDetail(el.getAttribute('data-open')); }
   else if(el.hasAttribute('data-ask')){ var it = byId(el.getAttribute('data-ask')); if(it){ var d=$('#det'); if(d.open) d.close(); ask((lang==='es'?'¿Todavía tienen ':'Do you still have ')+title(it)+' '+kindName(it.k)+(it.s?' '+t().sideShort[it.s]:'')+'?'); } }
   else if(el.hasAttribute('data-kind')){ var k = el.getAttribute('data-kind'); state.kind = state.kind===k?'':k; state.side=''; resetShown(); syncSelects(); render(); goInventory('results'); }
