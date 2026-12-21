@@ -108,6 +108,7 @@ a{color:inherit}
 .find .btn:hover{background:#fff}
 .mic{flex:none;width:54px;height:60px;border:3px solid #fff;border-right:0;background:#fff;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .mic{-webkit-appearance:none;appearance:none;forced-color-adjust:none;color-scheme:only light}
+.qinv{background:#fff;border-bottom:3px solid var(--ink);padding:10px 0}.qinv form{display:flex;gap:0;align-items:stretch}.qinv input{flex:1;min-width:0;height:52px;font-size:18px;padding:0 12px;border:3px solid var(--ink);border-right:0;background:#fff;color:#111}.qinv .mic{height:52px;border:3px solid var(--ink);border-right:0;background:#fff;color:#111}.qinv .btn{height:52px;border-radius:0}
 .mic svg{width:26px;height:26px;stroke:currentColor}
 .mic.on{background:var(--red);border-color:var(--red);color:#fff;animation:micpulse 1.2s ease-in-out infinite}
 @keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(138,28,36,.45)}50%{box-shadow:0 0 0 7px rgba(138,28,36,0)}}
@@ -165,6 +166,15 @@ a{color:inherit}
 .empty .row{display:flex;gap:10px;flex-wrap:wrap}
 
 /* datos del yonke */
+.util a#uMail{color:var(--lit);font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.btn.mailtop{flex-direction:column;gap:2px;background:var(--lit);color:var(--ink);border:3px solid var(--ink);text-align:center;white-space:nowrap}
+.btn.mailtop b{display:block;font-size:clamp(14px,4.3vw,24px)}
+.mailbox{grid-column:1/-1;background:var(--brand);border:3px solid var(--lit);padding:22px 20px;text-align:center}
+.mailbox h2{font-size:34px;margin-bottom:10px}
+.info a.bigmail{display:inline-block;max-width:100%;white-space:nowrap;background:var(--lit);color:var(--ink);font:800 clamp(13px,3.9vw,44px)/1.15 var(--f-disp);letter-spacing:0;text-decoration:none;padding:14px clamp(10px,3vw,22px);border:3px solid #fff;box-shadow:6px 6px 0 var(--ink)}
+.info a.bigmail:hover{background:#fff}
+.mailbox p{margin:14px 0 0;font-size:18px;color:#fff}
+.topmail{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--lit)}
 .info{background:var(--ink);color:#fff;margin-top:20px}
 .info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding-block:34px}
 .info h2{margin:0 0 8px;font:800 26px/1 var(--f-disp);color:var(--lit)}
@@ -335,7 +345,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 </head>
 <body>
 
-<div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><nav id="navLinks" aria-label="Accesos"></nav><a id="uPhone" href="tel:+14146431189"></a></div></div>
+<div class="util"><div class="wrap"><span id="uHours"></span><span class="ua" id="uAddr"></span><nav id="navLinks" aria-label="Accesos"></nav><a id="uPhone" href="tel:+14146431189"></a><a id="uMail" href="#"></a></div></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" id="brandHome" aria-label="A&D Truck & Auto Parts"><img src="img/logo.png" width="64" height="64" alt=""><svg class="nm" viewBox="0 0 360 100" role="img" aria-label="A&amp;D Truck &amp; Auto Parts"><text x="0" y="44" textLength="360" lengthAdjust="spacingAndGlyphs" class="l1">A&amp;D TRUCK</text><text x="0" y="94" textLength="360" lengthAdjust="spacingAndGlyphs" class="l2">&amp; AUTO PARTS</text></svg></a>
@@ -344,6 +354,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
       <button type="button" data-lang="en" aria-pressed="false">English</button>
     </div>
     <a class="btn" href="tel:+14146431189" id="callTop"></a>
+    <a class="btn mailtop" href="#" id="mailTop"></a>
   </div>
 </header>
 
@@ -394,6 +405,8 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
  <div id="pageInv" hidden>
   <section class="invhead"><div class="wrap"><a class="back" href="#" id="backHome"></a><h1 id="invT"></h1></div></section>
 
+  <section class="qinv"><div class="wrap"><form id="invFind" autocomplete="off"><input id="q2" type="search" enterkeyhint="search" autocomplete="off"><button class="mic" type="button" id="micQ2" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/></svg></button><button class="btn ink" type="submit" id="goBtn2"></button></form></div></section>
+
   <section class="makes"><div class="wrap"><h2 id="makesT"></h2><div class="makeselects"><div><label for="makesMake" id="lMakesMake"></label><select id="makesMake"></select></div><div><label for="makesModel" id="lMakesModel"></label><select id="makesModel" disabled></select></div><div><label for="makesYear" id="lMakesYear"></label><select id="makesYear"></select></div></div></div></section>
 
   <section class="cats" id="porpieza"><div class="wrap"><h2 id="catsT"></h2><div class="catselectwrap"><label for="kinds" id="lKinds"></label><select class="catselect" id="kinds"></select></div></div></section>
@@ -426,6 +439,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
     <div><h2 id="iHoursT"></h2><p id="iHours"></p></div>
     <div><h2 id="iWhereT"></h2><p id="iWhere"></p></div>
     <div><h2 id="iCallT"></h2><p id="iCall"></p></div>
+    <div class="mailbox"><h2 id="iMailT"></h2><a class="bigmail" id="iMail" href="#"></a><p id="iMailP"></p></div>
     <div><h2 id="iLinksT"></h2><p id="iLinksP"></p><div class="slinks" id="iLinks"></div></div>
     <img class="shelf" src="img/estantes.jpg" width="900" height="600" alt="Estantes con alternadores y piezas / Shelves of alternators and parts" loading="lazy">
   </div>
@@ -454,7 +468,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <script>
 (function(){
 'use strict';
-var CFG = Object.assign({CHAT_URL:'', SMS:'+14143964982', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/', WA:'14143964982', MSGR:'61597367429633'}, window.AYD_CONFIG||{});
+var CFG = Object.assign({CHAT_URL:'', SMS:'+14143964982', TEL:'+14146431189', TEL_TXT:'(414) 643-1189', EMAIL:'oscarautomotivegroup@gmail.com', EBAY:'https://www.ebay.com/usr/oscar_salvage_autoparts', MAPS:'https://maps.app.goo.gl/9pkkRK43weefEJS68', FB:'https://www.facebook.com/profile.php?id=61597367429633', IG:'https://www.instagram.com/a_and_truck_auto_parts/', FBBIZ:'https://business.facebook.com/commerce?business_id=2569586473539488', CARPART:'http://web203.used-auto-parts.biz/', WA:'14143964982', MSGR:'61597367429633'}, window.AYD_CONFIG||{});
 var DATA = window.INVENTARIO || [];
 var $ = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -473,6 +487,7 @@ var T = {
   both:'Ambos lados', fit:'También le queda', stock:'Stock', donor:'Millas del carro', det:'Detalle', specs:'Vehículo', fitl:'Compatible con', years:'Años', pn:'Pieza', call:'Llamar', callNum:'Llamar ',
   emptyT:'No lo veo en el inventario', emptyP:'A veces entra mercancía nueva el mismo día. Pregúntale al asistente o llámanos, y lo buscamos.',
   hoursT:'Horario', hours:'Lunes a viernes, 8:30 am a 5:00 pm.', whereT:'Dónde estamos', where:'450 S 11th St, Milwaukee, WI 53204', map:'Ver en el mapa', comeT:'Así se llega al yonke',
+  mailBtn:'Correo: ', mailT:'Escríbenos por correo', mailP:'Mándanos la pieza, tu vehículo (año, marca y modelo) y tus fotos. Te respondemos en horario de oficina.',
   callT:'Llámanos o mándanos mensaje', callP:'Hablamos español e inglés. Las piezas son para recoger en el yonke; si necesitas envío, pregúntanos.',
   foot:'© A&D Truck & Auto Parts. Inventario y precios sujetos a cambio; llama para confirmar antes de venir.',
   nophoto:'Sin foto', photosOf:'Fotos de', close:'Cerrar', askThis:'Preguntar por esta pieza', pickup:'Para recoger en Milwaukee. Llama para confirmar que sigue disponible.', cfBadge:'Foto del vehículo', cfNote:'Estas fotos son del vehículo del que viene la pieza, no de la pieza por separado. El color, lado o detalle exacto puede variar — llama para confirmarlo.',
@@ -503,6 +518,7 @@ var T = {
   both:'Both sides', fit:'Also fits', stock:'Stock', donor:'Donor car miles', det:'Details', specs:'Vehicle', fitl:'Fits', years:'Years', pn:'Part', call:'Call', callNum:'Call ',
   emptyT:"I don't see it in inventory", emptyP:'New parts sometimes come in the same day. Ask the assistant or call us and we will look for it.',
   hoursT:'Hours', hours:'Monday to Friday, 8:30 am to 5:00 pm.', whereT:'Where we are', where:'450 S 11th St, Milwaukee, WI 53204', map:'Open map', comeT:'How to find us',
+  mailBtn:'Email: ', mailT:'Email us', mailP:'Send us the part, your vehicle (year, make and model) and photos. We reply during business hours.',
   callT:'Call or text us', callP:'We speak English and Spanish. Parts are for pickup at the yard; if you need shipping, ask us.',
   foot:'© A&D Truck & Auto Parts. Inventory and prices subject to change; call to confirm before you come.',
   nophoto:'No photo', photosOf:'Photos of', close:'Close', askThis:'Ask about this part', pickup:'For pickup in Milwaukee. Call to confirm it is still available.', cfBadge:'Vehicle photo', cfNote:'These photos show the vehicle the part comes from, not the part by itself. The exact color, side or detail may vary — call to confirm.',
@@ -936,7 +952,7 @@ function applyExtra(){
 
 function applyStatic(){
   var ty = t(); document.documentElement.lang = lang;
-  $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
+  $('#h1').textContent = ty.h1; $('#lead').textContent = ty.lead; $('#q').placeholder = ty.ph; $('#qLabel').textContent = ty.qLabel; $('#goBtn').textContent = ty.go; $('#goBtn2').textContent = ty.go; $('#q2').placeholder = ty.ph; $('#micQ2').setAttribute('aria-label', ty.mic); $('#micQ2').title = ty.mic; $('#micQ').title = $('#micQ').setAttribute('aria-label', ty.mic) || ty.mic;
   $('#comeT').textContent = ty.comeT; renderContacts();
   $('#lYear').textContent = ty.year; $('#lMake').textContent = ty.make; $('#lModel').textContent = ty.model; $('#lKind').textContent = ty.kind;
   $('#lMakesYear').textContent = ty.year; $('#lMakesMake').textContent = ty.make; $('#lMakesModel').textContent = ty.model;
@@ -945,9 +961,10 @@ function applyStatic(){
   $('#fabT').textContent = ty.fab; $('#lSort').textContent = ty.sort; $('#clear').textContent = ty.clear;
   $('#sort').innerHTML = ty.sorts.map(function(s,i){return '<option value="'+i+'">'+s+'</option>'}).join(''); $('#sort').value = state.sort;
   $('#callTop').innerHTML = esc(ty.callNum)+'<b>'+CFG.TEL_TXT+'</b>';
+  $('#mailTop').href = 'mailto:'+CFG.EMAIL; $('#mailTop').innerHTML = esc(ty.mailBtn)+'<b>'+CFG.EMAIL+'</b>'; $('#uMail').href = 'mailto:'+CFG.EMAIL; $('#uMail').textContent = CFG.EMAIL;
   var cf0=$('#comFb'); if(cf0) cf0.href=CFG.FB; $('#comT').textContent = ty.comT; $('#comP').textContent = ty.comP; $('#iHoursT').textContent = ty.hoursT; $('#iHours').textContent = ty.hours; $('#iWhereT').textContent = ty.whereT;
   $('#iWhere').innerHTML = esc(ty.where)+'<br><a href="'+CFG.MAPS+'" target="_blank" rel="noopener">'+esc(ty.map)+'</a>';
-  $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
+  $('#iMailT').textContent = ty.mailT; $('#iMail').textContent = CFG.EMAIL; $('#iMail').href = 'mailto:'+CFG.EMAIL; $('#iMailP').textContent = ty.mailP; $('#iCallT').textContent = ty.callT; $('#iCall').innerHTML = esc(ty.callP)+'<br><a href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
   $('#foot').textContent = ty.foot;
   (function(){ var a = document.createElement('a'); a.href = 'devoluciones.html'; a.textContent = lang==='es' ? 'Política de devoluciones' : 'Return policy'; a.style.cssText = 'color:#fff;margin-left:14px;text-decoration:underline'; $('#foot').appendChild(a); })();
   $('#chatT').textContent = ty.chatT; $('#chatIn').placeholder = ty.chatPh; $('#chatSend').textContent = ty.chatSend; $('#chatLbl').textContent = ty.chatLbl; $('#micChat').title = $('#micChat').setAttribute('aria-label', ty.micChat) || ty.micChat;
@@ -1379,6 +1396,8 @@ $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v
     }
     btn.addEventListener('click', function(){
       if(active){ if(rec) try{ rec.stop(); }catch(e){} return; }
+      /* Safari de iPhone falla en el segundo uso si se reutiliza el reconocedor: se cierra el anterior y se crea uno nuevo cada vez */
+      if(rec){ try{ rec.onresult = rec.onerror = rec.onend = null; rec.abort(); }catch(e){} rec = null; }
       try{ rec = new SR(); }catch(e){ btn.hidden = true; return; }
       rec.lang = lang === 'en' ? 'en-US' : 'es-US';
       rec.interimResults = true;
@@ -1412,11 +1431,14 @@ $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v
         else if(e === 'no-speech' || e === 'aborted') gotErr = false;
         else say2('busy');
       };
-      rec.onend = function(){ input.placeholder = oldPh; finish(); };
+      var mine = rec;
+      rec.onend = function(){ if(mine !== rec) return; input.placeholder = oldPh; finish(); };
       timer = setTimeout(function(){ if(active && rec) try{ rec.stop(); }catch(e){} }, 12000);
-      try{ rec.start(); }catch(e){ input.placeholder = oldPh; stop(); say2('busy'); }
+      var cur = rec; setTimeout(function(){ if(cur !== rec || !active) return; try{ cur.start(); }catch(e){ input.placeholder = oldPh; stop(); say2('busy'); } }, 250);
     });
   }
+  wire($('#micQ2'), $('#q2'), function(){ $('#invFind').requestSubmit ? $('#invFind').requestSubmit() : $('#goBtn2').click(); });
+  $('#invFind').addEventListener('submit', function(e){ e.preventDefault(); $('#q').value = $('#q2').value; if($('#findForm').requestSubmit) $('#findForm').requestSubmit(); });
   wire($('#micQ'), $('#q'), function(){ if($('#findForm').requestSubmit) $('#findForm').requestSubmit(); else $('#goBtn').click(); });
   wire($('#micChat'), $('#chatIn'), function(){ if($('#chatForm').requestSubmit) $('#chatForm').requestSubmit(); else $('#chatSend').click(); });
 })();
