@@ -1106,7 +1106,7 @@ function openDetail(id){
 
 /* ---------- asistente ---------- */
 var hist = [], LAST = null;
-function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(cls!=='me' && typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
+function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(cls!=='me' && typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); if(window.__keepTop){ if(!window.__firstBot) window.__firstBot = d; } else $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
 function grouped(list){ var seen = {}, out = []; list.forEach(function(r){ var k = r.it.t+'|'+r.it.p+'|'+r.rank; if(seen[k]){ seen[k].qty++; } else { r.qty = 1; seen[k] = r; out.push(r); } }); return out; }
 function carId(it){ return String(it.i||'').split('-')[0]; }
 function sameCar(it, max){ var c = carId(it); return DATA.filter(function(x){ return x.i!==it.i && carId(x)===c && x.p>1; }).sort(function(a,b){ return b.p-a.p; }).slice(0,max||1000); }
@@ -1200,6 +1200,7 @@ function applyFilters(f){
 }
 function botSay(ans, msg){
   var rl = replyLang(msg);
+  window.__keepTop = true; window.__firstBot = null;
   withLang(rl, function(){
     var ty = t();
     say(ans.text);
@@ -1215,7 +1216,9 @@ function botSay(ans, msg){
     if(ans.kindChips){ var s = document.createElement('div'); s.className='sugs'; ans.kindChips.forEach(function(k){ var bt=document.createElement('button'); bt.type='button'; bt.className='chip'; bt.textContent=kindName(k); bt.addEventListener('click',function(){ ask(kindName(k)+' '+ans.vehicle, true); }); s.appendChild(bt); }); var w2=document.createElement('div'); w2.className='m bot'; w2.style.cssText='border:0;padding:0;background:none'; w2.appendChild(s); $('#msgs').appendChild(w2); }
     if(ans.sugs){ var s2 = document.createElement('div'); s2.className='sugs'; SUGS[lang].forEach(function(x){ var bt=document.createElement('button'); bt.type='button'; bt.className='chip'; bt.textContent=x; bt.addEventListener('click',function(){ ask(x,true); }); s2.appendChild(bt); }); var w3=document.createElement('div'); w3.className='m bot'; w3.style.cssText='border:0;padding:0;background:none'; w3.appendChild(s2); $('#msgs').appendChild(w3); }
     if(ans.contact){ say(contactRow(ans.ask? (rl==='es'?'Hola, busco: ':'Hi, I am looking for: ')+ans.ask : '')); }
-    $('#msgs').scrollTop = $('#msgs').scrollHeight;
+    var box = $('#msgs'), fb = window.__firstBot;
+    window.__keepTop = false; window.__firstBot = null;
+    if(fb){ box.scrollTop = Math.max(0, fb.offsetTop - box.offsetTop - 8); } else box.scrollTop = box.scrollHeight;
   });
 }
 function ask(msg, fromChip){
@@ -1341,34 +1344,61 @@ $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v
 /* ---------- voz (buscador y chat) ---------- */
 (function(){
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var MSG = {
+    es: { listen:'Escuchando… habla ahora', none:'No te escuché. Toca el micrófono y habla cerca del teléfono.', deny:'El micrófono está bloqueado. Actívalo en los permisos del sitio (el candado junto a la dirección) o escribe tu búsqueda.', net:'No pude conectar con el servicio de voz. Revisa tu internet o escribe tu búsqueda.', busy:'El micrófono no está disponible ahora. Escribe tu búsqueda.' },
+    en: { listen:'Listening… speak now', none:"I didn't hear you. Tap the microphone and speak close to your phone.", deny:'The microphone is blocked. Allow it in the site permissions (the lock next to the address) or type your search.', net:"I couldn't reach the voice service. Check your internet or type your search.", busy:'The microphone is not available right now. Type your search.' }
+  };
+  function say2(k){ toast(MSG[lang==='en'?'en':'es'][k]); }
   function wire(btn, input, onDone){
     if(!btn || !input) return;
     if(!SR) { btn.hidden = true; return; }
     btn.hidden = false;
-    var rec = null, active = false;
-    function stop(){ active = false; btn.classList.remove('on'); }
+    var rec = null, active = false, finalTxt = '', interim = '', gotErr = false, timer = null;
+    function stop(){ active = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed','false'); if(timer){ clearTimeout(timer); timer = null; } }
+    function finish(){
+      var txt = (finalTxt || interim || '').trim();
+      stop();
+      if(txt.length >= 2){ input.value = txt; if(onDone) onDone(); }
+      else if(!gotErr){ input.value = ''; say2('none'); }
+    }
     btn.addEventListener('click', function(){
       if(active){ if(rec) try{ rec.stop(); }catch(e){} return; }
       try{ rec = new SR(); }catch(e){ btn.hidden = true; return; }
-      rec.lang = lang === 'en' ? 'en-US' : 'es-MX';
-      rec.interimResults = false;
+      rec.lang = lang === 'en' ? 'en-US' : 'es-US';
+      rec.interimResults = true;
+      rec.continuous = false;
       rec.maxAlternatives = 5;
-      active = true; btn.classList.add('on');
+      finalTxt = ''; interim = ''; gotErr = false;
+      active = true; btn.classList.add('on'); btn.setAttribute('aria-pressed','true');
+      var oldPh = input.placeholder; input.value = ''; input.placeholder = MSG[lang==='en'?'en':'es'].listen;
       rec.onresult = function(ev){
-        var res = ev.results[0], cands = [];
-        for(var i=0; i<res.length; i++) cands.push(res[i].transcript);
-        var best = cands[0], bestScore = -1;
-        cands.forEach(function(tr){
-          try{
-            var f = interpret(tr);
-            var sc = (f.kind||f.make||f.mf||f.year) ? search(f).length : 0;
-            if(sc > bestScore){ bestScore = sc; best = tr; }
-          }catch(e){}
-        });
-        input.value = best; stop(); if(onDone) onDone();
+        var fin = '', itm = '';
+        for(var r=ev.resultIndex; r<ev.results.length; r++){
+          var res = ev.results[r];
+          if(res.isFinal){
+            var cands = [];
+            for(var i=0; i<res.length; i++) cands.push(res[i].transcript);
+            var best = cands[0], bestScore = -1;
+            cands.forEach(function(tr){
+              try{ var f = interpret(tr); var sc = (f.kind||f.make||f.mf||f.year) ? search(f).length : 0; if(sc > bestScore){ bestScore = sc; best = tr; } }catch(e){}
+            });
+            fin += best + ' ';
+          } else { itm += res[0].transcript + ' '; }
+        }
+        if(fin) finalTxt = (finalTxt + ' ' + fin).trim();
+        interim = itm.trim();
+        input.value = (finalTxt + ' ' + interim).trim();
       };
-      rec.onerror = stop; rec.onend = stop;
-      try{ rec.start(); }catch(e){ stop(); }
+      rec.onerror = function(ev){
+        gotErr = true; var e = ev && ev.error;
+        if(e === 'not-allowed' || e === 'service-not-allowed') say2('deny');
+        else if(e === 'network') say2('net');
+        else if(e === 'no-speech' || e === 'aborted') gotErr = false;
+        else say2('busy');
+      };
+      rec.onend = function(){ input.placeholder = oldPh; finish(); };
+      timer = setTimeout(function(){ if(active && rec) try{ rec.stop(); }catch(e){} }, 12000);
+      try{ rec.start(); }catch(e){ input.placeholder = oldPh; stop(); say2('busy'); }
     });
   }
   wire($('#micQ'), $('#q'), function(){ if($('#findForm').requestSubmit) $('#findForm').requestSubmit(); else $('#goBtn').click(); });
