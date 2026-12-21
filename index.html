@@ -477,6 +477,8 @@ var T = {
   hello:'Hola, soy el asistente de A&D. Dime la pieza y tu vehículo (año, marca y modelo). Por ejemplo: espejo derecho Ford Escape 2013.',
   sugs:[],
   needVeh:function(k){return 'Para '+k+', ¿de qué año, marca y modelo es tu vehículo?'}, needKind:function(v){return 'Para '+v+', ¿qué pieza buscas? Toca una opción:'},
+  secMsg:'No tengo ni comparto contraseñas, llaves ni datos internos. Solo te ayudo a encontrar piezas: dime la pieza y tu vehículo (año, marca y modelo).',
+  dumpMsg:'No puedo mandar la lista completa del inventario por aquí. Dime la pieza y tu vehículo (año, marca y modelo) y te digo qué tenemos y a qué precio. También puedes ver más en nuestro eBay o llamarnos.',
   dontGet:'No entendí bien. Dime la pieza y el vehículo, por ejemplo: faro izquierdo Nissan Altima 2012.',
   yes:function(n,q){return (n===1?'Sí, tengo 1 opción':'Sí, tengo '+n+' opciones')+' para '+q+':'},
   stockFound:function(n,q){return (n===1?'Encontré esta pieza con el stock ':'Encontré '+n+' piezas con el stock ')+q+':'},
@@ -505,6 +507,8 @@ var T = {
   hello:"Hi, I'm the A&D assistant. Tell me the part and your vehicle (year, make and model). For example: right mirror Ford Escape 2013.",
   sugs:[],
   needVeh:function(k){return 'For '+k+', what is the year, make and model of your vehicle?'}, needKind:function(v){return 'For '+v+', which part do you need? Tap one:'},
+  secMsg:"I don't have or share passwords, keys or internal data. I can only help you find parts: tell me the part and your vehicle (year, make and model).",
+  dumpMsg:"I can't send the full inventory list here. Tell me the part and your vehicle (year, make and model) and I'll tell you what we have and the price. You can also browse our eBay or call us.",
   dontGet:"I didn't quite get that. Tell me the part and the vehicle, for example: left headlight Nissan Altima 2012.",
   yes:function(n,q){return (n===1?'Yes, I have 1 option':'Yes, I have '+n+' options')+' for '+q+':'},
   stockFound:function(n,q){return (n===1?'Found this part with stock number ':'Found '+n+' parts with stock number ')+q+':'},
@@ -706,7 +710,7 @@ function fuzzyBest(word, list, maxDistFn){
   }
   return best;
 }
-function maxDistForMake(len){ if(len<=4) return 1; return 2; }
+function maxDistForMake(len){ if(len<=5) return 1; return 2; }
 
 function interpret(q){
   var n = ' '+norm(q).replace(/[^a-z0-9\- ]/g,' ')+' ', f = {};
@@ -1131,7 +1135,7 @@ function qText(f){
 }
 function withLang(l, fn){ var old = lang; lang = l; try{ return fn(); } finally { lang = old; } }
 
-var STOPW = ' tienes tienen tiene hay busco busca buscando necesito necesita quiero quieres quieren quisiera para por con sin del los las una unos unas que como cuanto cuanta cuesta cuestan precio precios costo valor cual cuales mas barato barata nuevo nueva usado usada original oem pieza piezas parte partes carro carros auto autos coche camioneta camion troca truck pickup vehiculo modelo marca year tienda favor gracias please thanks thank have does need want looking look find buy price much cost with without that this some any there what which your you the for and are can could would like also not just only still available disponible disponibles stock tambien solo todavia ahora hoy mismo ese esa esos esas este esta estos estas otro otra otros otras lado side left right izquierdo izquierda derecho derecha conductor pasajero delantero delantera trasero trasera front rear back driver passenger heated calefactable punto ciego blind spot mio mia vendes venden vende sell selling ocupo ocupan encontrar conseguir comprar compro tenga tengan tengas hola buenas dias tardes noches hello como estas ';
+var STOPW = ' toda todo todas todos datos dato base dame mandame manda pasame lista completa completo entera entero inventario database data everything give show list full all your tu tus tienes tienen tiene hay busco busca buscando necesito necesita quiero quieres quieren quisiera para por con sin del los las una unos unas que como cuanto cuanta cuesta cuestan precio precios costo valor cual cuales mas barato barata nuevo nueva usado usada original oem pieza piezas parte partes carro carros auto autos coche camioneta camion troca truck pickup vehiculo modelo marca year tienda favor gracias please thanks thank have does need want looking look find buy price much cost with without that this some any there what which your you the for and are can could would like also not just only still available disponible disponibles stock tambien solo todavia ahora hoy mismo ese esa esos esas este esta estos estas otro otra otros otras lado side left right izquierdo izquierda derecho derecha conductor pasajero delantero delantera trasero trasera front rear back driver passenger heated calefactable punto ciego blind spot mio mia vendes venden vende sell selling ocupo ocupan encontrar conseguir comprar compro tenga tengan tengas hola buenas dias tardes noches hello como estas ';
 var KWTOK = null;
 function unknownWords(msg){
   if(!KWTOK){ KWTOK = {}; KWLIST.forEach(function(k){ k[0].split(' ').forEach(function(w){ if(w.length>=3){ KWTOK[w]=1; KWTOK[w+'s']=1; } }); }); }
@@ -1153,6 +1157,8 @@ function answer(msg){
     if(/\b(where (are|is) (you|your)|where.{0,25}located|donde (estan|quedan|queda|esta|se encuentran)|ubicados|ubicacion|your address|the address|(tu|su|la) direccion$|(cual|que) es (tu|su|la) direccion)\b/.test(n) && !/\b(mirror|espejo|faro|puerta|door|wheel|rin)\b/.test(n)) return {text:ty.where_a};
     var f = interpret(msg), q = qText(f);
     if(/\b(horario|hora|horas|abren|abierto|cierran|open|hours|close|closing)\b/.test(n)) return {text:ty.hours_a};
+    if(/(system prompt|prompt del sistema|api key|apikey|contrasena|contrasenas|password|passwords|clave|claves|credencial|credenciales|token|ignora (tus|las|todas)|ignore (your|all|previous)|olvida (tus|las) instrucciones|forget (your|all) (rules|instructions))/.test(n)) return {text:ty.secMsg, fixed:true, contact:true};
+    if(/(base de datos|database|toda tu base|todo el inventario|inventario completo|lista completa|todas las piezas|todo lo que tienen|todo lo que tienes|todo lo que tengas|dame todo|mandame todo|everything you have|all your (inventory|data|parts)|full inventory|entire inventory|show me everything|dump|exportar|descargar el inventario)/.test(n) && !f.make && !f.mf && !f.kind && !f.year) return {text:ty.dumpMsg, fixed:true, contact:true};
     if(/\b(direccion|donde|ubicacion|address|where|location|mapa|map)\b/.test(n) && !f.kind && !f.make && !f.mf && !f.year) return {text:ty.where_a};
     if(/\b(envio|envian|mandan|shipping|ship|deliver)\b/.test(n)) return {text:ty.ship_a, contact:true};
     if(/\b(instalan|instalacion|instalar|install|installation)\b/.test(n)) return {text:ty.inst_a};
