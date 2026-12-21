@@ -1066,7 +1066,7 @@ function cButtons(msg, small){ var m = encodeURIComponent(msg), sm = small?' sma
     '<a class="btn line'+sm+'" href="sms:'+CFG.SMS+'?&body='+m+'">SMS</a>'; }
 function renderContacts(){
   var es = lang==='es';
-  var sf = $('#sellForm'); if(sf) sf.textContent = es ? 'Solo compramos carros con el título a tu nombre. Trae también tu identificación con foto.' : 'We only buy vehicles with the title in your name. Please also bring your photo ID.';
+  var sf = $('#sellForm'); if(sf) sf.innerHTML = (es?'Solo compramos carros con el título a tu nombre. Trae también tu identificación con foto.':'We only buy vehicles with the title in your name. Please also bring your photo ID.')+'<br>'+(es?'Documento oficial: ':'Official document: ')+'<a href="docs/MV2459-Junked-Vehicle-Bill-of-Sale.pdf" target="_blank" rel="noopener">'+(es?'Formulario MV2459 de WisDOT, bill of sale de vehículo chatarra (PDF)':'WisDOT form MV2459, Junked Vehicle Bill of Sale (PDF)')+'</a>';
   var h = $('#cHero'); if(h) h.innerHTML = '<span class="clab">'+(es?'¿Prefieres escribirnos?':'Prefer to message us?')+'</span>'+cButtons(genMsg(''),true)+'<a class="btn small" href="tel:'+CFG.TEL+'">'+(es?'Llamar':'Call')+'</a>';
   var sl = $('#cSell'); if(sl) sl.innerHTML = '<span class="clab">'+(es?'Mándanos los datos de tu carro:':'Send us your vehicle details:')+'</span>'+cButtons(es?'Hola, quiero vender mi carro. Es un (año, marca, modelo):':'Hi, I want to sell my car. It is a (year, make, model):',true);
   var f = $('#cFoot'); if(f) f.innerHTML = '<span class="clab">'+(es?'Escríbenos:':'Message us:')+'</span>'+cButtons(genMsg(''),true)+'<a class="btn small" href="tel:'+CFG.TEL+'">'+CFG.TEL_TXT+'</a>';
