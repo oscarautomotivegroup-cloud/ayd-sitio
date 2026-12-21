@@ -466,7 +466,7 @@ var T = {
   yes:function(n,q){return (n===1?'Sí, tengo 1 opción':'Sí, tengo '+n+' opciones')+' para '+q+':'},
   stockFound:function(n,q){return (n===1?'Encontré esta pieza con el stock ':'Encontré '+n+' piezas con el stock ')+q+':'},
   fitIntro:'Estas también le quedan (según la lista de compatibilidad):', otherYears:function(q){return 'No tengo '+q+' de ese año exacto, pero sí para otros años. Confirma que le queda antes de comprar:'}, yrBadge:'Confirmar año',
-  otherSide:function(q){return 'De ese lado no tengo, pero tengo del otro lado:'}, none:function(q){return 'Ahorita no veo '+q+' en el inventario. A veces entra mercancía el mismo día: llámanos o mándanos mensaje y lo buscamos.'},
+  otherSide:function(q){return 'De ese lado no tengo, pero tengo del otro lado:'}, otherFeat:function(q){return 'No puedo confirmar calefacción ni punto ciego en estas piezas (el sistema no lo indica). Esto es lo que tengo de '+q+'; llámanos y lo revisamos contigo:'}, none:function(q){return 'Ahorita no veo '+q+' en el inventario. A veces entra mercancía el mismo día: llámanos o mándanos mensaje y lo buscamos.'},
   showAll:function(n){return 'Ver las '+n+' en la página'}, confirm:'Esto es lo que aparece hoy en el sistema. Llama para confirmar antes de venir.',
   hours_a:'Abrimos de lunes a viernes, de 8:30 am a 5:00 pm. No abrimos sábados ni domingos.', where_a:'Estamos en 450 S 11th St, Milwaukee, WI 53204. Teléfono: (414) 643-1189.',
   ship_a:'Las piezas son para recoger en el yonke, en Milwaukee. Si necesitas envío, llámanos al (414) 643-1189 y lo vemos.', inst_a:'Vendemos la pieza; no la instalamos.',
@@ -494,7 +494,7 @@ var T = {
   yes:function(n,q){return (n===1?'Yes, I have 1 option':'Yes, I have '+n+' options')+' for '+q+':'},
   stockFound:function(n,q){return (n===1?'Found this part with stock number ':'Found '+n+' parts with stock number ')+q+':'},
   fitIntro:'These also fit (according to the compatibility list):', otherYears:function(q){return "I don't have "+q+' for that exact year, but I have it for other years. Please confirm it fits before buying:'}, yrBadge:'Confirm year',
-  otherSide:function(q){return "I don't have that side, but I do have the other side:"}, none:function(q){return "I don't see "+q+' in inventory right now. New parts sometimes come in the same day: call or text us and we will look for it.'},
+  otherSide:function(q){return "I don't have that side, but I do have the other side:"}, otherFeat:function(q){return "I can't confirm heated glass or blind spot on these parts (the system doesn't say). Here is what I have for "+q+'; call us and we will check it with you:'}, none:function(q){return "I don't see "+q+' in inventory right now. New parts sometimes come in the same day: call or text us and we will look for it.'},
   showAll:function(n){return 'See all '+n+' on the page'}, confirm:'This is what shows in our system today. Please call to confirm before you come.',
   hours_a:'We are open Monday to Friday, 8:30 am to 5:00 pm. Closed Saturday and Sunday.', where_a:'We are at 450 S 11th St, Milwaukee, WI 53204. Phone: (414) 643-1189.',
   ship_a:'Parts are for pickup at the yard in Milwaukee. If you need shipping, call us at (414) 643-1189 and we will work it out.', inst_a:'We sell the part; we do not install it.',
@@ -1105,9 +1105,10 @@ function answer(msg){
       var exact = res.filter(function(r){return r.rank===1}), fits = res.filter(function(r){return r.rank===2});
       return {text:ty.yes(res.length,q), list:grouped(exact.length?exact:fits).slice(0,3), more:res.length, f:f, fitsNote: exact.length&&fits.length?grouped(fits).slice(0,2):null, confirm:true};
     }
-    if(f.year){ var g = Object.assign({},f); delete g.year; var r2 = search(g).sort(SORTS[0]); var near = r2.filter(function(r){ return r.it.y2>=f.year-2 && r.it.y1<=f.year+2; }); if(near.length) return {text:ty.otherYears(q), list:grouped(near).slice(0,3), more:near.length, f:g, confirm:true}; }
-    if(f.side){ var g2 = Object.assign({},f); delete g2.side; var r3 = search(g2).sort(SORTS[0]); if(r3.length) return {text:ty.otherSide(q), list:grouped(r3).slice(0,3), more:r3.length, f:g2, confirm:true}; }
-    return {text:ty.none(q), contact:true, ask:q};
+    if(f.year){ var g = Object.assign({},f); delete g.year; var r2 = search(g).sort(SORTS[0]); var near = r2.filter(function(r){ return r.it.y2>=f.year-2 && r.it.y1<=f.year+2; }); if(near.length) return {text:ty.otherYears(q), list:grouped(near).slice(0,3), more:near.length, f:g, confirm:true, fixed:true}; }
+    if(f.side){ var g2 = Object.assign({},f); delete g2.side; var r3 = search(g2).sort(SORTS[0]); if(r3.length) return {text:ty.otherSide(q), list:grouped(r3).slice(0,3), more:r3.length, f:g2, confirm:true, fixed:true}; }
+    if(f.heated||f.blind){ var g3 = Object.assign({},f); delete g3.heated; delete g3.blind; var r4 = search(g3).sort(SORTS[0]); if(r4.length) return {text:ty.otherFeat(q), list:grouped(r4).slice(0,3), more:r4.length, f:g3, confirm:true, contact:true, ask:q, fixed:true}; }
+    return {text:ty.none(q), contact:true, ask:q, fixed:true};
   });
 }
 function applyFilters(f){
@@ -1134,7 +1135,7 @@ function ask(msg, fromChip){
   msg = String(msg||'').trim(); if(!msg) return;
   openChat(); say(msg,'me'); hist.push({r:'user',c:msg}); if(hist.length>8) hist.shift();
   var ans = answer(msg);
-  if(CFG.CHAT_URL){
+  if(CFG.CHAT_URL && !ans.fixed){
     var rl = replyLang(msg), tp = say(T[rl].typing,'bot typing'), ctl = ('AbortController' in window)? new AbortController():null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 30000);
     var cand = (ans.list||[]).map(function(r){return {id:r.it.i,titulo:r.it.t,precio:r.it.p,lado:r.it.s,compatible:r.rank===2}});
     fetch(CFG.CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({mensaje:msg,idioma:rl,historial:hist.slice(-6),candidatos:cand,hayResultados:cand.length>0,respuestaBase:ans.text})})
