@@ -432,6 +432,7 @@ dialog::backdrop{background:rgba(21,34,46,.72)}
 <script src="config.js"></script>
 <script src="vin.js"></script>
 <script src="data.js"></script>
+<script src="meta-titulos.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1050,7 +1051,7 @@ function openDetail(id){
 
 /* ---------- asistente ---------- */
 var hist = [];
-function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
+function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(cls!=='me' && typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
 function grouped(list){ var seen = {}, out = []; list.forEach(function(r){ var k = r.it.t+'|'+r.it.p+'|'+r.rank; if(seen[k]){ seen[k].qty++; } else { r.qty = 1; seen[k] = r; out.push(r); } }); return out; }
 function miniCards(list){
   var ty = t();
@@ -1289,8 +1290,8 @@ function openOrder(entries){
   var es = lang==='es', rows = [], total = 0, lines = [];
   entries.forEach(function(e){
     var it = byId(e.id); if(!it) return;
-    var sub = it.p*e.q; total += sub; lines.push(e.q+' x '+it.t+' - '+it.i+' - $'+it.p);
-    rows.push('<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(it.t)+'</b>'+
+    var sub = it.p*e.q; total += sub; var nm = (window.META_TITULOS&&window.META_TITULOS[it.i])||it.t; lines.push(e.q+' x '+nm+' - '+it.i+' - $'+it.p);
+    rows.push('<div class="mini"><div class="im">'+imgTag(it)+'</div><div class="tx"><b>'+esc(nm)+'</b>'+
       '<span class="meta">'+(es?'Stock: ':'Stock #: ')+esc(it.i)+' · $'+it.p+(es?' c/u × ':' each × ')+e.q+'</span></div><div class="pr">$'+sub+'</div>'+
       '<button class="btn line small" type="button" data-open="'+esc(it.i)+'">'+(es?'Ver pieza':'View part')+'</button></div>');
   });
