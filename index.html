@@ -720,10 +720,10 @@ function interpret(q){
   var tk = n.replace(/-/g,' ').split(/\s+/).filter(Boolean);
   var sq = tk.join('');
   // marca
-  var mk = null; Object.keys(MAKES).forEach(function(k){ if(!mk){ if(sq.indexOf(k)>-1 && k.length>=3) mk=k; } });
+  var mk = null; Object.keys(MAKES).forEach(function(k){ if(!mk){ if(k.length>=3 && (k.length>=6 ? sq.indexOf(k)>-1 : tk.indexOf(k)>-1)) mk=k; } });
   if(!mk) tk.forEach(function(w){ if(ALIAS[w] && MAKES[ALIAS[w]]) mk = ALIAS[w]; });
   if(!mk) tk.forEach(function(w){ if(MAKES[w]) mk=w; });
-  if(!mk){ var makeKeys = Object.keys(MAKES); tk.forEach(function(w){ if(!mk && w.length>=4){ var fm = fuzzyBest(w, makeKeys, maxDistForMake); if(fm) mk = fm; } }); }
+  if(!mk){ var makeKeys = Object.keys(MAKES); tk.forEach(function(w){ if(!mk && w.length>=4 && STOPW.indexOf(' '+w+' ')<0){ var fm = fuzzyBest(w, makeKeys, maxDistForMake); if(fm) mk = fm; } }); }
   if(tk.indexOf('dodge')>-1 && tk.indexOf('ram')>-1 && MAKES['ram']) mk = 'ram';
   if(mk) f.make = mk;
   // modelo
@@ -1064,7 +1064,7 @@ var hist = [], LAST = null;
 function say(html, cls){ var d = document.createElement('div'); d.className = 'm '+(cls||'bot'); if(cls!=='me' && typeof html==='string' && html.charAt(0)==='<'){ d.style.border='0'; d.style.padding='0'; d.style.background='none'; d.style.maxWidth='100%'; d.style.alignSelf='stretch'; d.innerHTML = html; } else d.textContent = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = $('#msgs').scrollHeight; return d; }
 function grouped(list){ var seen = {}, out = []; list.forEach(function(r){ var k = r.it.t+'|'+r.it.p+'|'+r.rank; if(seen[k]){ seen[k].qty++; } else { r.qty = 1; seen[k] = r; out.push(r); } }); return out; }
 function carId(it){ return String(it.i||'').split('-')[0]; }
-function sameCar(it, max){ var c = carId(it); return DATA.filter(function(x){ return x.i!==it.i && carId(x)===c && x.p>1; }).sort(function(a,b){ return b.p-a.p; }).slice(0,max||99); }
+function sameCar(it, max){ var c = carId(it); return DATA.filter(function(x){ return x.i!==it.i && carId(x)===c && x.p>1; }).sort(function(a,b){ return b.p-a.p; }).slice(0,max||1000); }
 function carName(it){ return [it.y1&&it.mk!=='Unknown'?it.y1:'', it.mk&&it.mk!=='Unknown'?it.mk:'', it.md||''].join(' ').replace(/\s+/g,' ').trim(); }
 function miniCards(list){
   var ty = t();
@@ -1090,6 +1090,18 @@ function qText(f){
 }
 function withLang(l, fn){ var old = lang; lang = l; try{ return fn(); } finally { lang = old; } }
 
+var STOPW = ' tienes tienen tiene hay busco busca buscando necesito necesita quiero quieres quieren quisiera para por con sin del los las una unos unas que como cuanto cuanta cuesta cuestan precio precios costo valor cual cuales mas barato barata nuevo nueva usado usada original oem pieza piezas parte partes carro carros auto autos coche camioneta camion troca truck pickup vehiculo modelo marca year tienda favor gracias please thanks thank have does need want looking look find buy price much cost with without that this some any there what which your you the for and are can could would like also not just only still available disponible disponibles stock tambien solo todavia ahora hoy mismo ese esa esos esas este esta estos estas otro otra otros otras lado side left right izquierdo izquierda derecho derecha conductor pasajero delantero delantera trasero trasera front rear back driver passenger heated calefactable punto ciego blind spot mio mia vendes venden vende sell selling ocupo ocupan encontrar conseguir comprar compro tenga tengan tengas hola buenas dias tardes noches hello como estas ';
+var KWTOK = null;
+function unknownWords(msg){
+  if(!KWTOK){ KWTOK = {}; KWLIST.forEach(function(k){ k[0].split(' ').forEach(function(w){ if(w.length>=3){ KWTOK[w]=1; KWTOK[w+'s']=1; } }); }); }
+  var ks = Object.keys(KWTOK), out = [];
+  norm(msg).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).forEach(function(w){
+    if(w.length<4 || /\d/.test(w) || STOPW.indexOf(' '+w+' ')>-1 || KWTOK[w]) return;
+    for(var i=0;i<ks.length;i++){ if(lev(w,ks[i])<=maxDistFor(Math.max(w.length,ks[i].length))) return; }
+    out.push(w);
+  });
+  return out;
+}
 function answer(msg){
   var rl = replyLang(msg);
   return withLang(rl, function(){
@@ -1097,13 +1109,15 @@ function answer(msg){
     if(stockHits.length){ var ty0 = t(); return {text: ty0.stockFound(stockHits.length, msg.trim()), list: grouped(stockHits.map(function(it){return {it:it, rank:1};})).slice(0,6), more: stockHits.length, confirm:true}; }
     var ty = t(), n = norm(msg);
     if(/^\s*(hola|holaa+|buenas|buenos dias|buenas tardes|buenas noches|hi|hello|hey|good morning|good afternoon)\W*$/.test(n)) return {text:ty.hello};
+    if(/\b(where (are|is) (you|your)|where.{0,25}located|donde (estan|quedan|queda|esta|se encuentran)|ubicados|ubicacion|your address|the address|(tu|su|la) direccion$|(cual|que) es (tu|su|la) direccion)\b/.test(n) && !/\b(mirror|espejo|faro|puerta|door|wheel|rin)\b/.test(n)) return {text:ty.where_a};
     var f = interpret(msg), q = qText(f);
     if(/\b(horario|hora|horas|abren|abierto|cierran|open|hours|close|closing)\b/.test(n)) return {text:ty.hours_a};
-    if(/\b(direccion|donde|ubicacion|address|where|location|mapa|map)\b/.test(n) && !f.kind) return {text:ty.where_a};
+    if(/\b(direccion|donde|ubicacion|address|where|location|mapa|map)\b/.test(n) && !f.kind && !f.make && !f.mf && !f.year) return {text:ty.where_a};
     if(/\b(envio|envian|mandan|shipping|ship|deliver)\b/.test(n)) return {text:ty.ship_a, contact:true};
     if(/\b(instalan|instalacion|instalar|install|installation)\b/.test(n)) return {text:ty.inst_a};
     if(/\b(telefono|numero|llamar|phone|call)\b/.test(n) && !f.kind) return {text:ty.where_a, contact:true};
     if(/\b(contactar|contactarme|conectar|conectarme|persona|humano|alguien|empleado|representante|agente|atienda|connect|human|person|someone|representative|agent|speak|talk)\b/.test(n) && !f.kind) return {text:ty.contact_a, contact:true};
+    if(!f.make && !f.mf && (f.kind||f.year) && unknownWords(msg).length) return {text:ty.none(msg.trim().slice(0,60)), contact:true, ask:msg.trim().slice(0,80), fixed:true};
     /* contexto: "del 2018", "y la luz?", "izquierdo" completan lo que se pidio antes */
     if(LAST){
       var nov = !f.make && !f.mf && !f.year, nok = !f.kind;
