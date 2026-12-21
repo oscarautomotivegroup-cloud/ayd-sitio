@@ -1351,6 +1351,18 @@ $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v
     es: { listen:'Escuchando… habla ahora', none:'No te escuché. Toca el micrófono y habla cerca del teléfono.', deny:'El micrófono está bloqueado. Actívalo en los permisos del sitio (el candado junto a la dirección) o escribe tu búsqueda.', net:'No pude conectar con el servicio de voz. Revisa tu internet o escribe tu búsqueda.', busy:'El micrófono no está disponible ahora. Escribe tu búsqueda.' },
     en: { listen:'Listening… speak now', none:"I didn't hear you. Tap the microphone and speak close to your phone.", deny:'The microphone is blocked. Allow it in the site permissions (the lock next to the address) or type your search.', net:"I couldn't reach the voice service. Check your internet or type your search.", busy:'The microphone is not available right now. Type your search.' }
   };
+  /* correcciones de lo que el reconocedor suele oir mal al decir marcas y modelos */
+  var HEAR = [
+    [/\b(j?onda|honda|londa|hon da)\b/g,'honda'],[/\b(s[ií]vic|c[ií]vic|siv[ií]c|sivi)\b/g,'civic'],
+    [/\b(nis[aá]n|nisa|n[ií]ssan)\b/g,'nissan'],[/\b(f[oó]rd|fort|forth|forde)\b/g,'ford'],
+    [/\b(chevi|chevy|chebrol[eé]|chevrol[eé])\b/g,'chevrolet'],[/\b(t[oó]yota|toyot[aá]|lloyota)\b/g,'toyota'],
+    [/\b(m[aá]sda|mazd[aá])\b/g,'mazda'],[/\b(quia|k[ií]a)\b/g,'kia'],[/\b(j?[uú]ndai|hiundai|yundai|hyund[aá]i)\b/g,'hyundai'],
+    [/\b(y[ií]p|jeep)\b/g,'jeep'],[/\b(dod?ge|dodch|d[oó]ch)\b/g,'dodge'],[/\b(f?olkswagen|volks?wagen|bolsvagen|folsvagen)\b/g,'volkswagen'],
+    [/\b(esc[aá]pe|escap)\b/g,'escape'],[/\b(s[eé]ntra|sentr[aá])\b/g,'sentra'],[/\b(c[aá]mri|camr[ií])\b/g,'camry'],
+    [/\b(c[oó]rola|coroll?a)\b/g,'corolla'],[/\b(acord|ac[oó]rd)\b/g,'accord'],[/\b(altim[aá])\b/g,'altima'],
+    [/\bdos mil (\w+)\b/g,function(m,w){ var n={'dos':2,'tres':3,'cuatro':4,'cinco':5,'seis':6,'siete':7,'ocho':8,'nueve':9,'diez':10,'once':11,'doce':12,'trece':13,'catorce':14,'quince':15,'dieciseis':16,'diecis\u00e9is':16,'diecisiete':17,'dieciocho':18,'diecinueve':19,'veinte':20,'veintiuno':21,'veintidos':22,'veintid\u00f3s':22,'veintitres':23,'veintitr\u00e9s':23,'veinticuatro':24,'veinticinco':25,'veintiseis':26,'uno':1}[w]; return n===undefined?m:String(2000+n); }]
+  ];
+  function fixSpeech(t){ var x = ' '+String(t).toLowerCase().replace(/[.,!?¿¡]/g,' ')+' '; x = x.replace(/\s+/g,' ').trim(); HEAR.forEach(function(r){ x = x.replace(r[0], r[1]); }); return x; }
   function say2(k){ toast(MSG[lang==='en'?'en':'es'][k]); }
   function wire(btn, input, onDone){
     if(!btn || !input) return;
@@ -1361,6 +1373,7 @@ $('#chatForm').addEventListener('submit', function(e){ e.preventDefault(); var v
     function finish(){
       var txt = (finalTxt || interim || '').trim();
       stop();
+      txt = fixSpeech(txt);
       if(txt.length >= 2){ input.value = txt; if(onDone) onDone(); }
       else if(!gotErr){ input.value = ''; say2('none'); }
     }
