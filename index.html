@@ -476,7 +476,7 @@ var T = {
   chatT:'Asistente A&D', chatPh:'Escribe tu pregunta…', chatSend:'Enviar', chatLbl:'Mensaje para el asistente', typing:'Buscando…', micChat:'Hablar al asistente',
   hello:'Hola, soy el asistente de A&D. Dime la pieza y tu vehículo (año, marca y modelo). Por ejemplo: espejo derecho Ford Escape 2013.',
   sugs:[],
-  needVeh:function(k){return 'Para '+k+', ¿de qué año, marca y modelo es tu vehículo?'}, needKind:function(v){return 'Para '+v+', ¿qué pieza buscas? Esto es lo que tengo:'},
+  needVeh:function(k){return 'Para '+k+', ¿de qué año, marca y modelo es tu vehículo?'}, needKind:function(v){return 'Para '+v+', ¿qué pieza buscas? Toca una opción:'},
   dontGet:'No entendí bien. Dime la pieza y el vehículo, por ejemplo: faro izquierdo Nissan Altima 2012.',
   yes:function(n,q){return (n===1?'Sí, tengo 1 opción':'Sí, tengo '+n+' opciones')+' para '+q+':'},
   stockFound:function(n,q){return (n===1?'Encontré esta pieza con el stock ':'Encontré '+n+' piezas con el stock ')+q+':'},
@@ -504,7 +504,7 @@ var T = {
   chatT:'A&D Assistant', chatPh:'Type your question…', chatSend:'Send', chatLbl:'Message for the assistant', typing:'Searching…', micChat:'Speak to the assistant',
   hello:"Hi, I'm the A&D assistant. Tell me the part and your vehicle (year, make and model). For example: right mirror Ford Escape 2013.",
   sugs:[],
-  needVeh:function(k){return 'For '+k+', what is the year, make and model of your vehicle?'}, needKind:function(v){return 'For '+v+', which part do you need? This is what I have:'},
+  needVeh:function(k){return 'For '+k+', what is the year, make and model of your vehicle?'}, needKind:function(v){return 'For '+v+', which part do you need? Tap one:'},
   dontGet:"I didn't quite get that. Tell me the part and the vehicle, for example: left headlight Nissan Altima 2012.",
   yes:function(n,q){return (n===1?'Yes, I have 1 option':'Yes, I have '+n+' options')+' for '+q+':'},
   stockFound:function(n,q){return (n===1?'Found this part with stock number ':'Found '+n+' parts with stock number ')+q+':'},
@@ -1175,7 +1175,7 @@ function answer(msg){
       var rs = search(f), kc = {}; rs.forEach(function(r){kc[r.it.k]=(kc[r.it.k]||0)+1});
       var ks = Object.keys(kc).sort(function(a,b){return kc[b]-kc[a]});
       if(!ks.length) return {text:ty.none(q), contact:true, ask:q};
-      return {text:ty.needKind(q)+'\n'+ks.map(function(k){return '• '+kindName(k)}).join('\n'), kindChips:ks.slice(0,6), vehicle:q, f:f};
+      return {text:ty.needKind(q), kindChips:ks.slice(0,16), vehicle:q, f:f, fixed:true};
     }
     var res = search(f).sort(SORTS[0]);
     if(res.length){
