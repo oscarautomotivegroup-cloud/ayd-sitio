@@ -166,6 +166,7 @@ a{color:inherit}
 .empty .row{display:flex;gap:10px;flex-wrap:wrap}
 
 /* datos del yonke */
+.btn.mail{background:var(--lit);color:var(--ink);border-color:var(--ink)}
 .util a#uMail{color:var(--lit);font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .btn.mailtop{flex-direction:column;gap:2px;background:var(--lit);color:var(--ink);border:3px solid var(--ink);text-align:center;white-space:nowrap}
 .btn.mailtop b{display:block;font-size:clamp(14px,4.3vw,24px)}
@@ -1087,7 +1088,8 @@ function genMsg(topic){ var es = lang==='es'; return topic ? (es?'Hola, busco: '
 function cButtons(msg, small){ var m = encodeURIComponent(msg), sm = small?' small':'';
   return '<a class="btn wa'+sm+'" href="https://wa.me/'+CFG.WA+'?text='+m+'" target="_blank" rel="noopener">WhatsApp</a>'+
     '<button class="btn msg'+sm+'" type="button" data-msgrm="'+esc(msg)+'">Messenger</button>'+
-    '<a class="btn line'+sm+'" href="sms:'+CFG.SMS+'?&body='+m+'">SMS</a>'; }
+    '<a class="btn line'+sm+'" href="sms:'+CFG.SMS+'?&body='+m+'">SMS</a>'+
+    '<a class="btn mail'+sm+'" href="mailto:'+CFG.EMAIL+'?subject='+encodeURIComponent(lang==='en'?'Part request':'Busco una pieza')+'&body='+m+'">'+(lang==='en'?'Email':'Correo')+'</a>'; }
 function renderContacts(){
   var es = lang==='es';
   var sf = $('#sellForm'); if(sf) sf.innerHTML = (es?'Solo compramos carros con el título a tu nombre. Trae también tu identificación con foto.':'We only buy vehicles with the title in your name. Please also bring your photo ID.')+'<br>'+(es?'Documento oficial: ':'Official document: ')+'<a href="docs/MV2459-Junked-Vehicle-Bill-of-Sale.pdf" target="_blank" rel="noopener">'+(es?'Formulario MV2459 de WisDOT, bill of sale de vehículo chatarra (PDF)':'WisDOT form MV2459, Junked Vehicle Bill of Sale (PDF)')+'</a>';
